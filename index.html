@@ -681,7 +681,7 @@ f.addEventListener('submit',async e=>{
   let sent=false;
   if(ENDPOINT&&!$('website').value){
     btn.disabled=true;btn.textContent='กำลังส่ง…';
-    const data={name:$('name').value.trim(),gender:$('gender').value,dob:$('dob').value,age,job:$('job').value.trim(),
+    const data={name:$('name').value.trim(),gender:$('gender').value,dob:String(d).padStart(2,'0')+'/'+String(m).padStart(2,'0')+'/'+(y+543),age,job:$('job').value.trim(),
       interest:picks.join(', '),budget:$('budget').value,phone:$('phone').value.trim(),line:$('line').value.trim(),
       msg:$('msg').value.trim(),pdpa:true,page:location.href.split('#')[0],website:''};
     try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});sent=true}catch(_){sent=false}

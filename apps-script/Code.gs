@@ -41,6 +41,7 @@ function doPost(e) {
     notify_([
       '🔔 มีคำขอใบเสนอเบี้ยใหม่',
       'ชื่อ: ' + t(d.name) + ' (' + t(d.gender) + ', ' + t(d.age) + ' ปี)',
+      'วันเกิด: ' + t(d.dob) + ' (พ.ศ.)',
       'อาชีพ: ' + t(d.job),
       'สนใจ: ' + t(d.interest),
       'งบ/ปี: ' + (t(d.budget) || 'ยังไม่แน่ใจ'),
@@ -94,7 +95,7 @@ function json_(o) {
 /** กด Run ฟังก์ชันนี้เพื่อทดสอบหลังตั้งค่า (ลบแถวทดสอบออกได้ภายหลัง) */
 function testSetup() {
   const r = doPost({ postData: { contents: JSON.stringify({
-    name: 'ทดสอบระบบ', gender: 'ชาย', dob: '1990-01-01', age: 36, job: 'ทดสอบ',
+    name: 'ทดสอบระบบ', gender: 'ชาย', dob: '01/01/2533', age: 36, job: 'ทดสอบ',
     interest: 'สุขภาพ', budget: '', phone: '0000000000', line: '', msg: 'แถวทดสอบ', pdpa: true, page: 'test'
   }) } });
   console.log(r.getContent());
