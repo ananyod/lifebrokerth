@@ -61,7 +61,9 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px;flex:none}
 .lang{display:flex;align-items:center;gap:2px;border:1.5px solid #4b2885;border-radius:999px;padding:2px;flex:none;background:#fff}
 .lang button{border:0;background:transparent;font:600 13px Prompt,sans-serif;color:#4b2885;padding:5px 10px;border-radius:999px;cursor:pointer;min-width:38px}
 .lang button[aria-pressed=true]{background:#4b2885;color:#fff}
-@media(max-width:1340px){nav{gap:14px}.menu{gap:16px;font-size:15px}}
+.logo,.menu a,.lang,.call{flex:none}
+header nav{max-width:1340px;gap:16px}.menu{gap:18px}
+@media(max-width:1440px){.call span{display:none}header nav{gap:14px}.menu{gap:16px;font-size:15px}}
 @media(max-width:1240px){.menu{display:none}.lang{margin-left:auto}.call{margin-left:0}}
 .note{background:var(--lav);color:var(--head);font-size:13.5px;text-align:center;padding:6px 16px}
 
