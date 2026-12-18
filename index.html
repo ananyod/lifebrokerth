@@ -927,7 +927,6 @@ btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.l,true)));
 /* calculator prefill message in English */
 const cg=document.getElementById('cgo');if(cg)cg.addEventListener('click',()=>{if(lang!=='en')return;const m=document.getElementById('msg'),x=m.value.match(/ประมาณ ([\d,]+) บาท/);if(x)m.value='I would like about '+x[1]+' THB of life cover (from the website calculator)'});
 let q=null;try{q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lbth-lang')}catch(_){}
-if(!q&&!/^th\b/i.test(navigator.language||'th')&&!/^th\b/i.test((navigator.languages||[])[0]||'th'))q='en';
 set(q==='en'?'en':'th',false);
 }
 </script>
