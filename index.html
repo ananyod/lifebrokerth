@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LifeBrokerTH</title>
-<meta name="claude:search" content="Thai personal website for a life insurance advisor brand called LifeBrokerTH. Visitors flip through a banner carousel, tap coverage category tiles, read why to consult the advisor, see the steps, and fill in a quote request form. Purple and amber corporate insurance-site style on light grey, like a Thai insurance broker homepage.">
+<meta name="claude:search" content="Thai personal website for a life insurance advisor brand called LifeBrokerTH. Visitors flip through a banner carousel, tap coverage category tiles, read why to consult the advisor, see the steps, fill in a quote request form, and ask a built-in FAQ chat assistant. Purple and amber corporate insurance-site style on light grey, like a Thai insurance broker homepage.">
 <meta name="description" content="LifeBrokerTH ที่ปรึกษาวางแผนความคุ้มครองประกันชีวิต สุขภาพ โรคร้ายแรง อุบัติเหตุ ออมเงิน เกษียณ และลดหย่อนภาษี ขอใบเสนอเบี้ยฟรี ปรึกษาผ่าน LINE, Facebook, Instagram">
 <meta name="keywords" content="ประกันชีวิต, ประกันสุขภาพ, ประกันโรคร้ายแรง, ประกันอุบัติเหตุ, วางแผนเกษียณ, ลดหย่อนภาษี, ที่ปรึกษาประกัน, LifeBrokerTH">
 <meta property="og:title" content="LifeBrokerTH | ที่ปรึกษาวางแผนความคุ้มครองชีวิตและสุขภาพ">
@@ -152,6 +152,30 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
 .soc svg{width:20px;height:20px}
 .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:26px;padding-top:16px;display:grid;gap:6px;font-size:13.5px}
 .legal .pend{background:#fcaf17;color:#2a1700}
+
+/* chatbot */
+#cbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:8px;height:56px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--pur);color:#fff;font:600 16px Prompt,sans-serif;cursor:pointer;box-shadow:0 10px 24px rgba(40,15,90,.35)}
+#cbtn svg{width:26px;height:26px}
+#cbox{position:fixed;right:16px;bottom:84px;z-index:21;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));background:var(--card);border-radius:20px;box-shadow:0 20px 50px rgba(30,10,70,.35);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+#cbox.open{display:flex}
+.chd{background:linear-gradient(120deg,#4b2885,#7048b9);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.chd strong{font:600 16px Prompt,sans-serif;display:block}
+.chd span{font-size:12.5px;color:#e3d8f7;line-height:1.3;display:block}
+.chd button{margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer;flex:none}
+#clog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.m{max-width:86%;padding:9px 13px;border-radius:16px;font-size:15px;line-height:1.55;white-space:pre-line}
+.m.b{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.m.u{background:var(--pur);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.m a{color:var(--pur2);font-weight:600}
+.qr{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start}
+.qr button,.qr a{border:1.5px solid var(--pur2);background:var(--card);color:var(--head);border-radius:999px;padding:6px 12px;font:500 14px "IBM Plex Sans Thai",sans-serif;cursor:pointer;min-height:36px;text-decoration:none;display:inline-flex;align-items:center}
+.qr .go{background:var(--amb);border-color:var(--amb);color:#2a1700}
+.qr .ln{background:#06c755;border-color:#06c755;color:#fff}
+.cin{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--card)}
+.cin input{flex:1;min-height:44px}
+.cin button{width:44px;height:44px;border-radius:50%;border:0;background:var(--pur);color:#fff;font-size:18px;cursor:pointer;flex:none}
+.cft{font-size:12px;color:var(--mute);text-align:center;padding:0 10px 8px;background:var(--card)}
+@media(max-width:480px){#cbtn span{display:none}#cbtn{padding:0 15px}#cbox{right:8px;left:8px;width:auto;bottom:80px}}
 </style>
 </head>
 <body>
@@ -315,6 +339,14 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
   </div>
 </div></footer>
 
+
+<button id="cbtn" type="button" aria-controls="cbox" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.3" fill="#fcaf17"/><circle cx="12.5" cy="10.5" r="1.3" fill="#fcaf17"/><circle cx="16" cy="10.5" r="1.3" fill="#fcaf17"/></svg><span>สอบถามเบื้องต้น</span></button>
+<div id="cbox" role="dialog" aria-label="ผู้ช่วยตอบคำถามเบื้องต้น">
+  <div class="chd"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M8 7h6l18 27h-6z" fill="#4b2885" transform="translate(4 4) scale(.8)"/><path d="M32 7h-6L8 34h6z" fill="#fcaf17" transform="translate(4 4) scale(.8)"/></svg><div><strong>ผู้ช่วย LifeBrokerTH</strong><span>ตอบอัตโนมัติ ข้อมูลทั่วไปเท่านั้น</span></div><button type="button" id="cx" aria-label="ปิดแชท">×</button></div>
+  <div id="clog" aria-live="polite"></div>
+  <form class="cin" id="cform"><input id="cq" autocomplete="off" placeholder="พิมพ์คำถาม เช่น ลดหย่อนภาษี" aria-label="พิมพ์คำถาม"><button type="submit" aria-label="ส่งคำถาม">➤</button></form>
+  <div class="cft">ไม่ใช่คำแนะนำเฉพาะบุคคล เงื่อนไขจริงเป็นไปตามกรมธรรม์</div>
+</div>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -425,6 +457,49 @@ f.addEventListener('submit',async e=>{
 });
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);$('copied').textContent='คัดลอกแล้ว'}catch(_){$('copied').textContent='คัดลอกไม่ได้ ลองเลือกข้อความด้วยตนเอง'}});
 $('again').addEventListener('click',()=>{done.style.display='none';f.style.display='grid';$('name').focus()});
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),log=$('clog'),box=$('cbox'),btn=$('cbtn');
+const LINE='https://lin.ee/VZSvsda';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MENU=['ประกันแบบไหนเหมาะกับฉัน','เบี้ยประกันเท่าไร','ลดหย่อนภาษีได้ไหม','ระยะเวลารอคอยคืออะไร','ต้องตรวจสุขภาพไหม','เคลมอย่างไร','ปรึกษามีค่าใช้จ่ายไหม','คุยกับที่ปรึกษา'];
+// answers: [keywords, text, quick replies]
+const KB={
+'ประกันแบบไหนเหมาะกับฉัน':[['เหมาะ','แบบไหน','เลือก','แนะนำ','ควรทำ'],'ตอบคำถามสั้นๆ 1 ข้อ เพื่อดูว่าควรเริ่มจากความคุ้มครองแบบไหนครับ\nตอนนี้คุณอยู่ช่วงชีวิตไหน?',['วัยเริ่มทำงาน','มีครอบครัว/ลูก','มีภาระหนี้ บ้าน รถ','ใกล้เกษียณ']],
+'วัยเริ่มทำงาน':[[],'ช่วงเริ่มทำงาน ส่วนใหญ่ควรเริ่มจาก\n• ประกันสุขภาพ ดูแลค่ารักษาพยาบาล\n• ประกันโรคร้ายแรง เพราะเบี้ยมักถูกกว่าเมื่อเริ่มตอนอายุน้อย\n• ออมเงินระยะยาว ถ้ายังมีงบเหลือ',['go:สุขภาพ','go:โรคร้ายแรง','เมนูหลัก']],
+'มีครอบครัว/ลูก':[[],'เมื่อมีคนที่ต้องดูแล สิ่งสำคัญคือ\n• ประกันชีวิต ให้ครอบครัวมีเงินก้อนหากเกิดเหตุไม่คาดฝัน\n• ประกันสุขภาพของตัวเองและลูก\n• วางแผนออมเพื่อการศึกษาบุตร',['go:ประกันชีวิต/ตลอดชีพ','go:สุขภาพ','เมนูหลัก']],
+'มีภาระหนี้ บ้าน รถ':[[],'ถ้ามีหนี้ระยะยาว ควรมีประกันชีวิตที่ทุนประกันพอจะปิดหนี้ได้ เพื่อไม่ให้ภาระตกไปที่ครอบครัว และควรมีความคุ้มครองโรคร้ายแรงหรืออุบัติเหตุ เผื่อกรณีทำงานไม่ได้ชั่วคราว',['go:ประกันชีวิต/ตลอดชีพ','go:โรคร้ายแรง','เมนูหลัก']],
+'ใกล้เกษียณ':[[],'ช่วงใกล้เกษียณ มักให้ความสำคัญกับ\n• แผนบำนาญ สร้างรายได้หลังเกษียณ\n• ประกันสุขภาพระยะยาว\n• การส่งต่อมรดกด้วยประกันชีวิต',['go:ออม/เกษียณ','go:สุขภาพ','เมนูหลัก']],
+'เบี้ยประกันเท่าไร':[['เบี้ย','ราคา','กี่บาท','เท่าไร','เท่าไหร่','แพง','ถูก','ค่าใช้จ่ายต่อปี'],'เบี้ยประกันขึ้นกับอายุ เพศ อาชีพ แบบประกัน และทุนประกันที่เลือก จึงตอบเป็นตัวเลขเดียวไม่ได้ครับ\nกรอกฟอร์มขอใบเสนอเบี้ย (ใช้เวลาไม่ถึง 2 นาที) ที่ปรึกษาจะส่งตัวเลขที่ตรงกับคุณให้',['form','line','เมนูหลัก']],
+'ลดหย่อนภาษีได้ไหม':[['ภาษี','ลดหย่อน'],'เบี้ยประกันชีวิต ประกันสุขภาพ และประกันบำนาญ นำไปใช้สิทธิลดหย่อนภาษีเงินได้บุคคลธรรมดาได้ ตามเงื่อนไขและเพดานที่กรมสรรพากรกำหนด ซึ่งแต่ละแบบประกันมีเงื่อนไขต่างกัน\nที่ปรึกษาช่วยเลือกแบบที่ใช้สิทธิได้ตรงกับรายได้ของคุณ ส่วนการคำนวณภาษีจริงควรตรวจสอบกับกรมสรรพากรหรือผู้เชี่ยวชาญภาษี',['go:ลดหย่อนภาษี','เมนูหลัก']],
+'ระยะเวลารอคอยคืออะไร':[['รอคอย','waiting'],'ระยะเวลารอคอย คือช่วงเวลาหลังกรมธรรม์เริ่มมีผล ที่บางความคุ้มครองยังเคลมไม่ได้ พบบ่อยในประกันสุขภาพและโรคร้ายแรง ส่วนความคุ้มครองจากอุบัติเหตุมักไม่มีระยะรอคอย\nระยะเวลาจริงต่างกันไปตามแบบประกัน ที่ปรึกษาจะอธิบายให้ชัดก่อนตัดสินใจ',['go:สุขภาพ','เมนูหลัก']],
+'ต้องตรวจสุขภาพไหม':[['ตรวจ','สุขภาพก่อน','โรคประจำตัว','แถลง'],'ขึ้นกับอายุ ทุนประกัน และแบบประกัน หลายกรณีไม่ต้องตรวจ แต่ต้องตอบคำถามสุขภาพในใบคำขออย่างครบถ้วนตามจริง เพราะการแถลงไม่ครบอาจทำให้บริษัทปฏิเสธการจ่ายเคลมภายหลังได้\nกรุณาอย่าพิมพ์ข้อมูลสุขภาพในแชทนี้ ที่ปรึกษาจะคุยรายละเอียดกับคุณโดยตรง',['line','เมนูหลัก']],
+'เคลมอย่างไร':[['เคลม','claim','เบิก','โรงพยาบาล'],'โดยทั่วไปมี 2 แบบ\n• ใช้สิทธิที่โรงพยาบาลคู่สัญญา แสดงบัตรประชาชนหรือบัตรประกัน\n• สำรองจ่ายก่อน แล้วยื่นเอกสารเบิกภายหลัง\nลูกค้าของ LifeBrokerTH ทักมาได้เลย ผมช่วยดูขั้นตอนและเอกสารให้',['line','เมนูหลัก']],
+'ปรึกษามีค่าใช้จ่ายไหม':[['ฟรี','ค่าปรึกษา','ค่าใช้จ่ายไหม','เสียเงิน'],'ปรึกษาและขอใบเสนอเบี้ยได้ฟรี ไม่มีข้อผูกมัดครับ ตัดสินใจเองได้หลังเห็นรายละเอียดครบ',['form','line']],
+'คุยกับที่ปรึกษา':[['คุย','ติดต่อ','โทร','เบอร์','line','ไลน์','คน','แอดมิน'],'ติดต่อที่ปรึกษาได้ทาง\n• LINE (ตอบเร็วที่สุด)\n• โทร 099-716-2924\n• หรือกรอกฟอร์ม แล้วจะติดต่อกลับ',['line','form','tel']],
+'เมนูหลัก':[['เมนู','สวัสดี','hello','hi','ดีครับ','ดีค่ะ'],'มีอะไรให้ช่วยครับ เลือกคำถามด้านล่าง หรือพิมพ์ถามได้เลย',MENU]
+};
+const say=(html,cls='b')=>{const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;log.append(d);log.scrollTop=log.scrollHeight};
+const chips=list=>{const w=document.createElement('div');w.className='qr';
+  w.innerHTML=list.map(x=>x==='form'?'<button type="button" class="go" data-act="form">ขอใบเสนอเบี้ย</button>':x==='line'?`<a class="ln" href="${LINE}" target="_blank" rel="noopener">คุยทาง LINE</a>`:x==='tel'?'<a href="tel:+66997162924">โทร 099-716-2924</a>':x.startsWith('go:')?`<button type="button" class="go" data-act="form" data-v="${esc(x.slice(3))}">ขอเบี้ย: ${esc(x.slice(3))}</button>`:`<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('');
+  log.append(w);log.scrollTop=log.scrollHeight};
+const answer=k=>{const [,t,q]=KB[k];setTimeout(()=>{say(esc(t));chips(q)},250)};
+const find=q=>{const t=q.toLowerCase();let best=null,sc=0;for(const k in KB){const n=KB[k][0].filter(w=>t.includes(w.toLowerCase())).length+(t.includes(k)?2:0);if(n>sc){sc=n;best=k}}return best};
+const ask=q=>{say(esc(q),'u');const k=KB[q]?q:find(q);
+  if(k)answer(k);else setTimeout(()=>{say('ขออภัยครับ คำถามนี้ผมยังตอบอัตโนมัติไม่ได้ ส่งคำถามให้ที่ปรึกษาทาง LINE ได้เลย จะตอบกลับโดยเร็ว');chips(['line','form','เมนูหลัก'])},250)};
+let started=false;
+const open=v=>{box.classList.toggle('open',v);btn.setAttribute('aria-expanded',v);
+  if(v&&!started){started=true;say('สวัสดีครับ ผมเป็นผู้ช่วยตอบคำถามเบื้องต้นของ LifeBrokerTH\nกรุณาอย่าพิมพ์ข้อมูลส่วนตัว เลขบัตร หรือข้อมูลสุขภาพในแชทนี้นะครับ');chips(MENU)}
+  if(v)setTimeout(()=>$('cq').focus(),50)};
+btn.addEventListener('click',()=>open(!box.classList.contains('open')));
+$('cx').addEventListener('click',()=>{open(false);btn.focus()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open')){open(false);btn.focus()}});
+log.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.q)ask(b.dataset.q);
+  if(b.dataset.act==='form'){if(b.dataset.v){const c=[...document.querySelectorAll('#interest input')].find(x=>x.value===b.dataset.v);if(c&&!c.checked)c.checked=true}open(false);$('quote').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('name').focus({preventScroll:true}),600)}});
+$('cform').addEventListener('submit',e=>{e.preventDefault();const q=$('cq').value.trim();if(!q)return;$('cq').value='';ask(q)});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
