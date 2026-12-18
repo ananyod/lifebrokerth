@@ -20,7 +20,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f8f8f8,#130c22);--card:light-dark(#ffffff,#1f1535);--ink:light-dark(#444444,#e9e4f5);--head:light-dark(#4b2885,#d9c9ff);
 --mute:light-dark(#6b6478,#b3a9c9);--line:light-dark(#e6e1f0,#34284f);--lav:light-dark(#e5e4ff,#2a1f45);
---pur:#4b2885;--pur2:#7048b9;--amb:#fcaf17;--pend:light-dark(#fff3cd,#3a2f0a);--pendink:light-dark(#7a5a00,#ffd772)}
+--pur:#4b2885;--ico:light-dark(#4b2885,#c9b3ff);--pur2:#7048b9;--amb:#fcaf17;--pend:light-dark(#fff3cd,#3a2f0a);--pendink:light-dark(#7a5a00,#ffd772)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
@@ -84,7 +84,8 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .cat svg{width:44px;height:44px;display:block;margin:0 auto 8px}
 
 /* why */
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-top:10px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:10px}
+@media(max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:460px){.why{grid-template-columns:minmax(0,1fr)}}
 .why div{text-align:center}
 .why .ring{width:150px;height:150px;border-radius:50%;margin:0 auto 14px;background:var(--lav);display:grid;place-items:center;border:6px solid var(--card);box-shadow:0 6px 18px rgba(75,40,133,.15)}
 .why .ring svg{width:76px;height:76px}
@@ -350,7 +351,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
 <script>
 {
 const $=i=>document.getElementById(i);
-const P='#4b2885',A='#fcaf17';
+const P='var(--ico)',A='#fcaf17';
 const ico={
 life:`<path d="M24 41s-15-9-15-20a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 11-15 20-15 20z" fill="none" stroke="${P}" stroke-width="3"/><path d="M17 24h5l2-4 3 8 2-4h3" fill="none" stroke="${A}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
 umb:`<path d="M6 24a18 18 0 0 1 36 0z" fill="none" stroke="${P}" stroke-width="3" stroke-linejoin="round"/><path d="M24 24v13a4 4 0 0 1-8 0" fill="none" stroke="${A}" stroke-width="3" stroke-linecap="round"/>`,
