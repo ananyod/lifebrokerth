@@ -52,12 +52,17 @@ nav{display:flex;align-items:center;gap:22px;max-width:1180px;margin:0 auto;padd
 .logo b{color:#e89a00;font-weight:600}
 .menu{display:flex;gap:22px;margin-left:auto;font-size:16px}
 .menu a{text-decoration:none;color:var(--ink);white-space:nowrap}.menu a:hover{color:var(--pur2)}
-nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px;flex:none}
 .call{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--head);font-weight:600;font-size:15px}
 .call svg{width:22px;height:22px}
 @media(max-width:1150px){.menu{display:none}.call{margin-left:auto}}
 .btn,.call{white-space:nowrap}
 @media(max-width:480px){.call span{display:none}}
+.lang{display:flex;border:1.5px solid var(--line,#ddd);border-radius:999px;padding:2px;flex:none}
+.lang button{border:0;background:transparent;font:600 13px Prompt,sans-serif;color:var(--mute,#666);padding:5px 10px;border-radius:999px;cursor:pointer;min-width:38px}
+.lang button[aria-pressed=true]{background:#4b2885;color:#fff}
+@media(max-width:1340px){nav{gap:14px}.menu{gap:16px;font-size:15px}}
+@media(max-width:1240px){.menu{display:none}.lang{margin-left:auto}.call{margin-left:0}}
 .note{background:var(--lav);color:var(--head);font-size:13.5px;text-align:center;padding:6px 16px}
 
 /* hero carousel */
@@ -322,6 +327,7 @@ header.sc{box-shadow:0 6px 22px rgba(40,20,80,.14)}
 .cin button{width:44px;height:44px;border-radius:50%;border:0;background:var(--pur);color:#fff;font-size:18px;cursor:pointer;flex:none}
 .cft{font-size:12px;color:var(--mute);text-align:center;padding:0 10px 8px;background:var(--card)}
 @media(max-width:480px){#cbtn span{display:none}#cbtn{padding:0 15px}#cbox{right:8px;left:8px;width:auto;bottom:80px}}
+@media(max-width:720px){#cbtn{bottom:calc(80px + env(safe-area-inset-bottom,0px));height:52px}#cbox{bottom:calc(140px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 170px)}}
 </style>
 </head>
 <body>
@@ -331,6 +337,7 @@ header.sc{box-shadow:0 6px 22px rgba(40,20,80,.14)}
       <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 6 8v11c0 9 6 15 14 18" fill="none" stroke="#4b2885" stroke-width="3.2" stroke-linejoin="round"/><path d="M20 3l14 5v11c0 9-6 15-14 18" fill="none" stroke="#fcaf17" stroke-width="3.2" stroke-linejoin="round"/><path d="M8 7h6l18 27h-6z" fill="#4b2885"/><path d="M32 7h-6L8 34h6z" fill="#fcaf17"/><path d="M27 10 13 31" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
       <span>LifeBroker<b>TH</b></span></a>
     <div class="menu"><a href="#products">ประกันของเรา</a><a href="#why">ทำไมต้องปรึกษา</a><a href="#about">เกี่ยวกับ</a><a href="#calc">คำนวณทุน</a><a href="#faq">คำถามที่พบบ่อย</a><a href="#contact">ติดต่อ</a></div>
+    <div class="lang" role="group" aria-label="Language / ภาษา"><button type="button" data-l="th" aria-pressed="true">TH</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
     <a class="call" href="tel:+66997162924"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3l3 5-2 2a11 11 0 0 0 6 6l2-2 5 3-1 4C11 21 3 13 3 4z" fill="#4b2885"/></svg><span>099-716-2924</span></a>
     <a class="btn amb" href="#quote">ขอใบเสนอเบี้ย</a>
   </nav>
@@ -697,19 +704,19 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const MENU=['ประกันแบบไหนเหมาะกับฉัน','เบี้ยประกันเท่าไร','ลดหย่อนภาษีได้ไหม','ระยะเวลารอคอยคืออะไร','ต้องตรวจสุขภาพไหม','เคลมอย่างไร','ปรึกษามีค่าใช้จ่ายไหม','คุยกับที่ปรึกษา'];
 // answers: [keywords, text, quick replies]
 const KB={
-'ประกันแบบไหนเหมาะกับฉัน':[['เหมาะ','แบบไหน','เลือก','แนะนำ','ควรทำ'],'ตอบคำถามสั้นๆ 1 ข้อ เพื่อดูว่าควรเริ่มจากความคุ้มครองแบบไหนครับ\nตอนนี้คุณอยู่ช่วงชีวิตไหน?',['วัยเริ่มทำงาน','มีครอบครัว/ลูก','มีภาระหนี้ บ้าน รถ','ใกล้เกษียณ']],
+'ประกันแบบไหนเหมาะกับฉัน':[['เหมาะ','แบบไหน','เลือก','แนะนำ','ควรทำ','which','suit','recommend','should i'],'ตอบคำถามสั้นๆ 1 ข้อ เพื่อดูว่าควรเริ่มจากความคุ้มครองแบบไหนครับ\nตอนนี้คุณอยู่ช่วงชีวิตไหน?',['วัยเริ่มทำงาน','มีครอบครัว/ลูก','มีภาระหนี้ บ้าน รถ','ใกล้เกษียณ']],
 'วัยเริ่มทำงาน':[[],'ช่วงเริ่มทำงาน ส่วนใหญ่ควรเริ่มจาก\n• ประกันสุขภาพ ดูแลค่ารักษาพยาบาล\n• ประกันโรคร้ายแรง เพราะเบี้ยมักถูกกว่าเมื่อเริ่มตอนอายุน้อย\n• ออมเงินระยะยาว ถ้ายังมีงบเหลือ',['go:สุขภาพ','go:โรคร้ายแรง','เมนูหลัก']],
 'มีครอบครัว/ลูก':[[],'เมื่อมีคนที่ต้องดูแล สิ่งสำคัญคือ\n• ประกันชีวิต ให้ครอบครัวมีเงินก้อนหากเกิดเหตุไม่คาดฝัน\n• ประกันสุขภาพของตัวเองและลูก\n• วางแผนออมเพื่อการศึกษาบุตร',['go:ประกันชีวิต/ตลอดชีพ','go:สุขภาพ','เมนูหลัก']],
 'มีภาระหนี้ บ้าน รถ':[[],'ถ้ามีหนี้ระยะยาว ควรมีประกันชีวิตที่ทุนประกันพอจะปิดหนี้ได้ เพื่อไม่ให้ภาระตกไปที่ครอบครัว และควรมีความคุ้มครองโรคร้ายแรงหรืออุบัติเหตุ เผื่อกรณีทำงานไม่ได้ชั่วคราว',['go:ประกันชีวิต/ตลอดชีพ','go:โรคร้ายแรง','เมนูหลัก']],
 'ใกล้เกษียณ':[[],'ช่วงใกล้เกษียณ มักให้ความสำคัญกับ\n• แผนบำนาญ สร้างรายได้หลังเกษียณ\n• ประกันสุขภาพระยะยาว\n• การส่งต่อมรดกด้วยประกันชีวิต',['go:ออม/เกษียณ','go:สุขภาพ','เมนูหลัก']],
-'เบี้ยประกันเท่าไร':[['เบี้ย','ราคา','กี่บาท','เท่าไร','เท่าไหร่','แพง','ถูก','ค่าใช้จ่ายต่อปี'],'เบี้ยประกันขึ้นกับอายุ เพศ อาชีพ แบบประกัน และทุนประกันที่เลือก จึงตอบเป็นตัวเลขเดียวไม่ได้ครับ\nกรอกฟอร์มขอใบเสนอเบี้ย (ใช้เวลาไม่ถึง 2 นาที) ที่ปรึกษาจะส่งตัวเลขที่ตรงกับคุณให้',['form','line','เมนูหลัก']],
-'ลดหย่อนภาษีได้ไหม':[['ภาษี','ลดหย่อน'],'เบี้ยประกันชีวิต ประกันสุขภาพ และประกันบำนาญ นำไปใช้สิทธิลดหย่อนภาษีเงินได้บุคคลธรรมดาได้ ตามเงื่อนไขและเพดานที่กรมสรรพากรกำหนด ซึ่งแต่ละแบบประกันมีเงื่อนไขต่างกัน\nที่ปรึกษาช่วยเลือกแบบที่ใช้สิทธิได้ตรงกับรายได้ของคุณ ส่วนการคำนวณภาษีจริงควรตรวจสอบกับกรมสรรพากรหรือผู้เชี่ยวชาญภาษี',['go:ลดหย่อนภาษี','เมนูหลัก']],
-'ระยะเวลารอคอยคืออะไร':[['รอคอย','waiting'],'ระยะเวลารอคอย คือช่วงเวลาหลังกรมธรรม์เริ่มมีผล ที่บางความคุ้มครองยังเคลมไม่ได้ พบบ่อยในประกันสุขภาพและโรคร้ายแรง ส่วนความคุ้มครองจากอุบัติเหตุมักไม่มีระยะรอคอย\nระยะเวลาจริงต่างกันไปตามแบบประกัน ที่ปรึกษาจะอธิบายให้ชัดก่อนตัดสินใจ',['go:สุขภาพ','เมนูหลัก']],
-'ต้องตรวจสุขภาพไหม':[['ตรวจ','สุขภาพก่อน','โรคประจำตัว','แถลง'],'ขึ้นกับอายุ ทุนประกัน และแบบประกัน หลายกรณีไม่ต้องตรวจ แต่ต้องตอบคำถามสุขภาพในใบคำขออย่างครบถ้วนตามจริง เพราะการแถลงไม่ครบอาจทำให้บริษัทปฏิเสธการจ่ายเคลมภายหลังได้\nกรุณาอย่าพิมพ์ข้อมูลสุขภาพในแชทนี้ ที่ปรึกษาจะคุยรายละเอียดกับคุณโดยตรง',['line','เมนูหลัก']],
-'เคลมอย่างไร':[['เคลม','claim','เบิก','โรงพยาบาล'],'โดยทั่วไปมี 2 แบบ\n• ใช้สิทธิที่โรงพยาบาลคู่สัญญา แสดงบัตรประชาชนหรือบัตรประกัน\n• สำรองจ่ายก่อน แล้วยื่นเอกสารเบิกภายหลัง\nลูกค้าของ LifeBrokerTH ทักมาได้เลย ผมช่วยดูขั้นตอนและเอกสารให้',['line','เมนูหลัก']],
-'ปรึกษามีค่าใช้จ่ายไหม':[['ฟรี','ค่าปรึกษา','ค่าใช้จ่ายไหม','เสียเงิน'],'ปรึกษาและขอใบเสนอเบี้ยได้ฟรี ไม่มีข้อผูกมัดครับ ตัดสินใจเองได้หลังเห็นรายละเอียดครบ',['form','line']],
-'คุยกับที่ปรึกษา':[['คุย','ติดต่อ','โทร','เบอร์','line','ไลน์','คน','แอดมิน'],'ติดต่อที่ปรึกษาได้ทาง\n• LINE (ตอบเร็วที่สุด)\n• โทร 099-716-2924\n• หรือกรอกฟอร์ม แล้วจะติดต่อกลับ',['line','form','tel']],
-'เมนูหลัก':[['เมนู','สวัสดี','hello','hi','ดีครับ','ดีค่ะ'],'มีอะไรให้ช่วยครับ เลือกคำถามด้านล่าง หรือพิมพ์ถามได้เลย',MENU]
+'เบี้ยประกันเท่าไร':[['เบี้ย','ราคา','กี่บาท','เท่าไร','เท่าไหร่','แพง','ถูก','ค่าใช้จ่ายต่อปี','premium','price','how much','cost','expensive','cheap'],'เบี้ยประกันขึ้นกับอายุ เพศ อาชีพ แบบประกัน และทุนประกันที่เลือก จึงตอบเป็นตัวเลขเดียวไม่ได้ครับ\nกรอกฟอร์มขอใบเสนอเบี้ย (ใช้เวลาไม่ถึง 2 นาที) ที่ปรึกษาจะส่งตัวเลขที่ตรงกับคุณให้',['form','line','เมนูหลัก']],
+'ลดหย่อนภาษีได้ไหม':[['ภาษี','ลดหย่อน','tax','deduct'],'เบี้ยประกันชีวิต ประกันสุขภาพ และประกันบำนาญ นำไปใช้สิทธิลดหย่อนภาษีเงินได้บุคคลธรรมดาได้ ตามเงื่อนไขและเพดานที่กรมสรรพากรกำหนด ซึ่งแต่ละแบบประกันมีเงื่อนไขต่างกัน\nที่ปรึกษาช่วยเลือกแบบที่ใช้สิทธิได้ตรงกับรายได้ของคุณ ส่วนการคำนวณภาษีจริงควรตรวจสอบกับกรมสรรพากรหรือผู้เชี่ยวชาญภาษี',['go:ลดหย่อนภาษี','เมนูหลัก']],
+'ระยะเวลารอคอยคืออะไร':[['รอคอย','waiting','wait'],'ระยะเวลารอคอย คือช่วงเวลาหลังกรมธรรม์เริ่มมีผล ที่บางความคุ้มครองยังเคลมไม่ได้ พบบ่อยในประกันสุขภาพและโรคร้ายแรง ส่วนความคุ้มครองจากอุบัติเหตุมักไม่มีระยะรอคอย\nระยะเวลาจริงต่างกันไปตามแบบประกัน ที่ปรึกษาจะอธิบายให้ชัดก่อนตัดสินใจ',['go:สุขภาพ','เมนูหลัก']],
+'ต้องตรวจสุขภาพไหม':[['ตรวจ','สุขภาพก่อน','โรคประจำตัว','แถลง','exam','check-up','checkup','medical','pre-existing','declar'],'ขึ้นกับอายุ ทุนประกัน และแบบประกัน หลายกรณีไม่ต้องตรวจ แต่ต้องตอบคำถามสุขภาพในใบคำขออย่างครบถ้วนตามจริง เพราะการแถลงไม่ครบอาจทำให้บริษัทปฏิเสธการจ่ายเคลมภายหลังได้\nกรุณาอย่าพิมพ์ข้อมูลสุขภาพในแชทนี้ ที่ปรึกษาจะคุยรายละเอียดกับคุณโดยตรง',['line','เมนูหลัก']],
+'เคลมอย่างไร':[['เคลม','claim','เบิก','โรงพยาบาล','hospital','reimburs'],'โดยทั่วไปมี 2 แบบ\n• ใช้สิทธิที่โรงพยาบาลคู่สัญญา แสดงบัตรประชาชนหรือบัตรประกัน\n• สำรองจ่ายก่อน แล้วยื่นเอกสารเบิกภายหลัง\nลูกค้าของ LifeBrokerTH ทักมาได้เลย ผมช่วยดูขั้นตอนและเอกสารให้',['line','เมนูหลัก']],
+'ปรึกษามีค่าใช้จ่ายไหม':[['ฟรี','ค่าปรึกษา','ค่าใช้จ่ายไหม','เสียเงิน','free','fee','charge'],'ปรึกษาและขอใบเสนอเบี้ยได้ฟรี ไม่มีข้อผูกมัดครับ ตัดสินใจเองได้หลังเห็นรายละเอียดครบ',['form','line']],
+'คุยกับที่ปรึกษา':[['คุย','ติดต่อ','โทร','เบอร์','line','ไลน์','คน','แอดมิน','talk','contact','call','phone','advisor','agent','human'],'ติดต่อที่ปรึกษาได้ทาง\n• LINE (ตอบเร็วที่สุด)\n• โทร 099-716-2924\n• หรือกรอกฟอร์ม แล้วจะติดต่อกลับ',['line','form','tel']],
+'เมนูหลัก':[['เมนู','สวัสดี','hello','hi','ดีครับ','ดีค่ะ','menu'],'มีอะไรให้ช่วยครับ เลือกคำถามด้านล่าง หรือพิมพ์ถามได้เลย',MENU]
 };
 const say=(html,cls='b')=>{const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;log.append(d);log.scrollTop=log.scrollHeight};
 const chips=list=>{const w=document.createElement('div');w.className='qr';
@@ -766,6 +773,162 @@ if(out&&!RM){let cur=Number(out.textContent.replace(/[^\d]/g,''))||0,raf;
   const run=()=>{const tgt=Number(out.textContent.replace(/[^\d]/g,''))||0;cancelAnimationFrame(raf);const from=cur,t0=performance.now();
     const step=t=>{const p=Math.min(1,(t-t0)/500);cur=Math.round(from+(tgt-from)*(1-(1-p)**3));out.textContent=cur.toLocaleString('th-TH')+' บาท';if(p<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
   ['cexp','cyrs','cdebt','cedu','chave'].forEach(i=>document.getElementById(i).addEventListener('input',run))}
+}
+</script>
+<script>
+/* ===== i18n TH/EN ===== */
+{
+const D={
+'ประกันของเรา':'Our plans','ทำไมต้องปรึกษา':'Why consult','เกี่ยวกับ':'About','คำนวณทุน':'Calculator','คำถามที่พบบ่อย':'FAQ','ติดต่อ':'Contact',
+'ขอใบเสนอเบี้ย':'Get a quote',
+'เว็บไซต์ส่วนตัวของที่ปรึกษา ไม่ใช่เว็บไซต์ทางการของบริษัทประกันหรือบริษัทนายหน้าใด':'Personal website of an advisor. Not the official website of any insurer or brokerage.',
+'สวัสดีครับ ผม อนันต์ยศ ทุมมาลา':'Hello, I\'m Ananyod Thommala',
+'วางแผนความคุ้มครอง':'Plan your protection','กับที่ปรึกษาที่เข้าใจชีวิตคุณ':'with an advisor who gets your life',
+'ประกันชีวิต สุขภาพ โรคร้ายแรง และการออมเพื่อเกษียณ ออกแบบให้ตรงกับเป้าหมายและงบประมาณ อธิบายเงื่อนไขครบก่อนตัดสินใจ':'Life, health, critical illness and retirement savings, designed around your goals and budget, with every condition explained before you decide.',
+'ขอใบเสนอเบี้ยฟรี':'Get a free quote','แอด LINE ปรึกษา':'Chat on LINE','อนันต์ยศ ทุมมาลา':'Ananyod Thommala',
+'เจ็บป่วยเมื่อไร ไม่ต้องกังวลค่ารักษา':'Fall ill without worrying about the bills',
+'ประกันสุขภาพและโรคร้ายแรง ช่วยดูแลค่ารักษาและรายได้ที่อาจหายไป ตามเงื่อนไขกรมธรรม์':'Health and critical illness cover helps with medical costs and lost income, subject to policy terms.',
+'เช็คเบี้ยสุขภาพ':'Check health premiums',
+'ออมวันนี้ เพื่อเกษียณอย่างมีความสุข':'Save today for a happy retirement',
+'แผนออมทรัพย์และบำนาญ พร้อมความคุ้มครองชีวิต และใช้สิทธิลดหย่อนภาษีได้ตามหลักเกณฑ์ของกรมสรรพากร':'Savings and annuity plans with life cover, eligible for tax deductions under Revenue Department rules.',
+'วางแผนเกษียณ':'Plan retirement',
+'ประกันชีวิต':'Life','สุขภาพ':'Health','โรคร้ายแรง':'Critical illness','อุบัติเหตุ':'Accident','ออมทรัพย์':'Savings','เกษียณ':'Retirement','ลดหย่อนภาษี':'Tax deduction',
+'ทำไมต้องปรึกษา LifeBrokerTH':'Why consult LifeBrokerTH','เริ่มจากความต้องการของคุณ ไม่ใช่จากสินค้า':'We start from your needs, not from a product',
+'เข้าใจความต้องการก่อน':'Understand your needs first','ฟังเป้าหมายและภาระของคุณ ก่อนเสนอแผนใดๆ':'I listen to your goals and commitments before proposing any plan.',
+'อธิบายเงื่อนไขครบ':'Full explanation of terms','ความคุ้มครอง ข้อยกเว้น และระยะเวลารอคอย ชัดเจนก่อนตัดสินใจ':'Coverage, exclusions and waiting periods made clear before you decide.',
+'ออกแบบเฉพาะคุณ':'Designed for you','จัดลำดับความคุ้มครองที่ควรมีก่อน ให้พอดีกับงบประมาณ':'Prioritise the cover you need most, to fit your budget.',
+'ดูแลต่อเนื่อง':'Ongoing care','ช่วยติดตามการต่ออายุ การเคลม และทบทวนแผนเมื่อชีวิตเปลี่ยน':'Help with renewals, claims and plan reviews as your life changes.',
+'วางแผนความคุ้มครองให้ครอบคลุมทุกมิติ':'Protection planning for every part of life',
+'ชมวิดีโอสั้นๆ เพื่อเข้าใจว่าที่ปรึกษาด้านประกันช่วยคุณได้อย่างไร':'Watch a short video on how an insurance advisor can help you',
+'วิดีโอจากช่อง':'Video from the','บน YouTube':'channel on YouTube',
+'รู้จักที่ปรึกษาของคุณ':'Meet your advisor',
+'อนันต์ยศ ทุมมาลา (Ananyod Thommala) · ที่ปรึกษาวางแผนความคุ้มครองทางการเงิน':'Ananyod Thommala · Financial protection advisor',
+'ผมเชื่อว่าประกันที่ดีไม่ใช่แบบที่แพงที่สุด แต่เป็นแบบที่คุณเข้าใจ และจ่ายไหวในระยะยาว ทุกการพูดคุยจึงเริ่มจากเป้าหมาย รายได้ และภาระของคุณก่อน แล้วค่อยเลือกแบบประกันที่เหมาะสม':'I believe good insurance is not the most expensive plan, but one you understand and can afford in the long run. So every conversation starts with your goals, income and commitments, and only then do we choose a suitable plan.',
+'ผมดูแลต่อเนื่องตั้งแต่ยื่นใบคำขอ การต่ออายุ จนถึงวันที่ต้องใช้สิทธิเคลม เพื่อให้ความคุ้มครองที่คุณมีทำงานได้จริงเมื่อถึงเวลา':'I stay with you from application through renewals to the day you need to claim, so your cover actually works when it matters.',
+'ใบอนุญาตผู้แนะนำการลงทุน (IC License)':'Investment Consultant licence (IC License)','เลขที่ 135238':'No. 135238',
+'ความเชี่ยวชาญ':'Expertise','ประกันชีวิต สุขภาพ โรคร้ายแรง เกษียณ':'Life, health, critical illness, retirement',
+'สิ่งที่ผมยึดถือในการให้คำปรึกษา':'My principles as an advisor',
+'ฟังก่อนเสนอ':'Listen before proposing','เข้าใจเป้าหมาย ภาระ และงบประมาณ ก่อนแนะนำแผนใดๆ':'Understand your goals, commitments and budget before recommending anything.',
+'บอกครบทั้งข้อดีและข้อจำกัด':'Pros and limits, all of them','ข้อยกเว้น ระยะเวลารอคอย และเงื่อนไขสำคัญ ต้องชัดก่อนเซ็น':'Exclusions, waiting periods and key conditions are clear before you sign.',
+'ไม่เร่งรัดการตัดสินใจ':'No pressure to decide','เปรียบเทียบให้เห็นภาพ แล้วให้คุณเลือกเองในเวลาที่พร้อม':'Clear comparisons, then you choose when you are ready.',
+'ดูแลหลังการขาย':'After-sales care','ทบทวนแผนเมื่อชีวิตเปลี่ยน และช่วยเรื่องเคลม':'Plan reviews when life changes, and help with claims.',
+'ควรมีทุนประกันชีวิตเท่าไร?':'How much life cover do you need?',
+'ลองคำนวณคร่าวๆ ว่าถ้าเกิดเหตุไม่คาดฝัน ครอบครัวต้องใช้เงินเท่าไร':'A rough estimate of how much your family would need if the unexpected happened',
+'ค่าใช้จ่ายครอบครัวต่อเดือน':'Monthly family expenses','บาท':'THB','จำนวนปีที่อยากให้ครอบครัวอยู่ได้':'Years your family should be covered','ปี':'yrs',
+'หนี้สินคงค้าง (บ้าน รถ อื่นๆ)':'Outstanding debts (home, car, other)','ทุนการศึกษาบุตรที่ต้องเตรียม':'Children\'s education fund needed',
+'เงินออม + ทุนประกันชีวิตที่มีอยู่แล้ว':'Existing savings + life cover',
+'ตัวเลขตั้งต้นเป็นตัวอย่าง แก้ให้ตรงกับคุณได้':'Starting figures are examples. Change them to fit you.',
+'ทุนประกันชีวิตที่ควรมีเพิ่ม (ประมาณ)':'Additional life cover needed (estimate)',
+'สูตร: ค่าใช้จ่าย × 12 × จำนวนปี + หนี้สิน + ทุนการศึกษา − สิ่งที่มีอยู่ เป็นหลักคิดทั่วไปเพื่อประมาณการเท่านั้น ไม่ใช่คำแนะนำเฉพาะบุคคล':'Formula: expenses × 12 × years + debts + education fund − existing. A general rule of thumb for estimates only, not personal advice.',
+'ขอใบเสนอเบี้ยตามทุนนี้':'Get a quote for this amount',
+'ขอใบเสนอเบี้ยง่ายๆ ใน 4 ขั้นตอน':'Get a quote in 4 easy steps',
+'กรอกฟอร์ม':'Fill in the form','ข้อมูลพื้นฐานไม่เกิน 2 นาที':'Basic details, under 2 minutes','คุยความต้องการ':'Talk about your needs','ทาง LINE หรือโทร สั้นๆ':'A short chat on LINE or by phone',
+'รับใบเสนอเบี้ย':'Receive your quote','เปรียบเทียบแผนที่เหมาะสม':'Compare suitable plans','ตัดสินใจเอง':'You decide','ไม่มีข้อผูกมัด':'No obligation',
+'ขอใบเสนอเบี้ยประกัน':'Request an insurance quote',
+'กรอกข้อมูลเบื้องต้น ผมจะติดต่อกลับพร้อมแผนที่เหมาะกับงบประมาณของคุณ ไม่มีข้อผูกมัด':'Share a few details and I will get back to you with plans that fit your budget. No obligation.',
+'สิ่งที่คุณจะได้รับ':'What you get','ใบเสนอเบี้ยที่ตรงกับอายุและงบประมาณ':'A quote matched to your age and budget','เปรียบเทียบความคุ้มครองแบบเข้าใจง่าย':'An easy-to-read coverage comparison','คำอธิบายเงื่อนไขและข้อยกเว้นที่ควรรู้':'Key conditions and exclusions explained',
+'แบบฟอร์มนี้ไม่ขอเลขบัตรประชาชนหรือข้อมูลสุขภาพ รายละเอียดเหล่านั้นจะคุยกันเมื่อพร้อมสมัครจริง':'This form does not ask for ID numbers or health information. We discuss those only when you are ready to apply.',
+'ชื่อ-นามสกุล หรือชื่อเล่น':'Full name or nickname','เพศ':'Gender','เลือก':'Select','ชาย':'Male','หญิง':'Female','วันเกิด':'Date of birth',
+'พิมพ์ได้ทั้ง พ.ศ. และ ค.ศ. หรือกดปุ่มปฏิทิน':'Type in AD or Thai BE year, or use the calendar button',
+'อาชีพ':'Occupation','งบประมาณต่อปี':'Annual budget','ยังไม่แน่ใจ':'Not sure yet',
+'ไม่เกิน 10,000 บาท':'Up to 10,000 THB','10,001–30,000 บาท':'10,001–30,000 THB','30,001–60,000 บาท':'30,001–60,000 THB','60,001–100,000 บาท':'60,001–100,000 THB','มากกว่า 100,000 บาท':'Over 100,000 THB',
+'เบอร์โทร':'Phone','ความคุ้มครองที่สนใจ':'Cover you are interested in','ประกันชีวิต/ตลอดชีพ':'Life / whole life','ออม/เกษียณ':'Savings / retirement','ยังไม่แน่ใจ ขอคำแนะนำ':'Not sure, please advise',
+'ข้อความเพิ่มเติม':'Additional message',
+'ข้าพเจ้ายินยอมให้เก็บและใช้ข้อมูลข้างต้น เพื่อติดต่อกลับและจัดทำใบเสนอเบี้ยประกันเท่านั้น และทราบว่าสามารถขอให้ลบข้อมูลได้ทุกเมื่อ':'I consent to the collection and use of the above information only to contact me and prepare an insurance quote, and I understand I can ask for it to be deleted at any time.',
+'ส่งข้อมูลขอใบเสนอเบี้ย':'Send quote request','กำลังส่ง…':'Sending…',
+'ได้รับข้อมูลแล้ว ขอบคุณครับ':'Received. Thank you!',
+'ผมจะติดต่อกลับโดยเร็ว หากต้องการคุยทันที แอด LINE แล้วส่งข้อความสรุปด้านล่างได้เลย':'I will contact you soon. To talk right away, add me on LINE and send the summary below.',
+'ส่งข้อมูลไม่สำเร็จ':'Sending failed','โหมดสาธิต: ยังไม่ได้ส่งข้อมูล':'Demo mode: nothing was sent',
+'กรุณาคัดลอกข้อความด้านล่าง แล้วส่งทาง LINE แทน ขออภัยในความไม่สะดวกครับ':'Please copy the text below and send it on LINE instead. Sorry for the inconvenience.',
+'คัดลอกข้อความ':'Copy text','คัดลอกแล้ว':'Copied','คัดลอกไม่ได้ ลองเลือกข้อความด้วยตนเอง':'Could not copy. Please select the text manually.','เปิด LINE':'Open LINE','กรอกใหม่':'Start over',
+'กรุณาให้ความยินยอมในการใช้ข้อมูลก่อนส่ง':'Please give consent to the use of your data before sending.',
+'ชื่อ':'name','วันเกิดให้ถูกต้อง':'a valid date of birth','เบอร์โทรหรือ LINE ID':'phone or LINE ID',
+'พิมพ์ต่อให้ครบ วว/ดด/ปปปป':'Keep typing: DD/MM/YYYY','วันเกิดไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง':'Invalid date of birth. Please check again.',
+'ข้อมูลทั่วไป เงื่อนไขจริงเป็นไปตามกรมธรรม์แต่ละแบบ':'General information. Actual terms follow each policy.',
+'ปรึกษาและขอใบเสนอเบี้ยมีค่าใช้จ่ายไหม':'Is there a fee for advice or a quote?',
+'ไม่มีค่าใช้จ่ายและไม่มีข้อผูกมัด คุณตัดสินใจได้เองหลังเห็นรายละเอียดครบ':'No fee and no obligation. You decide after seeing all the details.',
+'เบี้ยประกันคิดจากอะไร':'How are premiums calculated?',
+'เบี้ยขึ้นกับอายุ เพศ อาชีพ สุขภาพ แบบประกัน และทุนประกันที่เลือก จึงต้องคำนวณเป็นรายบุคคล กรอกฟอร์มขอใบเสนอเบี้ยเพื่อรับตัวเลขที่ตรงกับคุณ':'Premiums depend on age, gender, occupation, health, plan and sum insured, so they are calculated individually. Fill in the quote form to get figures for you.',
+'ระยะเวลารอคอยคืออะไร':'What is a waiting period?',
+'คือช่วงหลังกรมธรรม์เริ่มมีผล ที่บางความคุ้มครองยังเคลมไม่ได้ พบบ่อยในประกันสุขภาพและโรคร้ายแรง ส่วนอุบัติเหตุมักคุ้มครองทันที ระยะเวลาจริงขึ้นกับแบบประกัน':'It is the period after a policy starts during which some benefits cannot yet be claimed. It is common in health and critical illness cover, while accident cover usually starts immediately. The actual period depends on the plan.',
+'ต้องตรวจสุขภาพก่อนทำประกันไหม':'Do I need a medical exam first?',
+'ขึ้นกับอายุ ทุนประกัน และแบบประกัน หลายกรณีไม่ต้องตรวจ แต่ต้องแถลงสุขภาพในใบคำขอให้ครบถ้วนตามจริง เพราะการแถลงไม่ครบอาจทำให้ถูกปฏิเสธการเคลมภายหลัง':'It depends on age, sum insured and plan. Often no exam is needed, but you must declare your health fully and truthfully on the application, as incomplete disclosure can lead to a claim being declined later.',
+'เบี้ยประกันนำไปลดหย่อนภาษีได้ไหม':'Are premiums tax-deductible?',
+'เบี้ยประกันชีวิต ประกันสุขภาพ และประกันบำนาญ ใช้สิทธิลดหย่อนภาษีได้ตามเงื่อนไขและเพดานที่กรมสรรพากรกำหนด ซึ่งต่างกันตามแบบประกัน ควรตรวจสอบรายละเอียดกับกรมสรรพากรหรือผู้เชี่ยวชาญภาษี':'Life, health and annuity premiums can be deducted in Thailand within the conditions and limits set by the Revenue Department, which vary by plan. Please check the details with the Revenue Department or a tax professional.',
+'ถ้าเจ็บป่วย เคลมอย่างไร':'How do I claim if I get sick?',
+'ใช้สิทธิที่โรงพยาบาลคู่สัญญาโดยแสดงบัตรประชาชนหรือบัตรประกัน หรือสำรองจ่ายแล้วยื่นเบิกภายหลัง ลูกค้าทักมาได้ ผมช่วยดูขั้นตอนและเอกสารให้':'Use a network hospital by showing your ID or insurance card, or pay first and claim later. Clients can message me and I will help with the steps and documents.',
+'ยกเลิกกรมธรรม์ได้ไหม':'Can I cancel a policy?',
+'กรมธรรม์ประกันชีวิตมีช่วงพิจารณา (Free look) ที่ยกเลิกได้หลังได้รับกรมธรรม์ ตามระยะเวลาที่ระบุในกรมธรรม์ หลังจากนั้นการยกเลิกหรือเวนคืนอาจได้รับเงินคืนน้อยกว่าเบี้ยที่จ่ายไป ควรปรึกษาก่อนตัดสินใจ':'Life policies have a free-look period after delivery, as stated in the policy, during which you can cancel. After that, cancelling or surrendering may return less than the premiums paid, so please talk to me before deciding.',
+'ติดต่อและติดตาม':'Contact and follow','ทักมาได้ทุกช่องทางที่สะดวก':'Reach me on whichever channel suits you',
+'แอดเพื่อนทาง LINE':'Add me on LINE','LifeBrokerTH บน Facebook':'LifeBrokerTH on Facebook','โทรศัพท์':'Phone','อีเมล':'Email',
+'พร้อมวางแผนความคุ้มครองแล้วหรือยัง?':'Ready to plan your protection?',
+'คุยกันก่อนได้ฟรี ไม่มีข้อผูกมัด ผมช่วยดูให้ว่าคุณควรเริ่มจากตรงไหน':'A free chat, no obligation. I will help you see where to start.',
+'คุยทาง LINE':'Chat on LINE','โทร':'Call','ขอเบี้ยฟรี':'Free quote',
+'อนันต์ยศ ทุมมาลา · ที่ปรึกษาวางแผนความคุ้มครองชีวิตและสุขภาพ':'Ananyod Thommala · Life and health protection advisor',
+'โทร 099-716-2924':'Call 099-716-2924','LINE: แอดเพื่อน':'LINE: add friend',
+'ใบอนุญาตผู้แนะนำการลงทุน (IC License) เลขที่ 135238':'Investment Consultant licence (IC License) No. 135238',
+'เว็บไซต์นี้เป็นเว็บไซต์ส่วนตัว ไม่ใช่เว็บไซต์ทางการของบริษัทประกันหรือบริษัทนายหน้าใด ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครองและเงื่อนไขก่อนตัดสินใจทำประกันภัยทุกครั้ง':'This is a personal website, not the official website of any insurer or brokerage. Always make sure you understand the coverage and conditions before buying insurance.',
+'สอบถามเบื้องต้น':'Quick questions','ผู้ช่วย LifeBrokerTH':'LifeBrokerTH assistant','ตอบอัตโนมัติ ข้อมูลทั่วไปเท่านั้น':'Automated replies, general information only',
+'ไม่ใช่คำแนะนำเฉพาะบุคคล เงื่อนไขจริงเป็นไปตามกรมธรรม์':'Not personal advice. Actual terms follow the policy.',
+'LifeBrokerTH หน้าแรก':'LifeBrokerTH home','แบนเนอร์':'Banner','อนันต์ยศ ทุมมาลา ที่ปรึกษาวางแผนความคุ้มครอง':'Ananyod Thommala, protection advisor',
+'โล่ปกป้องหัวใจ':'Shield protecting a heart','กระปุกออมสินและเหรียญ':'Piggy bank and coins','แบนเนอร์ก่อนหน้า':'Previous banner','แบนเนอร์ถัดไป':'Next banner',
+'ประเภทประกัน':'Insurance types','เล่นวิดีโอ':'Play video','ภาพตัวอย่างวิดีโอ':'Video thumbnail','วิดีโอ InsureX: วางแผนความคุ้มครอง':'InsureX video: protection planning',
+'วว/ดด/ปปปป (พ.ศ.)':'DD/MM/YYYY','เลือกจากปฏิทิน':'Pick from calendar','เช่น พนักงานบริษัท':'e.g. office worker','ใส่อย่างน้อย 1 ช่องทาง':'At least one contact',
+'เช่น สะดวกให้ติดต่อช่วงเย็น':'e.g. best to contact me in the evening','ติดต่อด่วน':'Quick contact','ผู้ช่วยตอบคำถามเบื้องต้น':'Quick-question assistant','ปิดแชท':'Close chat',
+'พิมพ์คำถาม เช่น ลดหย่อนภาษี':'Type a question, e.g. tax','พิมพ์คำถาม':'Type a question','ส่งคำถาม':'Send question',
+'LifeBrokerTH | ที่ปรึกษาวางแผนความคุ้มครองชีวิตและสุขภาพ':'LifeBrokerTH | Life and health protection advisor',
+/* chatbot */
+'ประกันแบบไหนเหมาะกับฉัน':'Which cover suits me?','เบี้ยประกันเท่าไร':'How much is the premium?','ลดหย่อนภาษีได้ไหม':'Is it tax-deductible?','ต้องตรวจสุขภาพไหม':'Do I need a medical exam?','เคลมอย่างไร':'How do I claim?','ปรึกษามีค่าใช้จ่ายไหม':'Is advice free?','คุยกับที่ปรึกษา':'Talk to the advisor','เมนูหลัก':'Main menu',
+'วัยเริ่มทำงาน':'Starting my career','มีครอบครัว/ลูก':'Have a family/kids','มีภาระหนี้ บ้าน รถ':'Have a home/car loan','ใกล้เกษียณ':'Near retirement',
+'ตอบคำถามสั้นๆ 1 ข้อ เพื่อดูว่าควรเริ่มจากความคุ้มครองแบบไหนครับ\nตอนนี้คุณอยู่ช่วงชีวิตไหน?':'Answer one quick question to see which cover to start with.\nWhich life stage are you in?',
+'ช่วงเริ่มทำงาน ส่วนใหญ่ควรเริ่มจาก\n• ประกันสุขภาพ ดูแลค่ารักษาพยาบาล\n• ประกันโรคร้ายแรง เพราะเบี้ยมักถูกกว่าเมื่อเริ่มตอนอายุน้อย\n• ออมเงินระยะยาว ถ้ายังมีงบเหลือ':'Early in your career, most people start with\n• Health insurance for medical costs\n• Critical illness cover, as premiums are usually lower when you start young\n• Long-term savings, if budget allows',
+'เมื่อมีคนที่ต้องดูแล สิ่งสำคัญคือ\n• ประกันชีวิต ให้ครอบครัวมีเงินก้อนหากเกิดเหตุไม่คาดฝัน\n• ประกันสุขภาพของตัวเองและลูก\n• วางแผนออมเพื่อการศึกษาบุตร':'When others depend on you, the key items are\n• Life insurance, so your family gets a lump sum if the unexpected happens\n• Health insurance for you and your children\n• A savings plan for your children\'s education',
+'ถ้ามีหนี้ระยะยาว ควรมีประกันชีวิตที่ทุนประกันพอจะปิดหนี้ได้ เพื่อไม่ให้ภาระตกไปที่ครอบครัว และควรมีความคุ้มครองโรคร้ายแรงหรืออุบัติเหตุ เผื่อกรณีทำงานไม่ได้ชั่วคราว':'With long-term debts, consider life cover large enough to pay them off so the burden does not fall on your family, plus critical illness or accident cover in case you cannot work for a while.',
+'ช่วงใกล้เกษียณ มักให้ความสำคัญกับ\n• แผนบำนาญ สร้างรายได้หลังเกษียณ\n• ประกันสุขภาพระยะยาว\n• การส่งต่อมรดกด้วยประกันชีวิต':'Near retirement, people usually focus on\n• Annuity plans for retirement income\n• Long-term health insurance\n• Passing on wealth with life insurance',
+'เบี้ยประกันขึ้นกับอายุ เพศ อาชีพ แบบประกัน และทุนประกันที่เลือก จึงตอบเป็นตัวเลขเดียวไม่ได้ครับ\nกรอกฟอร์มขอใบเสนอเบี้ย (ใช้เวลาไม่ถึง 2 นาที) ที่ปรึกษาจะส่งตัวเลขที่ตรงกับคุณให้':'Premiums depend on age, gender, occupation, plan and sum insured, so there is no single figure.\nFill in the quote form (under 2 minutes) and the advisor will send figures for you.',
+'เบี้ยประกันชีวิต ประกันสุขภาพ และประกันบำนาญ นำไปใช้สิทธิลดหย่อนภาษีเงินได้บุคคลธรรมดาได้ ตามเงื่อนไขและเพดานที่กรมสรรพากรกำหนด ซึ่งแต่ละแบบประกันมีเงื่อนไขต่างกัน\nที่ปรึกษาช่วยเลือกแบบที่ใช้สิทธิได้ตรงกับรายได้ของคุณ ส่วนการคำนวณภาษีจริงควรตรวจสอบกับกรมสรรพากรหรือผู้เชี่ยวชาญภาษี':'Life, health and annuity premiums can be deducted from Thai personal income tax within the conditions and limits set by the Revenue Department, which differ by plan.\nThe advisor can help pick plans that fit your income. For actual tax calculations, check with the Revenue Department or a tax professional.',
+'ระยะเวลารอคอย คือช่วงเวลาหลังกรมธรรม์เริ่มมีผล ที่บางความคุ้มครองยังเคลมไม่ได้ พบบ่อยในประกันสุขภาพและโรคร้ายแรง ส่วนความคุ้มครองจากอุบัติเหตุมักไม่มีระยะรอคอย\nระยะเวลาจริงต่างกันไปตามแบบประกัน ที่ปรึกษาจะอธิบายให้ชัดก่อนตัดสินใจ':'A waiting period is the time after a policy starts during which some benefits cannot yet be claimed. It is common in health and critical illness cover, while accident cover usually has none.\nThe actual period varies by plan, and the advisor will explain it clearly before you decide.',
+'ขึ้นกับอายุ ทุนประกัน และแบบประกัน หลายกรณีไม่ต้องตรวจ แต่ต้องตอบคำถามสุขภาพในใบคำขออย่างครบถ้วนตามจริง เพราะการแถลงไม่ครบอาจทำให้บริษัทปฏิเสธการจ่ายเคลมภายหลังได้\nกรุณาอย่าพิมพ์ข้อมูลสุขภาพในแชทนี้ ที่ปรึกษาจะคุยรายละเอียดกับคุณโดยตรง':'It depends on age, sum insured and plan. Often no exam is needed, but you must answer the health questions on the application fully and truthfully, as incomplete disclosure can lead the insurer to decline a claim later.\nPlease do not type health information in this chat. The advisor will discuss details with you directly.',
+'โดยทั่วไปมี 2 แบบ\n• ใช้สิทธิที่โรงพยาบาลคู่สัญญา แสดงบัตรประชาชนหรือบัตรประกัน\n• สำรองจ่ายก่อน แล้วยื่นเอกสารเบิกภายหลัง\nลูกค้าของ LifeBrokerTH ทักมาได้เลย ผมช่วยดูขั้นตอนและเอกสารให้':'There are usually 2 ways\n• Use a network hospital and show your ID or insurance card\n• Pay first, then submit documents to claim later\nLifeBrokerTH clients can message me and I will help with the steps and documents.',
+'ปรึกษาและขอใบเสนอเบี้ยได้ฟรี ไม่มีข้อผูกมัดครับ ตัดสินใจเองได้หลังเห็นรายละเอียดครบ':'Advice and quotes are free with no obligation. You decide after seeing all the details.',
+'ติดต่อที่ปรึกษาได้ทาง\n• LINE (ตอบเร็วที่สุด)\n• โทร 099-716-2924\n• หรือกรอกฟอร์ม แล้วจะติดต่อกลับ':'Reach the advisor by\n• LINE (fastest reply)\n• Phone 099-716-2924\n• Or fill in the form and I will get back to you',
+'มีอะไรให้ช่วยครับ เลือกคำถามด้านล่าง หรือพิมพ์ถามได้เลย':'How can I help? Pick a question below or type your own.',
+'ขออภัยครับ คำถามนี้ผมยังตอบอัตโนมัติไม่ได้ ส่งคำถามให้ที่ปรึกษาทาง LINE ได้เลย จะตอบกลับโดยเร็ว':'Sorry, I can\'t answer that one automatically yet. Send your question to the advisor on LINE for a quick reply.',
+'สวัสดีครับ ผมเป็นผู้ช่วยตอบคำถามเบื้องต้นของ LifeBrokerTH\nกรุณาอย่าพิมพ์ข้อมูลส่วนตัว เลขบัตร หรือข้อมูลสุขภาพในแชทนี้นะครับ':'Hello, I\'m the LifeBrokerTH quick-question assistant.\nPlease do not type personal details, ID numbers or health information in this chat.'
+};
+const norm=s=>s.replace(/\s+/g,' ').trim(),M=new Map(Object.entries(D).map(([k,v])=>[norm(k),v]));
+const LEG={'ค่าครองชีพ':'Living costs','หนี้สิน':'Debts','การศึกษาบุตร':'Education','มีอยู่แล้ว':'Existing'};
+const P=[[/^([\d,]+) บาท$/,(_,n)=>n+' THB'],
+[/^(ค่าครองชีพ|หนี้สิน|การศึกษาบุตร|มีอยู่แล้ว) ([\d,]+)$/,(_,a,n)=>LEG[a]+' '+n],
+[/^อายุ (\d+) ปี · ค\.ศ\. (\d+) \/ พ\.ศ\. (\d+)$/,(_,a,y,b)=>`Age ${a} · ${y} AD / ${b} BE`],
+[/^กรุณากรอก: (.+)$/,(_,l)=>'Please fill in: '+l.split(', ').map(x=>(M.get(x)||x).toLowerCase().replace('line id','LINE ID')).join(', ')],
+[/^ขอเบี้ย: (.+)$/,(_,x)=>'Quote: '+(M.get(x)||x)],
+[/^แบนเนอร์ (\d+)$/,(_,n)=>'Banner '+n]];
+const tr=s=>{const k=norm(s);if(M.has(k))return M.get(k);for(const[r,f]of P)if(r.test(k))return k.replace(r,f);return null};
+const TH=/[\u0E00-\u0E7F]/,AT=['placeholder','aria-label','alt','title','data-t'],tx=new WeakMap(),at=new WeakMap();
+let lang='th',busy=false;
+const skip=n=>n.closest&&n.closest('script,style,#sum,[data-noi18n]');
+const doText=n=>{const v=n.nodeValue;if(!TH.test(v)||skip(n.parentNode))return;const t=tr(v);if(t==null)return;const m=v.match(/^(\s*)[\s\S]*?(\s*)$/),nv=m[1]+t+m[2];tx.set(n,[v,nv]);n.nodeValue=nv};
+const doEl=e=>{if(skip(e))return;let s=at.get(e);for(const a of AT){const v=e.getAttribute(a);if(!v||!TH.test(v))continue;const t=tr(v);if(t==null)continue;(s||(s={},at.set(e,s)))[a]=[v,t];e.setAttribute(a,t)}};
+const walk=root=>{if(root.nodeType===3)return doText(root);if(root.nodeType!==1)return;doEl(root);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())n.nodeType===3?doText(n):doEl(n)};
+const restore=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){if(n.nodeType===3){const p=tx.get(n);if(p&&n.nodeValue===p[1])n.nodeValue=p[0]}else{const s=at.get(n);if(s)for(const a in s)if(n.getAttribute(a)===s[a][1])n.setAttribute(a,s[a][0])}}};
+/* keep form values Thai so the Sheet stays the same */
+document.querySelectorAll('option:not([value])').forEach(o=>o.value=o.textContent.trim());
+const TT=document.title,mo=new MutationObserver(rs=>{if(lang!=='en'||busy)return;busy=true;
+  for(const r of rs){if(r.type==='childList')r.addedNodes.forEach(walk);else if(r.type==='characterData')doText(r.target);else doEl(r.target)}busy=false});
+mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:AT});
+const btns=document.querySelectorAll('.lang button');
+const set=(l,save)=>{lang=l;busy=true;if(l==='en'){walk(document.body);document.title=tr(TT)||TT}else{restore();document.title=TT}busy=false;
+  document.documentElement.lang=l;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  if(save)try{localStorage.setItem('lbth-lang',l)}catch(_){}};
+btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.l,true)));
+/* calculator prefill message in English */
+const cg=document.getElementById('cgo');if(cg)cg.addEventListener('click',()=>{if(lang!=='en')return;const m=document.getElementById('msg'),x=m.value.match(/ประมาณ ([\d,]+) บาท/);if(x)m.value='I would like about '+x[1]+' THB of life cover (from the website calculator)'});
+let q=null;try{q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lbth-lang')}catch(_){}
+if(!q&&!/^th\b/i.test(navigator.language||'th')&&!/^th\b/i.test((navigator.languages||[])[0]||'th'))q='en';
+set(q==='en'?'en':'th',false);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
