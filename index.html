@@ -269,6 +269,18 @@ header.sc{box-shadow:0 6px 22px rgba(40,20,80,.14)}
  .ctab img{transition:transform .4s}.ctab:hover img{transform:scale(1.06) rotate(-2deg)}
 }
 
+
+/* video */
+.vid{max-width:900px;margin:0 auto;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#1d1036;box-shadow:0 20px 44px rgba(52,27,99,.22);position:relative}
+.vid button{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative}
+.vid button:focus-visible{outline:3px solid var(--amb);outline-offset:-3px}
+.vid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.vid button:hover img{transform:scale(1.04)}
+.vid .pl{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#fcaf17;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(252,175,23,.3)}
+.vid .pl svg{width:38px;height:38px;margin-left:4px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (prefers-reduced-motion:no-preference){.vid .pl{animation:pulse 2s ease-out infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(252,175,23,.55)}100%{box-shadow:0 0 0 22px rgba(252,175,23,0)}}}
+
 /* chatbot */
 #cbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:8px;height:56px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--pur);color:#fff;font:600 16px Prompt,sans-serif;cursor:pointer;box-shadow:0 10px 24px rgba(40,15,90,.35)}
 #cbtn svg{width:26px;height:26px}
@@ -360,6 +372,13 @@ header.sc{box-shadow:0 6px 22px rgba(40,20,80,.14)}
   <h2>ทำไมต้องปรึกษา LifeBrokerTH</h2>
   <p class="lead">เริ่มจากความต้องการของคุณ ไม่ใช่จากสินค้า</p>
   <div class="why" id="whys"></div>
+</div></section>
+
+<section class="band" id="video"><div class="wrap">
+  <h2>วางแผนความคุ้มครองให้ครอบคลุมทุกมิติ</h2>
+  <p class="lead">ชมวิดีโอสั้นๆ เพื่อเข้าใจว่าที่ปรึกษาด้านประกันช่วยคุณได้อย่างไร</p>
+  <div class="vid"><button type="button" id="vplay" aria-label="เล่นวิดีโอ"><img src="https://i.ytimg.com/vi/03uQfJld4bo/hqdefault.jpg" alt="ภาพตัวอย่างวิดีโอ" width="480" height="360" loading="lazy"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#2a1700"/></svg></span></button></div>
+  <p class="small" style="text-align:center;margin-top:10px">วิดีโอจากช่อง <a href="https://www.youtube.com/@InsureXThailand" target="_blank" rel="noopener">InsureX Thailand</a> บน YouTube</p>
 </div></section>
 
 <section class="band about" id="about"><div class="wrap ab2">
@@ -693,12 +712,15 @@ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScrol
 document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))setTimeout(()=>hdr.classList.remove('up'),900)});
 // scroll reveal
 if(!RM&&'IntersectionObserver' in window){
-  const sel='main h2,.lead,.cat,.why>div,.ab2>div,.promise li,.step,.cin2,.cres,.qside,#f,.faq details,.ch,.ctab';
+  const sel='main h2,.lead,.vid,.cat,.why>div,.ab2>div,.promise li,.step,.cin2,.cres,.qside,#f,.faq details,.ch,.ctab';
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll(sel).forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)return;
     const sib=[...el.parentElement.children].filter(x=>x.matches(sel));const k=Math.max(0,sib.indexOf(el));
     el.classList.add('rv');el.style.transitionDelay=Math.min(k,6)*80+'ms';io.observe(el)});
 }
+// youtube facade: load player only on click (faster page, no tracking until play)
+const vp=document.getElementById('vplay');
+if(vp)vp.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/03uQfJld4bo?autoplay=1&rel=0';f.title='วิดีโอ InsureX: วางแผนความคุ้มครอง';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;vp.replaceWith(f)});
 // count-up for calculator result
 const out=document.getElementById('cout');
 if(out&&!RM){let cur=Number(out.textContent.replace(/[^\d]/g,''))||0,raf;
