@@ -49,11 +49,12 @@ nav{display:flex;align-items:center;gap:22px;max-width:1180px;margin:0 auto;padd
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 22px Prompt,sans-serif;color:light-dark(#4b2885,#efe8fb);letter-spacing:.2px}
 .logo b{color:#e89a00;font-weight:600}
 .menu{display:flex;gap:22px;margin-left:auto;font-size:16px}
-.menu a{text-decoration:none;color:var(--ink)}.menu a:hover{color:var(--pur2)}
+.menu a{text-decoration:none;color:var(--ink);white-space:nowrap}.menu a:hover{color:var(--pur2)}
 nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .call{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--head);font-weight:600;font-size:15px}
 .call svg{width:22px;height:22px}
-@media(max-width:900px){.menu{display:none}.call{margin-left:auto}}
+@media(max-width:1150px){.menu{display:none}.call{margin-left:auto}}
+.btn,.call{white-space:nowrap}
 @media(max-width:480px){.call span{display:none}}
 .note{background:var(--lav);color:var(--head);font-size:13.5px;text-align:center;padding:6px 16px}
 
@@ -72,7 +73,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .dots{display:flex;justify-content:center;align-items:center;gap:8px;margin:14px 0 0}
 .dots button{width:12px;height:12px;border-radius:99px;border:0;background:#cfc6e2;padding:0;cursor:pointer}
 .dots button[aria-current=true]{width:34px;background:var(--amb)}
-.arw{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--pur);font-size:22px;cursor:pointer;box-shadow:0 2px 8px rgba(40,20,80,.15)}
+.dots .arw{width:44px;height:44px;margin:0 6px;border-radius:50%;border:0;background:var(--card);color:var(--pur);font-size:22px;cursor:pointer;box-shadow:0 2px 8px rgba(40,20,80,.15)}
 
 /* category tiles */
 .cats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;max-width:1180px;margin:22px auto 0}
