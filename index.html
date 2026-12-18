@@ -213,7 +213,7 @@ h2::after{content:"";display:block;width:48px;height:4px;border-radius:4px;backg
 .why .ring{transition:transform .25s}
 .why div:hover .ring{transform:translateY(-6px)}
 /* steps timeline */
-.steps{position:relative;gap:12px}
+.steps{position:relative;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .steps::before{content:"";position:absolute;top:27px;left:12.5%;right:12.5%;height:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 10px,transparent 10px 18px)}
 .step{background:none;box-shadow:none;color:#fff;padding:0 8px;position:relative}
 .step i{width:56px;height:56px;box-shadow:0 0 0 6px rgba(252,175,23,.25)}
@@ -282,7 +282,7 @@ h2::after{content:"";display:block;width:48px;height:4px;border-radius:4px;backg
     <div class="slide me" id="s1">
       <div>
         <p class="hi">สวัสดีครับ ผม อนันต์ยศ ทุมมาลา</p>
-        <h1>วางแผนความคุ้มครอง กับที่ปรึกษาที่เข้าใจชีวิตคุณ</h1>
+        <h1>วางแผนความคุ้มครอง<br>กับที่ปรึกษาที่เข้าใจชีวิตคุณ</h1>
         <p>ประกันชีวิต สุขภาพ โรคร้ายแรง และการออมเพื่อเกษียณ ออกแบบให้ตรงกับเป้าหมายและงบประมาณ อธิบายเงื่อนไขครบก่อนตัดสินใจ</p>
         <div class="cta"><a class="btn amb" href="#quote">ขอใบเสนอเบี้ยฟรี</a><a class="btn line" href="https://lin.ee/VZSvsda" target="_blank" rel="noopener">แอด LINE ปรึกษา</a></div>
       </div>
