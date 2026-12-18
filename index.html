@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LifeBrokerTH</title>
+<meta name="claude:search" content="Thai personal website prototype for a life insurance broker brand called LifeBrokerTH. Visitors read about the advisor, browse protection needs such as whole life, critical illness, health, retirement savings and tax planning, and fill in a quote request form. Purple, amber and white landing page with an illustrated umbrella-over-family hero, like a one-page agent site.">
+<meta name="description" content="LifeBrokerTH ที่ปรึกษาวางแผนความคุ้มครองประกันชีวิต สุขภาพ โรคร้ายแรง ออมเงินและเกษียณ ขอใบเสนอเบี้ยฟรี ปรึกษาผ่าน LINE, Facebook, Instagram">
+<meta name="keywords" content="ประกันชีวิต, ประกันสุขภาพ, ประกันโรคร้ายแรง, วางแผนเกษียณ, ลดหย่อนภาษี, นายหน้าประกันชีวิต, LifeBrokerTH">
+<meta property="og:title" content="LifeBrokerTH | วางแผนความคุ้มครองชีวิตและสุขภาพ">
+<meta property="og:description" content="ปรึกษาและขอใบเสนอเบี้ยประกันชีวิต สุขภาพ โรคร้ายแรง ออมเงินและเกษียณ">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="th_TH">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M20 3 6 8v11c0 9 6 15 14 18' fill='none' stroke='%234b2288' stroke-width='3.2' stroke-linejoin='round'/><path d='M20 3l14 5v11c0 9-6 15-14 18' fill='none' stroke='%23f2a51f' stroke-width='3.2' stroke-linejoin='round'/><path d='M8 7h6l18 27h-6z' fill='%234b2288'/><path d='M32 7h-6L8 34h6z' fill='%23f2a51f'/><path d='M27 10 13 31' stroke='%23fff' stroke-width='1.4' stroke-linecap='round'/></svg>">
+<meta name="theme-color" content="#4b2288">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120a20);--ink:light-dark(#1d1430,#eef2fb);--mute:light-dark(#5a4d70,#b9aed0);
+--blue:#4b2288;--deep:light-dark(#3a1670,#1c0b36);--sky:light-dark(#f3eefb,#1a1030);--card:light-dark(#ffffff,#22163d);
+--line:light-dark(#e2d8f2,#3a2a5c);--acc:#f2a51f;--accink:#2a1400;--pend:light-dark(#fff3cd,#3a2f0a);--pendink:light-dark(#7a5a00,#ffd772)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Prompt,Sarabun,system-ui,sans-serif;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.2vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.pend{display:inline-block;background:var(--pend);color:var(--pendink);border-radius:6px;padding:1px 8px;font-size:14px;font-weight:600}
+.note{background:var(--deep);color:#efe8fb;font-size:14px;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:700 21px Prompt,sans-serif;text-decoration:none;color:var(--ink)}
+.logo span{color:light-dark(#4b2288,#efe8fb)}.logo b{color:#e8980c}
+.links{display:flex;gap:18px;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--ink)}
+@media(max-width:760px){.links{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--acc);color:var(--accink);font:600 17px Prompt,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+.hero{background:linear-gradient(160deg,#4b2288,#2a0f52);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:#e6dcf7;font-size:18px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.hero ul{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;color:#e6dcf7;font-size:15px}
+.hero li::before{content:"✓ ";color:var(--acc);font-weight:700}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:520px;margin:0 auto}}
+.sky{background:var(--sky)}
+.about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:700px){.about{grid-template-columns:minmax(0,1fr)}}
+.photo{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px;background:#dfe3e8;box-shadow:0 16px 32px rgba(58,22,112,.2)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 24px;margin-top:18px;font-size:16px}
+.facts div{border-top:2px solid var(--line);padding-top:8px}
+.facts span{display:block;color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.svc svg{width:44px;height:44px;margin-bottom:10px}
+.svc p{color:var(--mute);font-size:16px;margin:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:22px}
+.step{border-left:4px solid var(--acc);padding:4px 0 4px 14px}
+.step strong{font:600 18px Prompt,sans-serif;display:block}
+.step span{color:var(--mute);font-size:16px}
+.quote{background:var(--deep);color:#fff}
+.quote .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:860px){.quote .wrap{grid-template-columns:minmax(0,1fr)}}
+.quote p{color:#e6dcf7}
+form{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+.full{grid-column:1/-1}
+label{display:block;font-size:15px;font-weight:600;margin-bottom:5px}
+label i{font-style:normal;color:#d93a12}
+input,select,textarea{width:100%;min-height:46px;font:16px Sarabun,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;font-weight:400;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;margin:0;cursor:pointer;min-height:44px}
+.chips input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--blue)}
+.chips label:has(input:checked){border-color:var(--blue);background:var(--sky)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;line-height:1.5}
+.consent input{width:20px;height:20px;min-height:0;margin-top:3px;flex:none;accent-color:var(--blue)}
+.small{font-size:14px;color:var(--mute)}
+.err{color:#d93a12;font-size:14px;min-height:1em}
+#done{display:none;background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,30px)}
+#done pre{white-space:pre-wrap;background:var(--sky);border-radius:12px;padding:14px;font:15px/1.6 Sarabun,sans-serif}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:22px}
+.ch{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none}
+.ch svg{width:40px;height:40px;flex:none}
+.ch strong{display:block;font:600 17px Prompt,sans-serif}
+footer{background:#1f0b3d;color:#cbbde6;font-size:14px}
+footer .wrap{display:grid;gap:10px}
+footer strong{color:#fff}
+</style>
+</head>
+<body>
+<div class="note">เว็บไซต์ส่วนตัวของที่ปรึกษา ไม่ใช่เว็บไซต์ทางการของบริษัทใด · ต้นแบบ: ช่องสีเหลืองคือข้อมูลที่รอเติม</div>
+<header><nav>
+  <a class="logo" href="#top" aria-label="LifeBrokerTH หน้าแรก">
+    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 6 8v11c0 9 6 15 14 18" fill="none" stroke="#4b2288" stroke-width="3.2" stroke-linejoin="round"/><path d="M20 3l14 5v11c0 9-6 15-14 18" fill="none" stroke="#f2a51f" stroke-width="3.2" stroke-linejoin="round"/><path d="M8 7h6l18 27h-6z" fill="#4b2288"/><path d="M32 7h-6L8 34h6z" fill="#f2a51f"/><path d="M27 10 13 31" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <span>LifeBroker<b>TH</b></span></a>
+  <div class="links"><a href="#about">เกี่ยวกับ</a><a href="#services">บริการ</a><a href="#how">ขั้นตอน</a><a href="#contact">ติดต่อ</a></div>
+  <a class="btn" href="#quote">ขอใบเสนอเบี้ย</a>
+</nav></header>
+
+<main id="top">
+<section class="hero band"><div class="wrap">
+  <div>
+    <h1>วางแผนความคุ้มครอง ให้ทุกก้าวของชีวิตมั่นใจ</h1>
+    <p>ปรึกษาประกันชีวิต สุขภาพ โรคร้ายแรง และการออมเพื่อเกษียณ แบบเข้าใจง่าย เลือกให้เหมาะกับเป้าหมายและงบประมาณของคุณ</p>
+    <div class="cta"><a class="btn" href="#quote">ขอใบเสนอเบี้ยฟรี</a><a class="btn ghost" href="https://lin.ee/x76Il5e" target="_blank" rel="noopener">แอด LINE ปรึกษา</a></div>
+    <ul><li>ไม่มีค่าใช้จ่ายในการปรึกษา</li><li>อธิบายเงื่อนไขครบ ก่อนตัดสินใจ</li><li>ดูแลต่อเนื่องหลังทำประกัน</li></ul>
+  </div>
+  <div class="art">
+    <svg viewBox="0 0 520 440" role="img" aria-label="ภาพร่มกันฝนปกป้องครอบครัวบนเนินเขา">
+      <defs>
+        <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3fb5"/><stop offset="1" stop-color="#c9b3ee"/></linearGradient>
+        <linearGradient id="um" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc04d"/><stop offset="1" stop-color="#e08a00"/></linearGradient>
+        <clipPath id="c"><rect width="520" height="440" rx="28"/></clipPath>
+      </defs>
+      <g clip-path="url(#c)">
+        <rect width="520" height="440" fill="url(#sk)"/>
+        <circle cx="420" cy="90" r="46" fill="#ffe08a"/><circle cx="420" cy="90" r="70" fill="#ffe08a" opacity=".18"/>
+        <g fill="#fff" opacity=".85"><ellipse cx="110" cy="80" rx="54" ry="18"/><ellipse cx="150" cy="70" rx="36" ry="20"/><ellipse cx="300" cy="120" rx="40" ry="12"/></g>
+        <path d="M0 300 C120 250 220 270 320 290 S470 260 520 270 V440 H0z" fill="#8a63cc"/>
+        <path d="M0 340 C140 300 260 320 360 340 S480 320 520 330 V440 H0z" fill="#5b33a6"/>
+        <path d="M0 380 C160 350 300 360 520 385 V440 H0z" fill="#3a1670"/>
+        <ellipse cx="262" cy="378" rx="150" ry="14" fill="#24104a" opacity=".55"/>
+        <!-- umbrella -->
+        <path d="M100 210 Q262 60 424 210 Q397 196 370 210 Q343 196 316 210 Q289 196 262 210 Q235 196 208 210 Q181 196 154 210 Q127 196 100 210z" fill="url(#um)"/>
+        <path d="M262 92 Q300 150 316 210 Q289 196 262 210z" fill="#fff" opacity=".18"/>
+        <path d="M262 92 Q170 130 154 210 Q181 196 208 210z" fill="#a86200" opacity=".35"/>
+        <line x1="262" y1="80" x2="262" y2="92" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <line x1="262" y1="208" x2="262" y2="330" stroke="#f7f2ff" stroke-width="5"/>
+        <!-- family -->
+        <g fill="#ffffff">
+          <circle cx="205" cy="262" r="17"/><path d="M180 375 V310 a25 25 0 0 1 50 0 V375z"/>
+          <circle cx="312" cy="258" r="18"/><path d="M285 375 V308 a27 27 0 0 1 54 0 V375z"/>
+          <circle cx="258" cy="306" r="12"/><path d="M240 375 V340 a18 18 0 0 1 36 0 V375z"/>
+        </g>
+        <g fill="#e6dcf7"><path d="M205 375 V315 a25 25 0 0 1 25 -5 V375z"/><path d="M312 375 V313 a27 27 0 0 1 27 -5 V375z"/><path d="M258 375 V343 a18 18 0 0 1 18 -3 V375z"/></g>
+        <!-- rain -->
+        <g stroke="#e6dcf7" stroke-width="3" stroke-linecap="round" opacity=".8"><line x1="60" y1="150" x2="52" y2="172"/><line x1="40" y1="230" x2="32" y2="252"/><line x1="470" y1="200" x2="462" y2="222"/><line x1="490" y1="270" x2="482" y2="292"/><line x1="80" y1="290" x2="72" y2="312"/></g>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap about">
+  <img class="photo" src="profile.jpg" alt="อนันต์ยศ ทุมมาลา ที่ปรึกษาวางแผนความคุ้มครอง" width="300" height="375">
+  <div>
+    <h2>อนันต์ยศ ทุมมาลา</h2>
+    <p class="small" style="margin-top:-6px">Ananyod Thommala · ที่ปรึกษาวางแผนความคุ้มครองทางการเงิน</p>
+    <p>สวัสดีครับ ผมช่วยวางแผนประกันชีวิตและสุขภาพให้ตรงกับช่วงชีวิตของแต่ละคน ตั้งแต่วัยเริ่มทำงาน สร้างครอบครัว จนถึงวัยเกษียณ โดยเน้นอธิบายเงื่อนไขให้ชัด เพื่อให้คุณตัดสินใจได้เอง <span class="pend">รอประวัติย่อ/ประสบการณ์</span></p>
+    <div class="facts">
+      <div><span>เลขที่ใบอนุญาตนายหน้าประกันชีวิต</span><span class="pend">รอข้อมูล (อยู่ระหว่างดำเนินการ)</span></div>
+      <div><span>ใบอนุญาตผู้แนะนำการลงทุน (IC License)</span>เลขที่ 135238</div>
+      <div><span>พื้นที่ให้บริการ</span><span class="pend">รอข้อมูล</span></div>
+      <div><span>ความเชี่ยวชาญ</span>ประกันชีวิต สุขภาพ โรคร้ายแรง เกษียณ</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sky" id="services"><div class="wrap">
+  <h2>ความคุ้มครองที่ตรงกับความต้องการ</h2>
+  <p>เลือกจากเป้าหมายของคุณ แล้วเราช่วยเปรียบเทียบแบบประกันที่เหมาะสม</p>
+  <div class="grid" id="svcs"></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>ขอใบเสนอเบี้ยง่ายๆ ใน 4 ขั้นตอน</h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="quote band" id="quote"><div class="wrap">
+  <div>
+    <h2>ขอใบเสนอเบี้ยประกัน</h2>
+    <p>กรอกข้อมูลเบื้องต้น ผมจะติดต่อกลับพร้อมแผนที่เหมาะกับงบประมาณของคุณ ไม่มีข้อผูกมัด</p>
+    <p class="small" style="color:#cbbde6">เพื่อความปลอดภัยของข้อมูล แบบฟอร์มนี้ไม่ขอเลขบัตรประชาชนหรือข้อมูลสุขภาพ รายละเอียดเหล่านั้นจะคุยกันเมื่อพร้อมสมัครจริง</p>
+  </div>
+  <div>
+    <form id="f" novalidate>
+      <div class="full"><label for="name">ชื่อ-นามสกุล หรือชื่อเล่น <i>*</i></label><input id="name" name="name" autocomplete="name" required></div>
+      <div><label for="gender">เพศ <i>*</i></label><select id="gender" name="gender" required><option value="">เลือก</option><option>ชาย</option><option>หญิง</option></select></div>
+      <div><label for="dob">วันเกิด <i>*</i></label><input id="dob" name="dob" type="date" required></div>
+      <div><label for="job">อาชีพ <i>*</i></label><input id="job" name="job" placeholder="เช่น พนักงานบริษัท" required></div>
+      <div><label for="budget">งบประมาณต่อปี</label><select id="budget" name="budget"><option value="">ยังไม่แน่ใจ</option><option>ไม่เกิน 10,000 บาท</option><option>10,001–30,000 บาท</option><option>30,001–60,000 บาท</option><option>60,001–100,000 บาท</option><option>มากกว่า 100,000 บาท</option></select></div>
+      <div><label for="phone">เบอร์โทร</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08x-xxx-xxxx"></div>
+      <div><label for="line">LINE ID</label><input id="line" name="line" placeholder="ใส่อย่างน้อย 1 ช่องทาง"></div>
+      <div class="full"><label>ความคุ้มครองที่สนใจ <i>*</i></label><div class="chips" id="interest"></div></div>
+      <div class="full"><label for="msg">ข้อความเพิ่มเติม</label><textarea id="msg" name="msg" placeholder="เช่น สะดวกให้ติดต่อช่วงเย็น"></textarea></div>
+      <label class="consent full" for="pdpa"><input type="checkbox" id="pdpa" required>ข้าพเจ้ายินยอมให้เก็บและใช้ข้อมูลข้างต้น เพื่อติดต่อกลับและจัดทำใบเสนอเบี้ยประกันเท่านั้น และทราบว่าสามารถขอให้ลบข้อมูลได้ทุกเมื่อ</label>
+      <div class="full err" id="err" role="alert"></div>
+      <div class="full"><button class="btn" type="submit" style="width:100%">ส่งข้อมูลขอใบเสนอเบี้ย</button></div>
+      <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <p class="full small" id="mode" style="margin:0">ข้อมูลจะถูกบันทึกอย่างปลอดภัยและใช้เพื่อติดต่อกลับเท่านั้น</p>
+    </form>
+    <div id="done" role="status">
+      <h3 id="dh">ได้รับข้อมูลแล้ว ขอบคุณครับ</h3>
+      <p id="dp">ผมจะติดต่อกลับโดยเร็ว หากต้องการคุยทันที แอด LINE แล้วส่งข้อความสรุปด้านล่างได้เลย</p>
+      <pre id="sum"></pre>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" id="copy">คัดลอกข้อความ</button><a class="btn" href="https://lin.ee/x76Il5e" target="_blank" rel="noopener" style="background:#06c755;color:#fff">เปิด LINE</a><button class="btn" type="button" id="again" style="background:var(--blue);color:#fff">กรอกใหม่</button></div>
+      <p class="small" id="copied" style="margin-top:10px"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+  <h2>ติดต่อและติดตาม</h2>
+  <p>ทักมาได้ทุกช่องทางที่สะดวก</p>
+  <div class="contact" id="chs"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><strong>LifeBrokerTH</strong> · อนันต์ยศ ทุมมาลา</div>
+  <div>ใบอนุญาตผู้แนะนำการลงทุน (IC License) เลขที่ 135238 · เลขที่ใบอนุญาตนายหน้าประกันชีวิต: <span class="pend">รอข้อมูล</span></div>
+  <div>เว็บไซต์นี้เป็นเว็บไซต์ส่วนตัว ไม่ใช่เว็บไซต์ทางการของบริษัทประกันหรือบริษัทนายหน้าใด ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครองและเงื่อนไขก่อนตัดสินใจทำประกันภัยทุกครั้ง</div>
+  <div>© <span id="yr"></span> LifeBrokerTH</div>
+</div></footer>
+
+<script>
+{
+const ic={
+life:'<path d="M24 41s-15-9-15-20a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 11-15 20-15 20z" fill="#f2a51f"/>',
+ci:'<path d="M24 5l16 6v12c0 10-7 17-16 20C15 40 8 33 8 23V11z" fill="#4b2288"/><path d="M17 24l5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+health:'<rect x="6" y="6" width="36" height="36" rx="10" fill="#4b2288"/><path d="M24 14v20M14 24h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',
+save:'<ellipse cx="24" cy="36" rx="15" ry="5" fill="#4b2288"/><ellipse cx="24" cy="28" rx="15" ry="5" fill="#6a3fb5"/><ellipse cx="24" cy="20" rx="15" ry="5" fill="#f2a51f"/><ellipse cx="24" cy="12" rx="15" ry="5" fill="#ffd27a"/>',
+tax:'<rect x="9" y="5" width="30" height="38" rx="5" fill="#6a3fb5"/><path d="M16 16h16M16 23h16M16 30h9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="35" r="8" fill="#f2a51f"/>',
+plan:'<circle cx="24" cy="24" r="18" fill="none" stroke="#4b2288" stroke-width="5"/><path d="M24 6a18 18 0 0 1 18 18H24z" fill="#f2a51f"/><circle cx="24" cy="24" r="5" fill="#4b2288"/>'};
+const svcs=[
+['life','ประกันชีวิตและตลอดชีพ','สร้างหลักประกันให้ครอบครัว ส่งต่อเป็นมรดก และดูแลภาระหนี้สินหากเกิดเหตุไม่คาดฝัน'],
+['ci','ประกันโรคร้ายแรง','รับเงินก้อนเมื่อตรวจพบโรคร้ายแรงตามเงื่อนไขกรมธรรม์ ช่วยรองรับค่ารักษาและรายได้ที่หายไป'],
+['health','ประกันสุขภาพ','ดูแลค่ารักษาพยาบาลผู้ป่วยในและผู้ป่วยนอก รวมถึงค่าชดเชยรายวัน เลือกได้ตามระดับความคุ้มครอง'],
+['save','ออมเงินและวางแผนเกษียณ','ออมอย่างมีวินัยพร้อมความคุ้มครองชีวิต และวางแผนรายได้หลังเกษียณแบบบำนาญ'],
+['tax','วางแผนลดหย่อนภาษี','เลือกแบบประกันที่ใช้สิทธิลดหย่อนภาษีได้ตามหลักเกณฑ์ของกรมสรรพากร'],
+['plan','วางแผนความคุ้มครองแบบครบวงจร','ตรวจความคุ้มครองที่มีอยู่ หาช่องว่าง และจัดลำดับสิ่งที่ควรมีก่อนตามงบประมาณ']];
+document.getElementById('svcs').innerHTML=svcs.map(([k,t,d])=>`<div class="svc"><svg viewBox="0 0 48 48" aria-hidden="true">${ic[k]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+const steps=[['กรอกฟอร์ม','ข้อมูลพื้นฐานไม่เกิน 2 นาที'],['คุยความต้องการ','ทาง LINE หรือโทร สั้นๆ'],['รับใบเสนอเบี้ย','เปรียบเทียบแผนที่เหมาะสม'],['ตัดสินใจเอง','ไม่มีข้อผูกมัด']];
+document.getElementById('steps').innerHTML=steps.map(([a,b])=>`<div class="step"><strong>${a}</strong><span>${b}</span></div>`).join('');
+const ints=['ประกันชีวิต/ตลอดชีพ','โรคร้ายแรง','สุขภาพ','ออม/เกษียณ','ลดหย่อนภาษี','ยังไม่แน่ใจ ขอคำแนะนำ'];
+document.getElementById('interest').innerHTML=ints.map((t,i)=>`<label for="int${i}"><input type="checkbox" id="int${i}" value="${t}">${t}</label>`).join('');
+const chs=[
+['LINE','แอดเพื่อนทาง LINE','#06c755','<rect width="40" height="40" rx="10" fill="#06c755"/><path d="M20 10c-7 0-12 4.3-12 9.6 0 4.7 4 8.6 9.6 9.4l-.6 3.4c-.1.6.5 1 1 .7 3-1.8 8.5-5.6 11-8.8 1.9-1.6 3-3.6 3-4.7C32 14.3 27 10 20 10z" fill="#fff"/>'],
+['Facebook','LifeBrokerTH บน Facebook','#1877f2','<rect width="40" height="40" rx="10" fill="#1877f2"/><path d="M22 33V21h4l.6-4.5H22v-3c0-1.3.4-2.2 2.2-2.2h2.4v-4a31 31 0 0 0-3.5-.2c-3.4 0-5.7 2.1-5.7 5.9v3.5h-3.9V21h3.9v12z" fill="#fff"/>'],
+['Instagram','@anxn_tkan','#d6249f','<defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fdb045"/><stop offset=".5" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#ig)"/><rect x="10" y="10" width="20" height="20" rx="6" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="20" cy="20" r="4.6" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="26" cy="14" r="1.5" fill="#fff"/>'],
+['โทรศัพท์','099-716-2924','#4b2288','<rect width="40" height="40" rx="10" fill="#4b2288"/><path d="M15 10l3 6-2.4 2a14 14 0 0 0 6.4 6.4l2-2.4 6 3-1 4.5C21 30 10 19 10.5 11z" fill="#fff"/>'],
+['อีเมล','ananyod.th@gmail.com','#f2a51f','<rect width="40" height="40" rx="10" fill="#f2a51f"/><rect x="9" y="12" width="22" height="16" rx="3" fill="#fff"/><path d="M10 14l10 7 10-7" stroke="#f2a51f" stroke-width="2.4" fill="none"/>']];
+const urls={LINE:'https://lin.ee/x76Il5e',Facebook:'https://www.facebook.com/profile.php?id=61597429154511',Instagram:'https://www.instagram.com/anxn_tkan','โทรศัพท์':'tel:+66997162924','อีเมล':'mailto:ananyod.th@gmail.com'};
+document.getElementById('chs').innerHTML=chs.map(([n,v,c,s])=>{const u=urls[n],tag=u?'a':'div';return `<${tag} class="ch"${u?` href="${u}"${u.startsWith('http')?' target="_blank" rel="noopener"':''}`:''}><svg viewBox="0 0 40 40" aria-hidden="true">${s}</svg><div><strong>${n}</strong>${u?`<span class="small">${v}</span>`:`<span class="pend">${v}</span>`}</div></${tag}>`}).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// Google Apps Script Web app URL (…/exec) ใส่เมื่อตั้งค่าเสร็จ; ว่างไว้ = โหมดสาธิต
+const ENDPOINT='https://script.google.com/macros/s/AKfycbw3iyM-PpilqfUozeX95s9Kl3C3Dyo_LH9_qM2nrCnGWNCAhyss0Rw6vO1bOk8UsEbT/exec';
+const f=document.getElementById('f'),$=i=>document.getElementById(i),err=$('err'),done=$('done');
+let text='';
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const picks=[...document.querySelectorAll('#interest input:checked')].map(x=>x.value);
+  const miss=[];
+  if(!$('name').value.trim())miss.push('ชื่อ');
+  if(!$('gender').value)miss.push('เพศ');
+  if(!$('dob').value)miss.push('วันเกิด');
+  if(!$('job').value.trim())miss.push('อาชีพ');
+  if(!$('phone').value.trim()&&!$('line').value.trim())miss.push('เบอร์โทรหรือ LINE ID');
+  if(!picks.length)miss.push('ความคุ้มครองที่สนใจ');
+  if(miss.length){err.textContent='กรุณากรอก: '+miss.join(', ');return}
+  if(!$('pdpa').checked){err.textContent='กรุณาให้ความยินยอมในการใช้ข้อมูลก่อนส่ง';return}
+  err.textContent='';
+  const [y,m,d]=$('dob').value.split('-').map(Number);
+  const now=new Date();let age=now.getFullYear()-y;if(now.getMonth()+1<m||(now.getMonth()+1===m&&now.getDate()<d))age--;
+  text=['ขอใบเสนอเบี้ยประกัน (LifeBrokerTH)',
+   'ชื่อ: '+$('name').value.trim(),'เพศ: '+$('gender').value,
+   'วันเกิด: '+d+'/'+m+'/'+(y+543)+' (อายุ '+age+' ปี)','อาชีพ: '+$('job').value.trim(),
+   'สนใจ: '+picks.join(', '),'งบต่อปี: '+($('budget').value||'ยังไม่แน่ใจ'),
+   'เบอร์โทร: '+($('phone').value.trim()||'-'),'LINE: '+($('line').value.trim()||'-'),
+   $('msg').value.trim()?'ข้อความ: '+$('msg').value.trim():''].filter(Boolean).join('\n');
+  $('sum').textContent=text;
+  const btn=f.querySelector('button[type=submit]');
+  let sent=false;
+  if(ENDPOINT&&!$('website').value){
+    btn.disabled=true;btn.textContent='กำลังส่ง…';
+    const data={name:$('name').value.trim(),gender:$('gender').value,dob:$('dob').value,age,job:$('job').value.trim(),
+      interest:picks.join(', '),budget:$('budget').value,phone:$('phone').value.trim(),line:$('line').value.trim(),
+      msg:$('msg').value.trim(),pdpa:true,page:location.href.split('#')[0],website:''};
+    try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});sent=true}catch(_){sent=false}
+    btn.disabled=false;btn.textContent='ส่งข้อมูลขอใบเสนอเบี้ย';
+  }
+  $('dh').textContent=sent?'ได้รับข้อมูลแล้ว ขอบคุณครับ':(ENDPOINT?'ส่งข้อมูลไม่สำเร็จ':'โหมดสาธิต: ยังไม่ได้ส่งข้อมูล');
+  $('dp').textContent=sent?'ผมจะติดต่อกลับโดยเร็ว หากต้องการคุยทันที แอด LINE แล้วส่งข้อความสรุปด้านล่างได้เลย':'กรุณาคัดลอกข้อความด้านล่าง แล้วส่งทาง LINE แทน ขออภัยในความไม่สะดวกครับ';
+  f.style.display='none';done.style.display='block';$('copied').textContent='';
+  f.reset();
+});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);$('copied').textContent='คัดลอกแล้ว'}catch(_){$('copied').textContent='คัดลอกไม่ได้ ลองเลือกข้อความด้วยตนเอง'}});
+$('again').addEventListener('click',()=>{done.style.display='none';f.style.display='grid';$('name').focus()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
