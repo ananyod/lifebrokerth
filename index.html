@@ -284,16 +284,16 @@ header.sc{box-shadow:0 6px 22px rgba(40,20,80,.14)}
 
 
 /* icons (Phosphor duotone) */
-.ic{display:inline-grid;place-items:center;color:#4b2885;line-height:1}
+.ic{display:inline-flex;align-items:center;justify-content:center;color:#4b2885;line-height:1}
 .ic::before{color:#fcaf17;opacity:.9!important}
-.cat .ic{font-size:30px;width:54px;height:54px;border-radius:16px;background:var(--lav);margin:0 auto 8px;display:grid;transition:background .2s,color .2s,transform .3s}
+.cat .ic{font-size:30px;width:54px;height:54px;border-radius:16px;background:var(--lav);margin:0 auto 8px;display:flex;transition:background .2s,color .2s,transform .3s}
 .cat:hover .ic,.cat:focus-visible .ic{background:rgba(255,255,255,.16);color:#fff}
 .why .ring .ic{font-size:68px}
 @media (prefers-reduced-motion:no-preference){.cat:hover .ic{transform:rotate(-6deg) scale(1.08)}}
 /* dob */
 .dob{display:flex;gap:8px;position:relative}
 .dob input[type=text]{flex:1}
-.dob button{flex:none;width:46px;min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--lav);color:#4b2885;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.dob button{flex:none;width:46px;min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--lav);color:#4b2885;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .dob button:hover{border-color:var(--pur2)}
 .dob input[type=date]{position:absolute;right:0;bottom:0;width:46px;height:46px;opacity:0;pointer-events:none}
 .hint{font-size:13.5px;color:var(--mute);min-height:1.2em;margin-top:4px}
