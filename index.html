@@ -331,6 +331,27 @@ header.sc{box-shadow:0 6px 22px rgba(52,27,99,.14)}
 .cft{font-size:12px;color:var(--mute);text-align:center;padding:0 10px 8px;background:var(--card)}
 @media(max-width:480px){#cbtn span{display:none}#cbtn{padding:0 15px}#cbox{right:8px;left:8px;width:auto;bottom:80px}}
 @media(max-width:720px){#cbtn{bottom:calc(80px + env(safe-area-inset-bottom,0px));height:52px}#cbox{bottom:calc(140px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 170px)}}
+
+/* product posters by category */
+.cat[aria-pressed=true]{background:var(--pur);color:#fff;border-color:var(--pur)}
+.plans{padding:34px 0 10px}
+.plans{padding-left:clamp(16px,4vw,40px);padding-right:clamp(16px,4vw,40px)}
+.plans h2{margin:0 0 8px;text-align:left}.plans h2::after{margin-left:0}
+.pnote{margin:0 0 16px;color:var(--mute);font-size:15px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.pc{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 16px rgba(52,27,99,.08)}
+.pimg{display:block;padding:0;border:0;background:#fff;cursor:zoom-in;width:100%}
+.pimg img{display:block;width:100%;height:auto;aspect-ratio:760/620;object-fit:cover;object-position:top}
+.pc figcaption{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pc b{font:600 16px Prompt,sans-serif;color:var(--head);line-height:1.35}
+.pc .tag{align-self:flex-start;font-size:12.5px;padding:2px 10px;border-radius:99px;background:var(--lav);color:var(--pur)}
+.pc .btn{margin-top:auto;min-height:42px;font-size:15px;padding:0 14px}
+.pdisc{margin:16px 0 0;font-size:13px;color:var(--mute)}
+#pview{border:0;padding:0;background:transparent;max-width:min(92vw,760px);max-height:92vh}
+#pview::backdrop{background:rgba(20,10,40,.78)}
+#pview img{display:block;max-width:100%;max-height:86vh;border-radius:12px}
+#pview .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--pur);font-size:24px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+@media(max-width:720px){.pgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px}.pc{flex:0 0 78%;scroll-snap-align:start}}
 </style>
 </head>
 <body>
@@ -395,6 +416,13 @@ header.sc{box-shadow:0 6px 22px rgba(52,27,99,.14)}
 
 </section>
 <div class="catwrap"><div class="cats" id="products" role="list" aria-label="ประเภทประกัน"></div></div>
+<section class="plans" id="plans" aria-live="polite"><div class="wrap">
+  <h2 class="ph2">แบบประกันในหมวด <span id="pcat" style="color:var(--amb)"></span></h2>
+  <p class="pnote" id="pnote"></p>
+  <div class="pgrid" id="pgrid"></div>
+  <p class="pdisc">ภาพจากเอกสารผลิตภัณฑ์ของ FWD ประกันชีวิต ความคุ้มครอง เงื่อนไข และข้อยกเว้นเป็นไปตามที่ระบุในกรมธรรม์ ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครองและเงื่อนไขก่อนตัดสินใจทำประกันภัยทุกครั้ง</p>
+</div></section>
+<dialog id="pview" aria-label="ดูโปสเตอร์ขนาดใหญ่"><button type="button" class="x" aria-label="ปิด">×</button><img id="pvimg" alt=""></dialog>
 
 <section class="band" id="why"><div class="wrap">
   <h2>ทำไมต้องปรึกษา LifeBrokerTH</h2>
@@ -573,7 +601,34 @@ const svg=k=>`<i class="ic ph-duotone ph-${PH[k]}" aria-hidden="true"></i>`;
 
 // categories -> pre-check interest in form
 const cats=[['life','ประกันชีวิต','ประกันชีวิต/ตลอดชีพ'],['health','สุขภาพ','สุขภาพ'],['shield','โรคร้ายแรง','โรคร้ายแรง'],['acc','อุบัติเหตุ','อุบัติเหตุ'],['save','ออมทรัพย์','ออม/เกษียณ'],['ret','เกษียณ','ออม/เกษียณ'],['tax','ลดหย่อนภาษี','ลดหย่อนภาษี']];
-$('products').innerHTML=cats.map(([k,t,v])=>`<button type="button" class="cat" role="listitem" data-pick="${v}">${svg(k)}${t}</button>`).join('');
+$('products').innerHTML=cats.map(([k,t,v],i)=>`<button type="button" class="cat" role="listitem" data-cat="${i}" aria-pressed="${i?'false':'true'}">${svg(k)}${t}</button>`).join('');
+// product posters (pages from FWD product brochures in the FPC manual, poster part only)
+const RDR='สัญญาเพิ่มเติม',BASE='แบบประกันหลัก';
+const POST_N={17:'โพรเทคชัน ชัวร์',29:'คุ้มตลอดชีพ ซีไอ พลัส',34:'แผนคุ้มชีวี เอ็กซ์ตร้า',39:'คุ้มตลอดชีพ พลัส',45:'แผนคุ้มชีวา 90/10',49:'ตลอดชีพ 90/20',52:'ตลอดชีพ 99/99',55:'คุ้มมั่นใจชัวร์ แบบชั่วระยะเวลา',
+60:'แผนคุ้มบำนาญ',66:'รีไทร์เมนต์ ชัวร์ 85/5',70:'แผนคุ้มเกษียณ',74:'คุ้มมั่งมี 18/9',78:'คุ้มออมสุข',81:'ซุปเปอร์ สมาร์ต เซฟวิ่ง (Index Linked)',89:'พาวเวอร์ เซฟวิ่ง 12/6',
+93:'คุ้มรักษา เหมาจ่าย เอ็กซ์ตร้า',99:'คุ้มรักษา เหมาจ่าย เอ็กซ์ตร้า ฟอร์ คิดส์',103:'คุ้มรักษา พรีม่า แคร์',108:'โอพีดี พลัส (OPD+)',111:'สัญญาเพิ่มเติมค่ารักษาพยาบาล แบบเอชบี',113:'สัญญาเพิ่มเติมค่ารักษาพยาบาล แบบเอชบี พลัส',117:'สัญญาเพิ่มเติมโรคร้ายแรง แบบซีไอ 50',121:'สัญญาเพิ่มเติมคุ้มครองโรคมะเร็ง',125:'สัญญาเพิ่มเติมการประกันภัยอุบัติเหตุ'};
+const POST_R=new Set([93,99,103,108,111,113,117,121,125]),POST_H={17:597,29:584,34:609,39:559,45:628,49:651,52:636,55:640,60:611,66:617,70:617,74:609,78:612,81:620,89:585,93:632,99:564,103:651,108:646,111:641,113:641,117:606,121:611,125:647};
+const POST_C=[[34,39,45,49,52,55,29],[17,93,99,103,108,111,113],[29,117,121],[125],[74,78,81,89],[60,66,70],[60,66,70]];
+const POST_NOTE=['ความคุ้มครองชีวิตระยะยาวหรือตามระยะเวลา เพื่อส่งต่อเงินก้อนให้คนที่คุณรัก',
+'ประกันสุขภาพหลักและสัญญาเพิ่มเติม สัญญาเพิ่มเติมต้องซื้อคู่กับแบบประกันหลัก',
+'คุ้มครองเมื่อตรวจพบโรคร้ายแรงหรือโรคมะเร็ง สัญญาเพิ่มเติมต้องซื้อคู่กับแบบประกันหลัก',
+'สัญญาเพิ่มเติมอุบัติเหตุ ต้องซื้อคู่กับแบบประกันหลัก',
+'แบบออมทรัพย์ สร้างเงินก้อนตามเป้าหมาย พร้อมความคุ้มครองชีวิต',
+'แบบบำนาญและวางแผนเกษียณ สร้างรายได้หลังเกษียณ',
+'แบบที่มักใช้วางแผนลดหย่อนภาษี สิทธิลดหย่อนเป็นไปตามเงื่อนไขของกรมสรรพากร สอบถามเงื่อนไขของแต่ละแบบได้'];
+let curCat=0;
+const showCat=i=>{curCat=i;document.querySelectorAll('#products .cat').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.cat===i)));
+  $('pcat').textContent=cats[i][1];$('pnote').textContent=POST_NOTE[i];
+  $('pgrid').innerHTML=POST_C[i].map(n=>`<figure class="pc"><button type="button" class="pimg" data-view="${n}" aria-label="ขยายโปสเตอร์"><img src="posters/p${n}.jpg" width="760" height="${POST_H[n]}" loading="lazy" alt="โปสเตอร์ ${POST_N[n]}"></button><figcaption><b data-noi18n>${POST_N[n]}</b><span class="tag">${POST_R.has(n)?RDR:BASE}</span><button type="button" class="btn amb" data-plan="${n}">ขอใบเสนอเบี้ยแบบนี้</button></figcaption></figure>`).join('')};
+showCat(0);
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-cat]');if(c){showCat(+c.dataset.cat);$('plans').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+  const v=e.target.closest('[data-view]');if(v){$('pvimg').src='posters/p'+v.dataset.view+'.jpg';$('pvimg').alt='โปสเตอร์ '+POST_N[v.dataset.view];$('pview').showModal();return}
+  const p=e.target.closest('[data-plan]');if(p){const n=p.dataset.plan,want=cats[curCat][2];
+    const box=[...document.querySelectorAll('#interest input')].find(x=>x.value===want);if(box&&!box.checked){box.checked=true;box.dispatchEvent(new Event('input',{bubbles:true}))}
+    const name=POST_N[n],m=$('msg');m.value=(document.documentElement.lang==='en'?'Interested in plan: ':'สนใจแบบประกัน: ')+name+(m.value.trim()?'\n'+m.value.trim():'');
+    $('quote').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('name').focus({preventScroll:true}),600)}});
+$('pview').addEventListener('click',e=>{if(e.target.id==='pview'||e.target.classList.contains('x'))$('pview').close()});
 
 const whys=[['talk','เข้าใจความต้องการก่อน','ฟังเป้าหมายและภาระของคุณ ก่อนเสนอแผนใดๆ'],['shield','อธิบายเงื่อนไขครบ','ความคุ้มครอง ข้อยกเว้น และระยะเวลารอคอย ชัดเจนก่อนตัดสินใจ'],['plan','ออกแบบเฉพาะคุณ','จัดลำดับความคุ้มครองที่ควรมีก่อน ให้พอดีกับงบประมาณ'],['care','ดูแลต่อเนื่อง','ช่วยติดตามการต่ออายุ การเคลม และทบทวนแผนเมื่อชีวิตเปลี่ยน']];
 $('whys').innerHTML=whys.map(([k,t,d])=>`<div><div class="ring">${svg(k)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
@@ -795,6 +850,15 @@ const D={
 'ออมวันนี้ เพื่อเกษียณอย่างมีความสุข':'Save today for a happy retirement',
 'แผนออมทรัพย์และบำนาญ พร้อมความคุ้มครองชีวิต และใช้สิทธิลดหย่อนภาษีได้ตามหลักเกณฑ์ของกรมสรรพากร':'Savings and annuity plans with life cover, eligible for tax deductions under Revenue Department rules.',
 'วางแผนเกษียณ':'Plan retirement',
+'แบบประกันในหมวด':'Plans in','ขอใบเสนอเบี้ยแบบนี้':'Get a quote for this plan','ขยายโปสเตอร์':'Enlarge poster','ดูโปสเตอร์ขนาดใหญ่':'Poster view','ปิด':'Close','สัญญาเพิ่มเติม':'Rider','แบบประกันหลัก':'Base plan',
+'ภาพจากเอกสารผลิตภัณฑ์ของ FWD ประกันชีวิต ความคุ้มครอง เงื่อนไข และข้อยกเว้นเป็นไปตามที่ระบุในกรมธรรม์ ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครองและเงื่อนไขก่อนตัดสินใจทำประกันภัยทุกครั้ง':'Images from FWD Life Insurance product brochures (in Thai). Coverage, conditions and exclusions are as stated in the policy. Please understand the coverage and conditions before buying any insurance.',
+'ความคุ้มครองชีวิตระยะยาวหรือตามระยะเวลา เพื่อส่งต่อเงินก้อนให้คนที่คุณรัก':'Whole-life or term life cover that leaves a lump sum for the people you love.',
+'ประกันสุขภาพหลักและสัญญาเพิ่มเติม สัญญาเพิ่มเติมต้องซื้อคู่กับแบบประกันหลัก':'Health base plans and riders. Riders must be bought with a base plan.',
+'คุ้มครองเมื่อตรวจพบโรคร้ายแรงหรือโรคมะเร็ง สัญญาเพิ่มเติมต้องซื้อคู่กับแบบประกันหลัก':'Cover when a critical illness or cancer is diagnosed. Riders must be bought with a base plan.',
+'สัญญาเพิ่มเติมอุบัติเหตุ ต้องซื้อคู่กับแบบประกันหลัก':'Accident rider, bought together with a base plan.',
+'แบบออมทรัพย์ สร้างเงินก้อนตามเป้าหมาย พร้อมความคุ้มครองชีวิต':'Savings plans that build a lump sum toward your goal, with life cover.',
+'แบบบำนาญและวางแผนเกษียณ สร้างรายได้หลังเกษียณ':'Annuity and retirement plans that create income after you retire.',
+'แบบที่มักใช้วางแผนลดหย่อนภาษี สิทธิลดหย่อนเป็นไปตามเงื่อนไขของกรมสรรพากร สอบถามเงื่อนไขของแต่ละแบบได้':'Plans often used for tax planning. Deductions follow Revenue Department rules; ask about each plan.',
 'ประกันชีวิต':'Life','สุขภาพ':'Health','โรคร้ายแรง':'Critical illness','อุบัติเหตุ':'Accident','ออมทรัพย์':'Savings','เกษียณ':'Retirement','ลดหย่อนภาษี':'Tax deduction',
 'ทำไมต้องปรึกษา LifeBrokerTH':'Why consult LifeBrokerTH','เริ่มจากความต้องการของคุณ ไม่ใช่จากสินค้า':'We start from your needs, not from a product',
 'เข้าใจความต้องการก่อน':'Understand your needs first','ฟังเป้าหมายและภาระของคุณ ก่อนเสนอแผนใดๆ':'I listen to your goals and commitments before proposing any plan.',
@@ -906,7 +970,8 @@ const P=[[/^([\d,]+) บาท$/,(_,n)=>n+' THB'],
 [/^อายุ (\d+) ปี · ค\.ศ\. (\d+) \/ พ\.ศ\. (\d+)$/,(_,a,y,b)=>`Age ${a} · ${y} AD / ${b} BE`],
 [/^กรุณากรอก: (.+)$/,(_,l)=>'Please fill in: '+l.split(', ').map(x=>(M.get(x)||x).toLowerCase().replace('line id','LINE ID')).join(', ')],
 [/^ขอเบี้ย: (.+)$/,(_,x)=>'Quote: '+(M.get(x)||x)],
-[/^แบนเนอร์ (\d+)$/,(_,n)=>'Banner '+n]];
+[/^แบนเนอร์ (\d+)$/,(_,n)=>'Banner '+n],
+[/^โปสเตอร์ (.+)$/,(_,n)=>'Poster: '+n]];
 const tr=s=>{const k=norm(s);if(M.has(k))return M.get(k);for(const[r,f]of P)if(r.test(k))return k.replace(r,f);return null};
 const TH=/[\u0E00-\u0E7F]/,AT=['placeholder','aria-label','alt','title','data-t'],tx=new WeakMap(),at=new WeakMap();
 let lang='th',busy=false;
