@@ -348,10 +348,6 @@ header.sc{box-shadow:0 6px 22px rgba(52,27,99,.14)}
 .pc .btn{margin-top:auto;min-height:42px;font-size:15px;padding:0 14px}
 .pdisc{margin:16px 0 0;font-size:13px;color:var(--mute)}
 #pview{border:0;padding:0;background:transparent;max-width:min(92vw,760px);max-height:92vh}
-.ctxbox #ctx{display:flex;flex-direction:column;gap:8px}
-.cx{display:flex;align-items:flex-start;gap:10px;background:var(--lav);border-radius:10px;padding:8px 8px 8px 12px;font-size:14.5px;color:var(--pur)}
-.cx .k{font-weight:600;flex:none}.cx .v{flex:1;min-width:0}
-.cx button{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:#fff;color:var(--pur);font-size:18px;cursor:pointer}
 #pview::backdrop{background:rgba(20,10,40,.78)}
 #pview img{display:block;max-width:100%;max-height:86vh;border-radius:12px}
 #pview .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--pur);font-size:24px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
@@ -511,7 +507,6 @@ header.sc{box-shadow:0 6px 22px rgba(52,27,99,.14)}
       <div><label for="phone">เบอร์โทร</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08x-xxx-xxxx"></div>
       <div><label for="line">LINE ID</label><input id="line" name="line" placeholder="ใส่อย่างน้อย 1 ช่องทาง"></div>
       <div class="full"><label>ความคุ้มครองที่สนใจ <i>*</i></label><div class="chips" id="interest"></div></div>
-      <div class="full ctxbox" id="ctxbox" hidden><label>ข้อมูลที่คุณเลือกไว้บนหน้าเว็บ (ส่งไปพร้อมฟอร์ม)</label><div id="ctx"></div></div>
       <div class="full"><label for="msg">ข้อความเพิ่มเติม</label><textarea id="msg" name="msg" placeholder="เช่น สะดวกให้ติดต่อช่วงเย็น"></textarea></div>
       <label class="consent full" for="pdpa"><input type="checkbox" id="pdpa" required>ข้าพเจ้ายินยอมให้เก็บและใช้ข้อมูลข้างต้น เพื่อติดต่อกลับและจัดทำใบเสนอเบี้ยประกันเท่านั้น และทราบว่าสามารถขอให้ลบข้อมูลได้ทุกเมื่อ</label>
       <div class="full err" id="err" role="alert"></div>
@@ -631,7 +626,7 @@ document.addEventListener('click',e=>{
   const v=e.target.closest('[data-view]');if(v){$('pvimg').src='posters/p'+v.dataset.view+'.jpg';$('pvimg').alt='โปสเตอร์ '+POST_N[v.dataset.view];$('pview').showModal();return}
   const p=e.target.closest('[data-plan]');if(p){const n=p.dataset.plan,want=cats[curCat][2];
     const box=[...document.querySelectorAll('#interest input')].find(x=>x.value===want);if(box&&!box.checked){box.checked=true;box.dispatchEvent(new Event('input',{bubbles:true}))}
-    window.lbPick&&window.lbPick(POST_N[n]);
+    const name=POST_N[n],m=$('msg');m.value=(document.documentElement.lang==='en'?'Interested in plan: ':'สนใจแบบประกัน: ')+name+(m.value.trim()?'\n'+m.value.trim():'');
     $('quote').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('name').focus({preventScroll:true}),600)}});
 $('pview').addEventListener('click',e=>{if(e.target.id==='pview'||e.target.classList.contains('x'))$('pview').close()});
 
@@ -690,16 +685,9 @@ const calc=()=>{const live=cv('cexp')*12*cv('cyrs'),debt=cv('cdebt'),edu=cv('ced
   $('cbar').innerHTML=parts.slice(0,3).map(([,v,c])=>`<i style="width:${v/tot*100}%;background:${c}"></i>`).join('');
   $('cleg').innerHTML=parts.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n} ${nf(v)}</span>`).join('');
   return gap};
-let calcUsed=false;const picked=new Set();
-const calcSum=()=>{const g=calc();return 'ค่าใช้จ่าย/เดือน '+nf(cv('cexp'))+' บาท · '+cv('cyrs')+' ปี · หนี้สิน '+nf(cv('cdebt'))+' · การศึกษาบุตร '+nf(cv('cedu'))+' · มีอยู่แล้ว '+nf(cv('chave'))+' → ทุนที่ควรมีเพิ่ม '+nf(g)+' บาท'};
-const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const renderCtx=()=>{const items=[...picked].map(p=>`<div class="cx"><span class="k">แบบประกัน:</span><span class="v" data-noi18n>${esc(p)}</span><button type="button" data-unpick="${esc(p)}" aria-label="เอาออก">×</button></div>`);
-  if(calcUsed)items.push(`<div class="cx"><span class="k">ผลคำนวณทุน:</span><span class="v" data-noi18n>${esc(calcSum())}</span><button type="button" data-uncalc aria-label="เอาออก">×</button></div>`);
-  $('ctx').innerHTML=items.join('');$('ctxbox').hidden=!items.length};
-window.lbPick=n=>{picked.add(n);renderCtx()};
-document.addEventListener('click',e=>{const u=e.target.closest('[data-unpick]');if(u){picked.delete(u.dataset.unpick);renderCtx()}else if(e.target.closest('[data-uncalc]')){calcUsed=false;renderCtx()}});
-['cexp','cyrs','cdebt','cedu','chave'].forEach(i=>$(i).addEventListener('input',()=>{calc();calcUsed=true;renderCtx()}));calc();
-$('cgo').addEventListener('click',()=>{calcUsed=true;renderCtx();const c=[...document.querySelectorAll('#interest input')].find(x=>x.value==='ประกันชีวิต/ตลอดชีพ');if(c)c.checked=true;$('quote').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('name').focus({preventScroll:true}),600)});
+['cexp','cyrs','cdebt','cedu','chave'].forEach(i=>$(i).addEventListener('input',calc));calc();
+$('cgo').addEventListener('click',()=>{const g=calc();const c=[...document.querySelectorAll('#interest input')].find(x=>x.value==='ประกันชีวิต/ตลอดชีพ');if(c)c.checked=true;
+  $('msg').value='อยากได้ทุนประกันชีวิตประมาณ '+nf(g)+' บาท (จากเครื่องคำนวณบนเว็บ)';$('quote').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('name').focus({preventScroll:true}),600)});
 
 // form: Google Apps Script Web app (Sheet + LINE OA). ว่างไว้ = โหมดสาธิต
 const ENDPOINT='https://script.google.com/macros/s/AKfycbw3iyM-PpilqfUozeX95s9Kl3C3Dyo_LH9_qM2nrCnGWNCAhyss0Rw6vO1bOk8UsEbT/exec';
@@ -745,7 +733,6 @@ f.addEventListener('submit',async e=>{
    'วันเกิด: '+d+'/'+m+'/'+(y+543)+' (อายุ '+age+' ปี)','อาชีพ: '+$('job').value.trim(),
    'สนใจ: '+picks.join(', '),'งบต่อปี: '+($('budget').value||'ยังไม่แน่ใจ'),
    'เบอร์โทร: '+($('phone').value.trim()||'-'),'LINE: '+($('line').value.trim()||'-'),
-   picked.size?'แบบที่เลือก: '+[...picked].join(', '):'',calcUsed?'ผลคำนวณทุน: '+calcSum():'',
    $('msg').value.trim()?'ข้อความ: '+$('msg').value.trim():''].filter(Boolean).join('\n');
   $('sum').textContent=text;
   const btn=f.querySelector('button[type=submit]');
@@ -754,14 +741,14 @@ f.addEventListener('submit',async e=>{
     btn.disabled=true;btn.textContent='กำลังส่ง…';
     const data={name:$('name').value.trim(),gender:$('gender').value,dob:String(d).padStart(2,'0')+'/'+String(m).padStart(2,'0')+'/'+(y+543),age,job:$('job').value.trim(),
       interest:picks.join(', '),budget:$('budget').value,phone:$('phone').value.trim(),line:$('line').value.trim(),
-      msg:$('msg').value.trim(),plans:[...picked].join(', '),calc:calcUsed?calcSum():'',pdpa:true,page:location.href.split('#')[0],website:''};
+      msg:$('msg').value.trim(),pdpa:true,page:location.href.split('#')[0],website:''};
     try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});sent=true}catch(_){sent=false}
     btn.disabled=false;btn.textContent='ส่งข้อมูลขอใบเสนอเบี้ย';
   }
   $('dh').textContent=sent?'ได้รับข้อมูลแล้ว ขอบคุณครับ':(ENDPOINT?'ส่งข้อมูลไม่สำเร็จ':'โหมดสาธิต: ยังไม่ได้ส่งข้อมูล');
   $('dp').textContent=sent?'ผมจะติดต่อกลับโดยเร็ว หากต้องการคุยทันที แอด LINE แล้วส่งข้อความสรุปด้านล่างได้เลย':'กรุณาคัดลอกข้อความด้านล่าง แล้วส่งทาง LINE แทน ขออภัยในความไม่สะดวกครับ';
   f.style.display='none';done.style.display='block';$('copied').textContent='';
-  f.reset();if(sent){picked.clear();calcUsed=false;renderCtx()}
+  f.reset();
 });
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);$('copied').textContent='คัดลอกแล้ว'}catch(_){$('copied').textContent='คัดลอกไม่ได้ ลองเลือกข้อความด้วยตนเอง'}});
 $('again').addEventListener('click',()=>{done.style.display='none';f.style.display='grid';$('name').focus()});
@@ -863,7 +850,7 @@ const D={
 'ออมวันนี้ เพื่อเกษียณอย่างมีความสุข':'Save today for a happy retirement',
 'แผนออมทรัพย์และบำนาญ พร้อมความคุ้มครองชีวิต และใช้สิทธิลดหย่อนภาษีได้ตามหลักเกณฑ์ของกรมสรรพากร':'Savings and annuity plans with life cover, eligible for tax deductions under Revenue Department rules.',
 'วางแผนเกษียณ':'Plan retirement',
-'แบบประกันในหมวด':'Plans in','ข้อมูลที่คุณเลือกไว้บนหน้าเว็บ (ส่งไปพร้อมฟอร์ม)':'Your selections on this site (sent with the form)','แบบประกัน:':'Plan:','ผลคำนวณทุน:':'Cover calculation:','เอาออก':'Remove','ขอใบเสนอเบี้ยแบบนี้':'Get a quote for this plan','ขยายโปสเตอร์':'Enlarge poster','ดูโปสเตอร์ขนาดใหญ่':'Poster view','ปิด':'Close','สัญญาเพิ่มเติม':'Rider','แบบประกันหลัก':'Base plan',
+'แบบประกันในหมวด':'Plans in','ขอใบเสนอเบี้ยแบบนี้':'Get a quote for this plan','ขยายโปสเตอร์':'Enlarge poster','ดูโปสเตอร์ขนาดใหญ่':'Poster view','ปิด':'Close','สัญญาเพิ่มเติม':'Rider','แบบประกันหลัก':'Base plan',
 'ภาพจากเอกสารผลิตภัณฑ์ของ FWD ประกันชีวิต ความคุ้มครอง เงื่อนไข และข้อยกเว้นเป็นไปตามที่ระบุในกรมธรรม์ ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครองและเงื่อนไขก่อนตัดสินใจทำประกันภัยทุกครั้ง':'Images from FWD Life Insurance product brochures (in Thai). Coverage, conditions and exclusions are as stated in the policy. Please understand the coverage and conditions before buying any insurance.',
 'ความคุ้มครองชีวิตระยะยาวหรือตามระยะเวลา เพื่อส่งต่อเงินก้อนให้คนที่คุณรัก':'Whole-life or term life cover that leaves a lump sum for the people you love.',
 'ประกันสุขภาพหลักและสัญญาเพิ่มเติม สัญญาเพิ่มเติมต้องซื้อคู่กับแบบประกันหลัก':'Health base plans and riders. Riders must be bought with a base plan.',
@@ -1006,7 +993,7 @@ const set=(l,save)=>{lang=l;busy=true;if(l==='en'){walk(document.body);document.
   if(save)try{localStorage.setItem('lbth-lang',l)}catch(_){}};
 btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.l,true)));
 /* calculator prefill message in English */
-
+const cg=document.getElementById('cgo');if(cg)cg.addEventListener('click',()=>{if(lang!=='en')return;const m=document.getElementById('msg'),x=m.value.match(/ประมาณ ([\d,]+) บาท/);if(x)m.value='I would like about '+x[1]+' THB of life cover (from the website calculator)'});
 let q=null;try{q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lbth-lang')}catch(_){}
 set(q==='en'?'en':'th',false);
 }
