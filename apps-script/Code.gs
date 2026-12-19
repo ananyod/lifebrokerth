@@ -21,7 +21,8 @@
 
 const SHEET_NAME = 'คำขอใบเสนอเบี้ย';
 const HEADERS = ['เวลาที่ส่ง', 'ชื่อ', 'เพศ', 'วันเกิด', 'อายุ', 'อาชีพ', 'สนใจ', 'งบต่อปี',
-  'เบอร์โทร', 'LINE ID', 'ข้อความ', 'ยินยอม PDPA', 'หน้าเว็บ', 'สถานะ'];
+  'เบอร์โทร', 'LINE ID', 'ข้อความ', 'ยินยอม PDPA', 'หน้าเว็บ', 'สถานะ', 'นัดติดตาม', 'บันทึก',
+  'แบบที่เลือก', 'ผลคำนวณทุน'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -35,8 +36,9 @@ function doPost(e) {
     }
     const t = v => String(v == null ? '' : v).trim().slice(0, 500);
     const row = [new Date(), t(d.name), t(d.gender), t(d.dob), t(d.age), t(d.job), t(d.interest),
-      t(d.budget) || 'ยังไม่แน่ใจ', t(d.phone), t(d.line), t(d.msg), 'ยินยอม', t(d.page), 'ใหม่'];
-    sheet_().appendRow(row.map((v, i) => i === 0 ? v : "'" + v));   // ' นำหน้า: เก็บเป็นข้อความ กันสูตร/เลข 0 หาย
+      t(d.budget) || 'ยังไม่แน่ใจ', t(d.phone), t(d.line), t(d.msg), 'ยินยอม', t(d.page), 'ใหม่',
+      '', '', t(d.plans), t(d.calc)];                                // O-P ใช้ใน Dashboard, Q-R จากหน้าเว็บ
+    sheet_().appendRow(row.map((v, i) => i === 0 || v === '' ? v : "'" + v));   // ' นำหน้า: เก็บเป็นข้อความ กันสูตร/เลข 0 หาย
 
     notify_([
       '🔔 มีคำขอใบเสนอเบี้ยใหม่',
@@ -46,6 +48,8 @@ function doPost(e) {
       'สนใจ: ' + t(d.interest),
       'งบ/ปี: ' + (t(d.budget) || 'ยังไม่แน่ใจ'),
       'โทร: ' + (t(d.phone) || '-') + ' · LINE: ' + (t(d.line) || '-'),
+      t(d.plans) ? 'แบบที่เลือก: ' + t(d.plans) : '',
+      t(d.calc) ? 'คำนวณทุน: ' + t(d.calc) : '',
       t(d.msg) ? 'ข้อความ: ' + t(d.msg) : ''
     ].filter(Boolean).join('\n'));
 
@@ -96,7 +100,7 @@ function json_(o) {
 function testSetup() {
   const r = doPost({ postData: { contents: JSON.stringify({
     name: 'ทดสอบระบบ', gender: 'ชาย', dob: '01/01/2533', age: 36, job: 'ทดสอบ',
-    interest: 'สุขภาพ', budget: '', phone: '0000000000', line: '', msg: 'แถวทดสอบ', pdpa: true, page: 'test'
+    interest: 'สุขภาพ', budget: '', phone: '0000000000', line: '', msg: 'แถวทดสอบ', plans: 'โพรเทคชัน ชัวร์', calc: 'ทดสอบ → ทุนที่ควรมีเพิ่ม 1,000,000 บาท', pdpa: true, page: 'test'
   }) } });
   console.log(r.getContent());
 }
