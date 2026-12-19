@@ -387,6 +387,25 @@ header.sc{box-shadow:0 6px 22px rgba(52,27,99,.14)}
 .cx2{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:#fff;color:var(--pur);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 #cmpdlg .small{font-size:13px;color:var(--mute)}
 .pnone{color:var(--mute);padding:20px 0}
+
+/* declutter v2 */
+.prow{position:relative}
+.cmpin{position:absolute;right:0;top:0;display:flex;align-items:center;gap:6px;min-height:32px;font-size:13.5px;color:var(--mute);cursor:pointer}
+.cmpin input{width:17px;height:17px;min-height:0;margin:0;accent-color:var(--pur)}
+.cmpin:has(input:checked){color:var(--pur);font-weight:600}
+
+.pc figcaption{gap:10px;padding:14px 16px 16px}
+.pc .tag{font-size:12px;padding:1px 8px;margin-bottom:-4px}
+.kchips span{font:500 12.5px "IBM Plex Sans Thai",sans-serif;color:var(--pur);background:transparent;border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.psum{font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pdet .fit{margin-top:8px}
+.pc .btn{min-height:40px;font-size:14.5px}
+.cmpck{top:10px;right:10px;left:auto;bottom:auto;padding:0;width:36px;height:36px;justify-content:center;border-radius:50%;opacity:.9}
+.cmpck span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cmpck input{width:18px;height:18px}
+.pc:hover .cmpck,.cmpck:has(input:checked){opacity:1}
+.cmpck:has(input:checked){background:var(--amb)}
+.pfilter{margin-bottom:14px}.fchip{min-height:34px;font-size:14px;padding:0 12px}
 #pview::backdrop{background:rgba(20,10,40,.78)}
 #pview img{display:block;max-width:100%;max-height:86vh;border-radius:12px}
 #pview .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--pur);font-size:24px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
@@ -670,12 +689,11 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('pfilter').innerHTML='<span class="fl">ช่วงชีวิต:</span>'+[['all','ทั้งหมด'],...STAGES].map(([k,t])=>`<button type="button" class="fchip" data-st="${k}" aria-pressed="${k==='all'}">${t}</button>`).join('');
 const stName=k=>(STAGES.find(x=>x[0]===k)||[])[1];
 const card=(n,j)=>`<figure class="pc" style="--d:${j*70}ms"><div class="pwrap"><button type="button" class="pimg" data-view="${n}" aria-label="ขยายโปสเตอร์"><img src="posters/p${n}.jpg" width="760" height="${POST_H[n]}" loading="lazy" alt="โปสเตอร์ ${POST_N[n]}"></button>
-<label class="cmpck"><input type="checkbox" data-cmp="${n}" ${cmpSel.includes(n)?'checked':''}><span>เปรียบเทียบ</span></label></div>
-<figcaption><b data-noi18n>${POST_N[n]}</b><span class="tag">${POST_R.has(n)?RDR:BASE}</span>
-<div class="kchips">${(POST_CH[n]||[]).map(c=>`<span>${c}</span>`).join('')}</div>
+</div>
+<figcaption>${POST_R.has(n)?`<span class="tag">${RDR}</span>`:''}<b data-noi18n>${POST_N[n]}</b>
+<div class="kchips">${(POST_CH[n]||[]).slice(0,2).map(c=>`<span>${c}</span>`).join('')}</div>
 ${POST_I[n]?`<p class="psum">${POST_I[n][0]}</p>`:''}
-<p class="fit"><span>เหมาะกับ:</span> ${(POST_ST[n]||[]).map(k=>`<i>${stName(k)}</i>`).join(' ')}</p>
-${POST_I[n]?`<details class="pdet"><summary>ดูรายละเอียด</summary><ul>${POST_I[n][1].map(t=>`<li>${t}</li>`).join('')}</ul></details>`:''}
+<div class="prow"><label class="cmpin" title="เปรียบเทียบ"><input type="checkbox" data-cmp="${n}" ${cmpSel.includes(n)?'checked':''}><span>เปรียบเทียบ</span></label>${POST_I[n]?`<details class="pdet"><summary>ดูรายละเอียด</summary><ul>${POST_I[n][1].map(t=>`<li>${t}</li>`).join('')}</ul><p class="fit"><span>เหมาะกับ:</span> ${(POST_ST[n]||[]).map(k=>`<i>${stName(k)}</i>`).join(' ')}</p></details>`:''}</div>
 <button type="button" class="btn amb" data-plan="${n}">ขอใบเสนอเบี้ยแบบนี้</button></figcaption></figure>`;
 const showCat=i=>{curCat=i;document.querySelectorAll('#products .cat').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.cat===i)));
   $('pcat').textContent=cats[i][1];$('pnote').textContent=POST_NOTE[i];
