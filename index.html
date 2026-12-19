@@ -411,6 +411,25 @@ header.sc{box-shadow:0 6px 22px rgba(52,27,99,.14)}
 .cmpck:has(input:checked){background:var(--amb)}
 .pfilter{margin-bottom:14px}.fchip{min-height:34px;font-size:14px;padding:0 12px}
 .note .demo{display:inline-block;background:var(--amb);color:#2a1700;border-radius:6px;padding:0 8px;margin-right:6px;font-weight:600}
+
+/* hero photo v2 */
+.pf{isolation:isolate;width:min(262px,100%)}
+.pf img{position:relative;z-index:2;border:0;border-radius:0;box-shadow:none;aspect-ratio:510/740;height:auto;object-fit:contain;-webkit-mask-image:linear-gradient(#000 78%,transparent 100%);mask-image:linear-gradient(#000 78%,transparent 100%)}
+.pring{position:absolute;z-index:0;left:2%;right:2%;top:24%;bottom:0;border:2px solid #f59502;border-radius:28px 28px 28px 28px;opacity:.9;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0))}
+.pglow{position:absolute;z-index:1;left:-10%;right:-10%;top:10%;bottom:0;background:radial-gradient(55% 50% at 50% 50%,rgba(245,149,2,.45),rgba(245,149,2,0) 70%);pointer-events:none}
+.pf .rvl{z-index:3;top:24%;border-radius:28px}
+.pf figcaption{z-index:4;left:-18px;bottom:26px;padding:10px 16px;border-radius:14px;box-shadow:0 18px 36px rgba(20,8,50,.35),0 2px 6px rgba(20,8,50,.15)}
+.pf figcaption em{display:block;font-style:normal;font-size:13px;color:#f38121;font-weight:600}
+.pf figcaption span{display:block;font-size:12px;color:#6b6478;margin-top:2px}
+.pfb{position:absolute;z-index:4;top:18%;right:-26px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.pfb span{background:rgba(255,255,255,.95);color:#4b2885;font:600 13px Prompt,sans-serif;border-radius:99px;padding:6px 12px 6px 10px;box-shadow:0 10px 24px rgba(20,8,50,.3);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.pfb span::before{content:"";width:8px;height:8px;border-radius:50%;background:#f59502;flex:none}
+@media(max-width:720px){.pfb{display:none}.pf{width:min(170px,48%)!important}.pf figcaption{left:50%;bottom:-14px}}
+@media(prefers-reduced-motion:no-preference){
+ .pf figcaption,.pfb span{opacity:0;animation:riseIn .7s cubic-bezier(.2,.7,.2,1) forwards}
+ .pf figcaption{animation-delay:1.2s}.pfb span:nth-child(1){animation-delay:1.45s}.pfb span:nth-child(2){animation-delay:1.65s}
+ @keyframes riseIn{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+}
 #pview::backdrop{background:rgba(20,10,40,.78)}
 #pview img{display:block;max-width:100%;max-height:86vh;border-radius:12px}
 #pview .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--pur);font-size:24px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
@@ -442,7 +461,7 @@ header.sc{box-shadow:0 6px 22px rgba(52,27,99,.14)}
         <p>ประกันชีวิต สุขภาพ โรคร้ายแรง และการออมเพื่อเกษียณ ออกแบบให้ตรงกับเป้าหมายและงบประมาณ อธิบายเงื่อนไขครบก่อนตัดสินใจ</p>
         <div class="cta"><a class="btn amb" href="#quote">ขอใบเสนอเบี้ยฟรี</a><a class="btn line" href="https://lin.ee/VZSvsda" target="_blank" rel="noopener">แอด LINE ปรึกษา</a></div>
       </div>
-      <figure class="pf"><div class="rvl"></div><img src="profile.jpg" alt="อนันต์ยศ ทุมมาลา ที่ปรึกษาวางแผนความคุ้มครอง" width="320" height="400"><figcaption><strong>อนันต์ยศ ทุมมาลา</strong><span>IC License 135238</span></figcaption></figure>
+      <figure class="pf"><span class="pglow" aria-hidden="true"></span><span class="pring" aria-hidden="true"></span><div class="rvl"></div><img src="profile-cut.webp" alt="อนันต์ยศ ทุมมาลา ที่ปรึกษาวางแผนความคุ้มครอง" width="510" height="740"><div class="pfb"><span>ปรึกษาฟรี ไม่มีข้อผูกมัด</span><span>อธิบายเงื่อนไขครบก่อนตัดสินใจ</span></div><figcaption><strong>อนันต์ยศ ทุมมาลา</strong><em>ที่ปรึกษาวางแผนความคุ้มครอง</em><span>ผู้แนะนำการลงทุน (IC) เลขที่ 135238</span></figcaption></figure>
     </div>
     <div class="slide" id="s2">
       <div>
@@ -974,7 +993,7 @@ const D={
 'อนันต์ยศ ทุมมาลา (Ananyod Thommala) · ที่ปรึกษาวางแผนความคุ้มครองทางการเงิน':'Ananyod Thommala · Financial protection advisor',
 'ผมเชื่อว่าประกันที่ดีไม่ใช่แบบที่แพงที่สุด แต่เป็นแบบที่คุณเข้าใจ และจ่ายไหวในระยะยาว ทุกการพูดคุยจึงเริ่มจากเป้าหมาย รายได้ และภาระของคุณก่อน แล้วค่อยเลือกแบบประกันที่เหมาะสม':'I believe good insurance is not the most expensive plan, but one you understand and can afford in the long run. So every conversation starts with your goals, income and commitments, and only then do we choose a suitable plan.',
 'ผมดูแลต่อเนื่องตั้งแต่ยื่นใบคำขอ การต่ออายุ จนถึงวันที่ต้องใช้สิทธิเคลม เพื่อให้ความคุ้มครองที่คุณมีทำงานได้จริงเมื่อถึงเวลา':'I stay with you from application through renewals to the day you need to claim, so your cover actually works when it matters.',
-'ใบอนุญาตผู้แนะนำการลงทุน (IC License)':'Investment Consultant licence (IC License)','เลขที่ 135238':'No. 135238',
+'ที่ปรึกษาวางแผนความคุ้มครอง':'Protection planning advisor','ผู้แนะนำการลงทุน (IC) เลขที่ 135238':'Investment Consultant (IC) No. 135238','ปรึกษาฟรี ไม่มีข้อผูกมัด':'Free advice, no obligation','อธิบายเงื่อนไขครบก่อนตัดสินใจ':'All conditions explained first','ใบอนุญาตผู้แนะนำการลงทุน (IC License)':'Investment Consultant licence (IC License)','เลขที่ 135238':'No. 135238',
 'ความเชี่ยวชาญ':'Expertise','ประกันชีวิต สุขภาพ โรคร้ายแรง เกษียณ':'Life, health, critical illness, retirement',
 'สิ่งที่ผมยึดถือในการให้คำปรึกษา':'My principles as an advisor',
 'ฟังก่อนเสนอ':'Listen before proposing','เข้าใจเป้าหมาย ภาระ และงบประมาณ ก่อนแนะนำแผนใดๆ':'Understand your goals, commitments and budget before recommending anything.',
