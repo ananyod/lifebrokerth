@@ -406,6 +406,7 @@ header.sc{box-shadow:0 6px 22px rgba(52,27,99,.14)}
 .pc:hover .cmpck,.cmpck:has(input:checked){opacity:1}
 .cmpck:has(input:checked){background:var(--amb)}
 .pfilter{margin-bottom:14px}.fchip{min-height:34px;font-size:14px;padding:0 12px}
+.note .demo{display:inline-block;background:var(--amb);color:#2a1700;border-radius:6px;padding:0 8px;margin-right:6px;font-weight:600}
 #pview::backdrop{background:rgba(20,10,40,.78)}
 #pview img{display:block;max-width:100%;max-height:86vh;border-radius:12px}
 #pview .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--pur);font-size:24px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
@@ -424,7 +425,7 @@ header.sc{box-shadow:0 6px 22px rgba(52,27,99,.14)}
     <a class="btn amb" href="#quote">ขอใบเสนอเบี้ย</a>
   </nav>
   <div id="prog"></div>
-  <div class="note">เว็บไซต์ส่วนตัวของที่ปรึกษา ไม่ใช่เว็บไซต์ทางการของบริษัทประกันหรือบริษัทนายหน้าใด</div>
+  <div class="note"><b class="demo">เวอร์ชันต้นแบบ (Demo)</b> เว็บไซต์ส่วนตัวของที่ปรึกษา ไม่ใช่เว็บไซต์ทางการของบริษัทประกันหรือบริษัทนายหน้าใด</div>
 </header>
 
 <main id="top">
@@ -936,7 +937,7 @@ if(out&&!RM){let cur=Number(out.textContent.replace(/[^\d]/g,''))||0,raf;
 const D={
 'ประกันของเรา':'Our plans','ทำไมต้องปรึกษา':'Why consult','เกี่ยวกับ':'About','คำนวณทุน':'Calculator','คำถามที่พบบ่อย':'FAQ','ติดต่อ':'Contact',
 'ขอใบเสนอเบี้ย':'Get a quote',
-'เว็บไซต์ส่วนตัวของที่ปรึกษา ไม่ใช่เว็บไซต์ทางการของบริษัทประกันหรือบริษัทนายหน้าใด':'Personal website of an advisor. Not the official website of any insurer or brokerage.',
+'เวอร์ชันต้นแบบ (Demo)':'Prototype (Demo)','เว็บไซต์ส่วนตัวของที่ปรึกษา ไม่ใช่เว็บไซต์ทางการของบริษัทประกันหรือบริษัทนายหน้าใด':'Personal website of an advisor. Not the official website of any insurer or brokerage.',
 'สวัสดีครับ ผม อนันต์ยศ ทุมมาลา':'Hello, I\'m Ananyod Thommala',
 'วางแผนความคุ้มครอง':'Plan your protection','กับที่ปรึกษาที่เข้าใจชีวิตคุณ':'with an advisor who gets your life',
 'ประกันชีวิต สุขภาพ โรคร้ายแรง และการออมเพื่อเกษียณ ออกแบบให้ตรงกับเป้าหมายและงบประมาณ อธิบายเงื่อนไขครบก่อนตัดสินใจ':'Life, health, critical illness and retirement savings, designed around your goals and budget, with every condition explained before you decide.',
