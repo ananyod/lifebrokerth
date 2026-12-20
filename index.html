@@ -431,6 +431,12 @@ header.sc{box-shadow:0 6px 22px rgba(52,27,99,.14)}
  .pf figcaption{animation-delay:1.2s}.pfb span:nth-child(1){animation-delay:1.45s}.pfb span:nth-child(2){animation-delay:1.65s}
  @keyframes riseIn{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
 }
+
+.cogrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+@media(max-width:900px){.cogrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:460px){.cogrid{grid-template-columns:minmax(0,1fr)}}
+.cof{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--amb);border-radius:14px;padding:16px 18px}
+.cof b{display:block;font:600 17px Prompt,sans-serif;color:var(--head);margin-bottom:6px}.cof p{margin:0;font-size:14.5px;line-height:1.6}
+.cosrc{text-align:center;margin-top:16px;color:var(--mute)}
 #pview::backdrop{background:rgba(20,10,40,.78)}
 #pview img{display:block;max-width:100%;max-height:86vh;border-radius:12px}
 #pview .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--pur);font-size:24px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
@@ -514,6 +520,13 @@ header.sc{box-shadow:0 6px 22px rgba(52,27,99,.14)}
   <h2>ทำไมต้องปรึกษา LifeBrokerTH</h2>
   <p class="lead">เริ่มจากความต้องการของคุณ ไม่ใช่จากสินค้า</p>
   <div class="why" id="whys"></div>
+</div></section>
+
+<section class="band about" id="company"><div class="wrap">
+  <h2>ทำงานร่วมกับ InsureX ในเครือ SCBX</h2>
+  <p class="lead">แบบประกันชีวิตที่นำเสนอบนเว็บนี้เป็นของ FWD ประกันชีวิต ผ่านบริษัทนายหน้า InsureX</p>
+  <div class="cogrid"><div class="cof"><b>นายหน้าประกันชีวิตและวินาศภัย</b><p>บริษัท อินชัวร์ เอกซ์ จำกัด (InsureX) เป็นบริษัทนายหน้าประกันชีวิตและประกันวินาศภัย</p></div><div class="cof"><b>ในกลุ่ม SCBX</b><p>ธนาคารไทยพาณิชย์ถือหุ้น 100% และอยู่ภายใต้กลุ่มธุรกิจทางการเงิน SCBX</p></div><div class="cof"><b>เดิมคือ SCB Protect</b><p>รีแบรนด์จาก "ไทยพาณิชย์ โพรเทค (SCB Protect)" เมื่อปี 2569 ลูกค้าเดิมได้รับความคุ้มครองตามเงื่อนไขปกติ</p></div><div class="cof"><b>ที่ปรึกษาแบบครบวงจร</b><p>เน้นเป็นที่ปรึกษาด้านประกันแบบครบวงจร (Holistic Protection Advisory) มากกว่าการขายผลิตภัณฑ์ ลูกค้าสะสมกว่า 600,000 ราย (ปี 2568)</p></div></div>
+  <p class="small cosrc">ข้อมูลบริษัทจากข่าวประชาสัมพันธ์ มิ.ย. 2569: <a href="https://thaipublica.org/2026/06/insurex-pr-08062026/" target="_blank" rel="noopener">ThaiPublica</a> · <a href="https://brandinside.asia/insurex-scb-protect-rebranding-strategy-2026/" target="_blank" rel="noopener">Brand Inside</a> เว็บไซต์นี้เป็นเว็บไซต์ส่วนตัว ไม่ใช่ช่องทางทางการของ InsureX หรือธนาคารไทยพาณิชย์</p>
 </div></section>
 
 <section class="band" id="video"><div class="wrap">
@@ -972,7 +985,7 @@ const D={
 'ออมวันนี้ เพื่อเกษียณอย่างมีความสุข':'Save today for a happy retirement',
 'แผนออมทรัพย์และบำนาญ พร้อมความคุ้มครองชีวิต และใช้สิทธิลดหย่อนภาษีได้ตามหลักเกณฑ์ของกรมสรรพากร':'Savings and annuity plans with life cover, eligible for tax deductions under Revenue Department rules.',
 'วางแผนเกษียณ':'Plan retirement',
-'แบบประกันในหมวด':'Plans in','ขอใบเสนอเบี้ยแบบนี้':'Get a quote for this plan','ขยายโปสเตอร์':'Enlarge poster','ดูโปสเตอร์ขนาดใหญ่':'Poster view','ปิด':'Close','สัญญาเพิ่มเติม':'Rider','แบบประกันหลัก':'Base plan',
+"ทำงานร่วมกับ InsureX ในเครือ SCBX":"Working with InsureX, part of SCBX","แบบประกันชีวิตที่นำเสนอบนเว็บนี้เป็นของ FWD ประกันชีวิต ผ่านบริษัทนายหน้า InsureX":"Life plans shown on this site are from FWD Life Insurance, offered through the broker InsureX","ข้อมูลบริษัทจากข่าวประชาสัมพันธ์ มิ.ย. 2569:":"Company facts from June 2026 press releases:","เว็บไซต์นี้เป็นเว็บไซต์ส่วนตัว ไม่ใช่ช่องทางทางการของ InsureX หรือธนาคารไทยพาณิชย์":"This is a personal website, not an official channel of InsureX or Siam Commercial Bank.","นายหน้าประกันชีวิตและวินาศภัย":"Life and non-life broker","บริษัท อินชัวร์ เอกซ์ จำกัด (InsureX) เป็นบริษัทนายหน้าประกันชีวิตและประกันวินาศภัย":"InsureX Co., Ltd. is a life and non-life insurance broker","ในกลุ่ม SCBX":"Part of SCBX","ธนาคารไทยพาณิชย์ถือหุ้น 100% และอยู่ภายใต้กลุ่มธุรกิจทางการเงิน SCBX":"100% owned by Siam Commercial Bank, within the SCBX financial group","เดิมคือ SCB Protect":"Formerly SCB Protect","รีแบรนด์จาก \"ไทยพาณิชย์ โพรเทค (SCB Protect)\" เมื่อปี 2569 ลูกค้าเดิมได้รับความคุ้มครองตามเงื่อนไขปกติ":"Rebranded from \"SCB Protect\" in 2026; existing customers keep their cover as normal","ที่ปรึกษาแบบครบวงจร":"Holistic advisory","เน้นเป็นที่ปรึกษาด้านประกันแบบครบวงจร (Holistic Protection Advisory) มากกว่าการขายผลิตภัณฑ์ ลูกค้าสะสมกว่า 600,000 ราย (ปี 2568)":"Focused on holistic protection advice rather than product selling; over 600,000 customers (2025)",'แบบประกันในหมวด':'Plans in','ขอใบเสนอเบี้ยแบบนี้':'Get a quote for this plan','ขยายโปสเตอร์':'Enlarge poster','ดูโปสเตอร์ขนาดใหญ่':'Poster view','ปิด':'Close','สัญญาเพิ่มเติม':'Rider','แบบประกันหลัก':'Base plan',
 'ภาพและคำอธิบายสรุปจากเอกสารผลิตภัณฑ์ของ FWD ประกันชีวิต ความคุ้มครอง เงื่อนไข และข้อยกเว้นเป็นไปตามที่ระบุในกรมธรรม์ ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครองและเงื่อนไขก่อนตัดสินใจทำประกันภัยทุกครั้ง ป้าย "เหมาะกับ" เป็นแนวทางทั่วไปเพื่อช่วยเริ่มต้น ไม่ใช่คำแนะนำเฉพาะบุคคล':'Images and summaries from FWD Life Insurance product brochures. Coverage, conditions and exclusions are as stated in the policy. Please understand the coverage and conditions before buying any insurance. "Suits" tags are a general starting point, not personal advice.',
 'ความคุ้มครองชีวิตระยะยาวหรือตามระยะเวลา เพื่อส่งต่อเงินก้อนให้คนที่คุณรัก':'Whole-life or term life cover that leaves a lump sum for the people you love.',
 'ประกันสุขภาพหลักและสัญญาเพิ่มเติม สัญญาเพิ่มเติมต้องซื้อคู่กับแบบประกันหลัก':'Health base plans and riders. Riders must be bought with a base plan.',
