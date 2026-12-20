@@ -19,7 +19,7 @@
 <style>@font-face{font-family:"Phosphor-Duotone";src:url("ph-duotone.woff2") format("woff2");font-weight:normal;font-style:normal;font-display:block}.ph-duotone{font-family:"Phosphor-Duotone"!important;speak:never;font-style:normal;font-weight:normal;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.ph-duotone.ph-users-three:before{content:"\e68e";opacity:.2}.ph-duotone.ph-users-three:after{content:"\e68f";margin-left:-1em}.ph-duotone.ph-first-aid-kit:before{content:"\e570";opacity:.2}.ph-duotone.ph-first-aid-kit:after{content:"\e571";margin-left:-1em}.ph-duotone.ph-shield-plus:before{content:"\e706";opacity:.2}.ph-duotone.ph-shield-plus:after{content:"\e707";margin-left:-1em}.ph-duotone.ph-ambulance:before{content:"\e572";opacity:.2}.ph-duotone.ph-ambulance:after{content:"\e573";margin-left:-1em}.ph-duotone.ph-piggy-bank:before{content:"\ea04";opacity:.2}.ph-duotone.ph-piggy-bank:after{content:"\ea05";margin-left:-1em}.ph-duotone.ph-sun-horizon:before{content:"\e5b6";opacity:.2}.ph-duotone.ph-sun-horizon:after{content:"\e5b7";margin-left:-1em}.ph-duotone.ph-receipt:before{content:"\e3ec";opacity:.2}.ph-duotone.ph-receipt:after{content:"\e3f1";margin-left:-1em}.ph-duotone.ph-chats-circle:before{content:"\e17e";opacity:.2}.ph-duotone.ph-chats-circle:after{content:"\e17f";margin-left:-1em}.ph-duotone.ph-chart-pie-slice:before{content:"\e15a";opacity:.2}.ph-duotone.ph-chart-pie-slice:after{content:"\e15b";margin-left:-1em}.ph-duotone.ph-hand-heart:before{content:"\e810";opacity:.2}.ph-duotone.ph-hand-heart:after{content:"\e811";margin-left:-1em}.ph-duotone.ph-user-circle:before{content:"\e4c4";opacity:.2}.ph-duotone.ph-user-circle:after{content:"\e4c5";margin-left:-1em}.ph-duotone.ph-shield-check:before{content:"\e40c";opacity:.2}.ph-duotone.ph-shield-check:after{content:"\e40f";margin-left:-1em}.ph-duotone.ph-calendar-dots:before{content:"\e7b4";opacity:.2}.ph-duotone.ph-calendar-dots:after{content:"\e7b5";margin-left:-1em}.ph-duotone.ph-buildings:before{content:"\e102";opacity:.2}.ph-duotone.ph-buildings:after{content:"\e105";margin-left:-1em}.ph-duotone.ph-handshake:before{content:"\e582";opacity:.2}.ph-duotone.ph-handshake:after{content:"\e583";margin-left:-1em}.ph-duotone.ph-chat-circle-dots:before{content:"\e16c";opacity:.2}.ph-duotone.ph-chat-circle-dots:after{content:"\e16d";margin-left:-1em}.ph-duotone.ph-phone:before{content:"\e3b8";opacity:.2}.ph-duotone.ph-phone:after{content:"\e3b9";margin-left:-1em}.ph-duotone.ph-envelope-simple:before{content:"\e218";opacity:.2}.ph-duotone.ph-envelope-simple:after{content:"\e219";margin-left:-1em}.ph-duotone.ph-arrow-right:before{content:"\e06c";opacity:.2}.ph-duotone.ph-arrow-right:after{content:"\e06d";margin-left:-1em}.ph-duotone.ph-check-circle:before{content:"\e184";opacity:.2}.ph-duotone.ph-check-circle:after{content:"\e185";margin-left:-1em}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;600&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
 --bg:light-dark(#f8f8f8,#130c22);--card:light-dark(#ffffff,#1f1535);--ink:light-dark(#444444,#e9e4f5);--head:light-dark(#4b2885,#d9c9ff);
@@ -599,6 +599,24 @@ details.pdisc summary::-webkit-details-marker{display:none}
 details.pdisc .more,details.pdisc .less{color:var(--pur2);font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 details.pdisc .less,details.pdisc[open] .more{display:none}details.pdisc[open] .less{display:inline}
 details.pdisc p{margin:6px 0 0}
+/* mourning slides 2026-12-20 (user request): own design, portraits cropped from user's screenshots, signed by the site owner */
+.hero .mbg{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .8s ease;pointer-events:none;border-radius:inherit;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='1.4'%3E%3Cpath d='M32 14c5 6 5 12 0 18-5-6-5-12 0-18zM32 50c5-6 5-12 0-18-5 6-5 12 0 18zM14 32c6-5 12-5 18 0-6 5-12 5-18 0zM50 32c-6-5-12-5-18 0 6 5 12 5 18 0z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(60% 80% at 30% 40%,#3a3a40 0%,transparent 70%),linear-gradient(135deg,#0c0c0e 0%,#1d1d21 50%,#0c0c0e 100%)}
+.hero.mourn .mbg{opacity:1}
+.hero::before,.hero::after{transition:opacity .8s ease}.hero.mourn::before,.hero.mourn::after{opacity:0}
+.slide.mn{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px)}
+.mnp{margin:0;justify-self:center;width:min(250px,100%);padding:9px;background:linear-gradient(145deg,#f3dc9a,#b8913f 35%,#f6e3a8 55%,#a07a2e 80%,#e9cd85);border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.35)}
+.mnp img{display:block;width:100%;height:auto;aspect-ratio:304/480;object-fit:cover;outline:1px solid rgba(80,55,10,.6)}
+.mnp.ov{width:min(230px,100%);border-radius:50%;padding:10px;background:linear-gradient(145deg,#f4f5f7,#9aa0a8 35%,#e9ebee 55%,#80868f 80%,#d9dce0)}
+.mnp.ov img{aspect-ratio:286/454;border-radius:50%;outline:0;background:#111}
+.mnt{text-align:center;color:#f1f1f1}
+.slide .mnt .ml{font:400 clamp(17px,2.5vw,36px)/1.5 "Noto Serif Thai",serif;letter-spacing:.04em;color:#f5f5f5;margin:0;max-width:none;white-space:nowrap}
+.mdiv{display:block;position:relative;width:min(360px,80%);height:1px;margin:18px auto;background:linear-gradient(90deg,transparent,#c9a75a 30%,#c9a75a 70%,transparent)}
+.mdiv::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-6px 0 0 -6px;transform:rotate(45deg);border:1.5px solid #c9a75a;background:#1a1a1d}
+.slide .mnt .ms{font:400 clamp(14px,1.3vw,17px)/1.8 "Noto Serif Thai",serif;letter-spacing:.04em;color:#cfcfcf;margin:0 auto;max-width:none}
+.hero.mourn .dots .arw{border-color:rgba(255,255,255,.35)}
+@media(max-width:720px){.slide.mn{grid-template-columns:minmax(0,1fr);gap:18px;align-content:center}.slide .mnt .ml{font-size:min(4.9vw,24px);letter-spacing:.02em}.mnp{width:min(150px,42%)}.mnp.ov{width:min(140px,40%)}.mdiv{margin:12px auto}}
+@media(prefers-reduced-motion:reduce){.hero .mbg,.hero::before,.hero::after{transition:none}}
 /* ===== UX pass 2026-12-20 ===== */
 .note .ns{display:none}
 @media(max-width:720px){.note{font-size:13px;padding:5px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.note .nl{display:none}.note .ns{display:inline}}
@@ -724,8 +742,27 @@ details.pdisc p{margin:6px 0 0}
 </header>
 
 <main id="top">
-<section class="hero" aria-label="แบนเนอร์">
+<section class="hero mourn" aria-label="แบนเนอร์">
+  <span class="mbg" aria-hidden="true"></span>
   <div class="slides" id="slides">
+    <div class="slide mn" aria-label="แสดงความไว้อาลัย" data-noi18n>
+      <figure class="mnp"><img src="mourn/m1.webp" alt="" width="304" height="480"></figure>
+      <div class="mnt">
+        <p class="ml">เสด็จสู่ฟากฟ้าสุราลัย</p>
+        <p class="ml">พระมหากรุณาธิคุณจารึกในใจไทยชั่วกาล</p>
+        <span class="mdiv" aria-hidden="true"></span>
+        <p class="ms">ข้าพระพุทธเจ้า อนันต์ยศ ทุมมาลา<br>LifeBrokerTH</p>
+      </div>
+    </div>
+    <div class="slide mn" aria-label="แสดงความไว้อาลัย" data-noi18n>
+      <figure class="mnp ov"><img src="mourn/m2.webp" alt="" width="286" height="454" loading="lazy"></figure>
+      <div class="mnt">
+        <p class="ml">สถิตอยู่ในใจตราบนิรันดร์</p>
+        <p class="ml">น้อมสำนึกในพระกรุณาธิคุณอันหาที่สุดมิได้</p>
+        <span class="mdiv" aria-hidden="true"></span>
+        <p class="ms">ข้าพระพุทธเจ้า อนันต์ยศ ทุมมาลา<br>LifeBrokerTH</p>
+      </div>
+    </div>
     <div class="slide me" id="s1">
       <div>
         <p class="hi">สวัสดีครับ ผม อนันต์ยศ ทุมมาลา</p>
@@ -1062,7 +1099,7 @@ const sl=$('slides'),items=[...sl.children];let cur=0,timer;
 $('dots').innerHTML=items.map((_,i)=>`<button type="button" aria-label="แบนเนอร์ ${i+1}"></button>`).join('');
 const dots=[...$('dots').children];
 const go=i=>{cur=(i+items.length)%items.length;sl.scrollTo({left:items[cur].offsetLeft-sl.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
-const mark=()=>dots.forEach((d,i)=>d.setAttribute('aria-current',i===cur));
+const heroEl=sl.closest('.hero');const mark=()=>{dots.forEach((d,i)=>d.setAttribute('aria-current',i===cur));heroEl&&heroEl.classList.toggle('mourn',items[cur].classList.contains('mn'))};
 sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!==cur){cur=i;mark()}},{passive:true});
 dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i);stop()}));
 $('prev').addEventListener('click',()=>{go(cur-1);stop()});$('next').addEventListener('click',()=>{go(cur+1);stop()});
