@@ -650,15 +650,111 @@ details.pdisc p{margin:6px 0 0}
  .pkc{right:auto;left:10px;top:10px;bottom:auto}
  .pkm{font-size:17px}.pkm i{width:32px;height:32px}
 }
-#pdlg{border:0;border-radius:22px;padding:0;width:min(640px,94vw);max-height:90vh;overflow:auto;background:var(--card);color:var(--ink)}
-#pdlg::backdrop{background:rgba(20,10,40,.7)}
-#pdlg .x{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--pur);font-size:24px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-.pdi{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 35%}
-.pdb{padding:18px 22px 22px;display:flex;flex-direction:column;gap:10px}
-.pdb h3{margin:0;font:600 24px/1.3 Prompt,sans-serif;color:var(--head)}
-.pdb p{margin:0}.pdb ul{margin:0;padding-left:20px;display:grid;gap:4px}
-.pdb .fit i{font-style:normal;background:var(--lav);color:var(--pur);padding:2px 10px;border-radius:99px;font-size:13.5px;margin-right:4px}
-.pda{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}.pda .cmpin{position:static}
+/* ===== Plan details page (adapted from product-page layout) 2026-12-20 ===== */
+#pdlg{border:0;padding:0;margin:auto;width:min(1160px,96vw);max-width:none;height:min(94dvh,1100px);max-height:none;border-radius:22px;background:var(--bg);color:var(--ink);overflow:hidden;box-shadow:0 30px 80px rgba(20,10,40,.45)}
+#pdlg[open]{display:flex;flex-direction:column}
+#pdlg::backdrop{background:rgba(20,10,40,.72)}
+html:has(#pdlg[open]){overflow:hidden}
+#pdlg .x{position:absolute;top:14px;right:14px;z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--pur);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.pdsc{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.pdh{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:380px;background:linear-gradient(120deg,#33175f 0%,#4b2885 48%,#6a3fb0 100%);color:#fff;overflow:hidden}
+.pdht{position:relative;z-index:1;padding:44px 12px 92px 48px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.pdh .pke{color:#ffcf8a;font-size:14px}.pdh .pke span+span::before{color:#bfb0e6}
+.pdh h2{margin:0;font:600 clamp(28px,3.2vw,40px)/1.25 Prompt,sans-serif;color:#fff;text-align:left}.pdh h2::after{margin:10px 0 0}.pdh h2:focus{outline:0}
+.pdsum{margin:0;font-size:17px;line-height:1.6;color:#efe8ff;max-width:44ch}
+.pdck{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:8px}
+.pdck li{display:flex;gap:10px;align-items:center;font:500 16.5px Prompt,sans-serif}
+.pdck svg{flex:none;width:22px;height:22px;color:var(--amb)}
+.pdtools{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.pdtools .cmpin,.pdshare{position:static;min-height:44px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);color:#fff;font:500 14.5px "IBM Plex Sans Thai",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pdtools .cmpin input{accent-color:var(--amb);width:18px;height:18px;margin:0}
+.pdtools .cmpin:has(input:checked){background:var(--amb);border-color:var(--amb);color:#2a1700}
+.pdshare svg{width:18px;height:18px}
+.pdtools .cmpin:hover,.pdshare:hover{background:rgba(255,255,255,.22)}
+.pdhi{position:relative}
+.pdhi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.pdcard{position:relative;z-index:2;margin:-60px 32px 0;background:var(--card);border-radius:20px;box-shadow:0 14px 40px rgba(52,27,99,.16);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);overflow:hidden}
+.pdcard h3{margin:0 0 8px;font:600 21px/1.3 Prompt,sans-serif;color:var(--head)}
+.pdkv{padding:26px 30px 18px}
+.pdkv dl{margin:0;display:grid;grid-template-columns:minmax(92px,max-content) minmax(0,1fr)}
+.pdkv dt,.pdkv dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.pdkv dt{font:600 14.5px/1.5 Prompt,sans-serif;color:#c2570a;padding-right:24px}
+.pdkv dd{font-size:15.5px;line-height:1.55}
+.pdkv dd small{display:block;font-size:13.5px;color:var(--mute)}
+.pdkv dl>:nth-last-child(-n+2){border-bottom:0}
+.pdq{background:#fff6ea;border-left:1px solid #ffe0b8;padding:26px 28px;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.pdq p{margin:0;font-size:15px;line-height:1.6}
+.pdq .btn{width:100%}
+.pdln{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#05984a;font:600 16px Prompt,sans-serif;text-decoration:none}
+.pdln svg{width:22px;height:22px;flex:none}
+.pdq .pdneed{font-size:13.5px;color:var(--mute)}
+.pdoic{grid-column:1/-1;margin:0;padding:12px 30px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+.pdbody{display:grid;grid-template-columns:200px minmax(0,1fr);gap:44px;padding:40px 32px 36px}
+.pdnav{position:sticky;top:20px;align-self:start;display:grid;gap:4px;margin:0;padding:0;max-width:none;align-items:stretch}
+.pdnav button{all:unset;box-sizing:border-box;display:flex;align-items:center;min-height:46px;padding:8px 14px 8px 14px;border-radius:10px;border-left:4px solid transparent;font:500 15px/1.4 Prompt,sans-serif;color:var(--ink);cursor:pointer}
+.pdnav button:hover{background:var(--lav)}
+.pdnav button[aria-current=true]{background:#fff1e0;border-left-color:var(--amb);color:var(--head);font-weight:600}
+.pdnav button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.pdmain{display:grid;gap:44px;min-width:0}
+.pdmain h3{margin:0 0 16px;font:600 clamp(22px,2.4vw,28px)/1.3 Prompt,sans-serif;color:var(--head)}
+.pdhl{display:grid;gap:16px}
+.pdhl div{display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:start}
+.pdhl .ic{width:46px;height:46px;border-radius:14px;background:#fff1e0;font-size:26px}
+.pdhl p{margin:0;font-size:16px;line-height:1.65;padding-top:10px}
+.pdfit{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.pdfit div{background:var(--card);border-radius:16px;border-top:4px solid var(--amb);padding:18px;box-shadow:0 6px 18px rgba(52,27,99,.08);display:grid;gap:6px;justify-items:start}
+.pdfit .ic{font-size:34px}
+.pdfit strong{font:600 17px Prompt,sans-serif;color:var(--head)}
+.pdfit span{font-size:14.5px;line-height:1.55;color:var(--mute)}
+.pdsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pdsteps li{background:var(--card);border-radius:14px;padding:16px;display:grid;gap:4px;align-content:start;box-shadow:0 6px 18px rgba(52,27,99,.07)}
+.pdsteps i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--pur);color:#fff;display:grid;place-items:center;font:600 15px Prompt,sans-serif;margin-bottom:4px}
+.pdsteps strong{font:600 16px Prompt,sans-serif;color:var(--head)}
+.pdsteps span{font-size:14px;color:var(--mute)}
+.pdmain .pdsrc{margin:12px 0 0;font-size:13.5px;color:var(--mute)}
+.pdrel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pdrel button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(52,27,99,.08);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.pdrel button:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(52,27,99,.14)}
+.pdrel button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.pdrel img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.pdrel b{padding:12px 14px 2px;font:600 16px/1.35 Prompt,sans-serif;color:var(--head)}
+.pdrel small{margin-top:auto;padding:4px 14px 14px;font:600 14px Prompt,sans-serif;color:#d65f0a}
+.pdend{margin:0;font-size:13px;color:var(--mute)}
+.pdbar{flex:none;display:flex;align-items:center;gap:12px;padding:12px 28px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(52,27,99,.08)}
+.pdbn{flex:1;min-width:0;display:grid}
+.pdbn strong{font:600 18px/1.3 Prompt,sans-serif;color:var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdbn small{font-size:13px;color:var(--mute)}
+.pdbar .btn{min-height:48px;gap:8px;padding:0 22px}
+.pdbar .btn svg{width:20px;height:20px;flex:none}
+@media(prefers-reduced-motion:reduce){.pdrel button{transition:none}.pdrel button:hover{transform:none}}
+@media(max-width:900px){
+ .pdcard{grid-template-columns:1fr}.pdq{border-left:0;border-top:1px solid #ffe0b8}
+ .pdbody{grid-template-columns:1fr;gap:0;padding:30px 20px}.pdnav{display:none}
+ .pdsteps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ #pdlg{width:100%;height:100%;max-width:100%;max-height:100%;margin:0;border-radius:0}
+ #pdlg .x{top:10px;right:10px}
+ .pdh{grid-template-columns:1fr;min-height:0}
+ .pdhi{order:-1;aspect-ratio:16/9}
+ .pdhi img{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+ .pdht{padding:0 18px 76px;margin-top:-8px}
+ .pdh h2{font-size:26px}.pdsum{font-size:16px}.pdck li{font-size:15.5px}
+ .pdcard{margin:-52px 12px 0;border-radius:18px}
+ .pdkv{padding:20px 18px 12px}.pdq{padding:20px 18px;gap:8px}.pdq .btn,.pdq .pdln{display:none}.pdoic{padding:12px 18px}
+ .pdkv dt{padding-right:14px;font-size:14px}.pdkv dd{font-size:15px}
+ .pdbody{padding:28px 14px 24px}.pdmain{gap:34px}
+ .pdhl p{font-size:15.5px}
+ .pdsteps{grid-template-columns:1fr;gap:8px}
+ .pdsteps li{grid-template-columns:32px minmax(0,1fr);column-gap:12px;padding:12px 14px}
+ .pdsteps i{grid-row:span 2;margin:0}
+ .pdrel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px}
+ .pdrel button{flex:0 0 70%;scroll-snap-align:start}
+ .pdbar{padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}
+ .pdbn{display:none}
+ .pdbar .btn{flex:1;padding:0 10px;font-size:15.5px}
+ .pdbar .btn.line{flex:0 0 auto}
+}
 /* ===== UX pass 2026-12-20 ===== */
 .note .ns{display:none}
 @media(max-width:720px){.note{font-size:13px;padding:5px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.note .nl{display:none}.note .ns{display:inline}}
@@ -859,7 +955,7 @@ details.pdisc p{margin:6px 0 0}
 </div></section>
 <div id="cmpbar" hidden><span>เปรียบเทียบ <b id="cmpn">0</b>/3</span><button type="button" class="btn amb" id="cmpgo">ดูตารางเปรียบเทียบ</button><button type="button" class="lk" id="cmpclr">ล้าง</button></div>
 <dialog id="cmpdlg" aria-label="เปรียบเทียบแบบประกัน"><div class="cmph"><h3>เปรียบเทียบแบบประกัน</h3><button type="button" class="x" id="cmpx" aria-label="ปิด">×</button></div><div id="cmptab"></div><p class="small">— = ไม่ได้ระบุในเอกสารสรุปของแบบนี้ สอบถามรายละเอียดเพิ่มได้ ตัวเลขทั้งหมดเป็นไปตามเงื่อนไขกรมธรรม์</p><button type="button" class="btn amb" id="cmpq">ขอใบเสนอเบี้ยแบบที่เลือก</button></dialog>
-<dialog id="pdlg" aria-label="รายละเอียดแบบประกัน"><button type="button" class="x" aria-label="ปิด">×</button><div id="pdlgc"></div></dialog>
+<dialog id="pdlg" aria-labelledby="pdt"><button type="button" class="x" aria-label="ปิด">×</button><div class="pdsc" id="pdsc"><div id="pdlgc"></div></div><div class="pdbar" id="pdbar"></div></dialog>
 <dialog id="pview" aria-label="ดูโปสเตอร์ขนาดใหญ่"><button type="button" class="x" aria-label="ปิด">×</button><img id="pvimg" alt=""></dialog>
 <section class="band about" id="about"><div class="wrap ab2">
   <div>
@@ -1086,14 +1182,49 @@ const card=(n,j)=>{const ch=POST_CH[n]||[];return `<article class="pk" style="--
 ${POST_I[n]?`<p class="pks">${POST_I[n][0]}</p>`:''}
 ${ch[0]?`<p class="pkh"><small>จุดเด่น</small><strong>${ch[0]}</strong></p>`:''}
 <button type="button" class="pkm" data-more="${n}"><span>รายละเอียดเพิ่มเติม</span>${ARW}</button></div></article>`};
-const more=n=>{const ch=POST_CH[n]||[];$('pdlgc').innerHTML=`<img class="pdi" src="plans/p${n}.webp" alt="">
-<div class="pdb"><p class="pke"><span>${cats[curCat][1]}</span>${PKW(n)}</p><h3 data-noi18n>${POST_N[n]}</h3>
-${ch.length?`<div class="kchips">${ch.map(c=>`<span>${c}</span>`).join('')}</div>`:''}
-${POST_I[n]?`<p>${POST_I[n][0]}</p><ul>${POST_I[n][1].map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
-${(POST_ST[n]||[]).length?`<p class="fit"><span>เหมาะกับ:</span> ${(POST_ST[n]||[]).map(k=>`<i>${stName(k)}</i>`).join(' ')}</p>`:''}
-<p class="small">สรุปจากเอกสารผลิตภัณฑ์ของ FWD ประกันชีวิต เงื่อนไขเป็นไปตามกรมธรรม์</p>
-<div class="pda"><button type="button" class="btn amb" data-plan="${n}">ขอใบเสนอเบี้ยแบบนี้</button><label class="cmpin"><input type="checkbox" data-cmp="${n}" ${cmpSel.includes(n)?'checked':''}><span>เปรียบเทียบ</span></label></div></div>`;
- cmpBar();$('pdlg').showModal()};
+const pcat=n=>POST_C[curCat].includes(n)?curCat:POST_C.findIndex(a=>a.includes(n));
+const LN='https://lin.ee/VZSvsda';
+const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LNI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.4 7.2 8 7.9l-.5 2.6c-.1.5.4.8.8.6 2.4-1.4 6.7-4.4 8.6-6.9 1.5-1.3 3.1-3 3.1-4.2C22 6.6 17.5 3 12 3z" fill="currentColor"/></svg>';
+const SHR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L11.6 6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.6-1.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const STX={young:['user-circle','เริ่มวางรากฐานความคุ้มครองและเงินออม'],family:['users-three','ดูแลคนที่คุณรัก หากเกิดเหตุไม่คาดฝัน'],kids:['hand-heart','วางความคุ้มครองให้ลูกตั้งแต่เล็ก'],retire:['sun-horizon','เตรียมรายได้และความมั่นคงหลังเกษียณ']};
+const KVL=['ชำระเบี้ย','ระยะคุ้มครอง','เงินคืน / บำนาญ','เงินครบสัญญา','ลดหย่อนภาษี'];
+const PDS=[['pd-hl','จุดเด่นของแผนนี้'],['pd-fit','เหมาะกับใคร'],['pd-how','ขอใบเสนอเบี้ยยังไง'],['pd-rel','แบบอื่นในหมวดนี้']];
+const pdURL=n=>location.pathname+location.search+(n?'#plan-'+n:'');
+const pdsc=$('pdsc');
+let spyLock=0;const spy=()=>{if(Date.now()<spyLock)return;const secs=[...pdsc.querySelectorAll('.pdmain section')];if(!secs.length)return;
+  const line=pdsc.getBoundingClientRect().top+pdsc.clientHeight*.35;let cur=secs[0].id;
+  for(const x of secs)if(x.getBoundingClientRect().top<=line)cur=x.id;
+  if(pdsc.scrollTop+pdsc.clientHeight>=pdsc.scrollHeight-4)cur=secs[secs.length-1].id;
+  pdsc.querySelectorAll('.pdnav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go===cur)))};
+let spyR=0;pdsc.addEventListener('scroll',()=>{if(!spyR)spyR=requestAnimationFrame(()=>{spyR=0;spy()})},{passive:true});
+const more=(n,fromPop)=>{const c=pcat(n),ch=POST_CH[n]||[],I=POST_I[n]||['',[]],cm=POST_CMP[n]||[],st=POST_ST[n]||[],rel=POST_C[c].filter(m=>m!==n);
+  const kv=[['ประเภท',POST_R.has(n)?`${RDR}<small>ต้องซื้อคู่กับแบบประกันหลัก</small>`:BASE],...KVL.map((l,i)=>[l,cm[i]]).filter(r=>r[1]&&r[1]!=='—'),['เบี้ยประกัน','ขึ้นกับเพศ อายุ และทุนประกันที่เลือก']];
+  const has={'pd-hl':I[1].length,'pd-fit':st.length,'pd-how':1,'pd-rel':rel.length};
+  $('pdlgc').innerHTML=`<div class="pdh"><div class="pdht"><p class="pke"><span>${cats[c][1]}</span>${PKW(n)}</p><h2 id="pdt" tabindex="-1" data-noi18n>${PKN(n)}</h2>
+${I[0]?`<p class="pdsum">${I[0]}</p>`:''}${ch.length?`<ul class="pdck">${ch.map(t=>`<li>${CK}<span>${t}</span></li>`).join('')}</ul>`:''}
+<div class="pdtools"><label class="cmpin"><input type="checkbox" data-cmp="${n}"><span>เปรียบเทียบ</span></label><button type="button" class="pdshare" data-share="${n}">${SHR}<span>แชร์ลิงก์</span></button></div></div>
+<div class="pdhi"><img src="plans/p${n}.webp" alt=""></div></div>
+<div class="pdcard"><section class="pdkv" aria-labelledby="pdkvh"><h3 id="pdkvh">สรุปเงื่อนไขสำคัญ</h3><dl>${kv.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></section>
+<aside class="pdq"><h3>อยากรู้เบี้ยของคุณ?</h3><p>ผมคำนวณจากระบบของบริษัทให้ฟรี ไม่มีข้อผูกมัด</p><button type="button" class="btn amb" data-plan="${n}">ขอใบเสนอเบี้ยแบบนี้</button>
+<a class="pdln" href="${LN}" target="_blank" rel="noopener">${LNI}<span>คุยทาง LINE</span></a><p class="pdneed"><strong>ข้อมูลที่ใช้:</strong> <span>เพศ · วันเกิด · อาชีพ · งบต่อปี (ถ้ามี)</span></p></aside>
+<p class="pdoic">ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครองและเงื่อนไขก่อนตัดสินใจทำประกันภัยทุกครั้ง</p></div>
+<div class="pdbody"><nav class="pdnav" aria-label="ในหน้านี้">${PDS.filter(([k])=>has[k]).map(([k,t])=>`<button type="button" data-go="${k}">${t}</button>`).join('')}</nav><div class="pdmain">
+${I[1].length?`<section id="pd-hl"><h3>จุดเด่นของแผนนี้</h3><div class="pdhl">${I[1].map(t=>`<div><i class="ic ph-duotone ph-check-circle" aria-hidden="true"></i><p>${t}</p></div>`).join('')}</div></section>`:''}
+${st.length?`<section id="pd-fit"><h3>เหมาะกับใคร</h3><div class="pdfit">${st.map(k=>`<div><i class="ic ph-duotone ph-${STX[k][0]}" aria-hidden="true"></i><strong>${stName(k)}</strong><span>${STX[k][1]}</span></div>`).join('')}</div><p class="pdsrc">แนวทางทั่วไปเพื่อช่วยเริ่มต้น ไม่ใช่คำแนะนำเฉพาะบุคคล</p></section>`:''}
+<section id="pd-how"><h3>ขอใบเสนอเบี้ยยังไง</h3><ol class="pdsteps">${steps.map(([a,b],i)=>`<li><i>${i+1}</i><strong>${a}</strong><span>${b}</span></li>`).join('')}</ol></section>
+${rel.length?`<section id="pd-rel"><h3>แบบอื่นในหมวดนี้</h3><div class="pdrel">${rel.map(m=>`<button type="button" data-more="${m}"><img src="plans/p${m}.webp" alt="" loading="lazy"><b data-noi18n>${POST_N[m]}</b><small><span>รายละเอียดเพิ่มเติม</span> →</small></button>`).join('')}</div></section>`:''}
+<p class="pdend">สรุปจากเอกสารผลิตภัณฑ์ของ FWD ประกันชีวิต เงื่อนไขเป็นไปตามกรมธรรม์</p></div></div>`;
+  $('pdbar').innerHTML=`<div class="pdbn"><strong data-noi18n>${POST_N[n]}</strong><small>${cats[c][1]}</small></div><a class="btn line" href="${LN}" target="_blank" rel="noopener">${LNI}<span>คุยทาง LINE</span></a><button type="button" class="btn amb" data-plan="${n}">ขอใบเสนอเบี้ยแบบนี้</button>`;
+  cmpBar();const d=$('pdlg'),was=d.open;
+  try{if(!was&&!fromPop){history.scrollRestoration='manual';history.pushState({pd:n},'',pdURL(n))}else if(was)history.replaceState({pd:n},'',pdURL(n))}catch(_){}
+  if(!was)d.showModal();pdsc.scrollTop=0;spy();if(was)$('pdt').focus({preventScroll:true})};
+$('pdlg').addEventListener('close',()=>{try{if(history.state&&history.state.pd)history.back()}catch(_){}});
+addEventListener('popstate',e=>{const st=e.state,d=$('pdlg');if(st&&st.pd&&POST_N[st.pd]){if(!d.open)more(+st.pd,true)}else if(d.open)d.close()});
+const pdShare=async(b,n)=>{const url=location.origin+pdURL(n),sp=b.querySelector('span'),t0='แชร์ลิงก์',say=t=>{sp.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>sp.textContent=t0,2200)};
+  if(navigator.share){try{await navigator.share({title:POST_N[n]+' | LifeBrokerTH',url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);say('คัดลอกลิงก์แล้ว')}catch(_){say('คัดลอกไม่ได้')}};
+setTimeout(()=>{const m=location.hash.match(/^#plan-(\d+)$/);if(m&&POST_N[m[1]]){try{history.replaceState(null,'',pdURL(0))}catch(_){}more(+m[1])}},0);
 const showCat=i=>{curCat=i;document.querySelectorAll('#products .cat').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.cat===i)));
   $('pcat').textContent=cats[i][1];$('pnote').textContent=POST_NOTE[i];
   const list=POST_C[i].filter(n=>curSt==='all'||(POST_ST[n]||[]).includes(curSt));
@@ -1110,6 +1241,8 @@ document.addEventListener('change',e=>{const c=e.target.closest('[data-cmp]');if
 document.addEventListener('click',e=>{
   const f=e.target.closest('[data-st]');if(f){curSt=f.dataset.st;document.querySelectorAll('.fchip').forEach(b=>b.setAttribute('aria-pressed',String(b===f)));showCat(curCat);return}
   const mo=e.target.closest('[data-more]');if(mo){more(+mo.dataset.more);return}
+  const go=e.target.closest('[data-go]');if(go){const x=$(go.dataset.go);spyLock=Date.now()+(RM?100:900);document.querySelectorAll('.pdnav button').forEach(b=>b.setAttribute('aria-current',String(b===go)));if(x)pdsc.scrollTo({top:pdsc.scrollTop+x.getBoundingClientRect().top-pdsc.getBoundingClientRect().top-16,behavior:RM?'auto':'smooth'});return}
+  const sh=e.target.closest('[data-share]');if(sh){pdShare(sh,+sh.dataset.share);return}
   if(e.target.closest('#pdlg .x')||e.target.id==='pdlg'){$('pdlg').close();return}
   if(e.target.closest('#cmpgo')){if($('pdlg').open)$('pdlg').close();cmpTable();$('cmpdlg').showModal();return}
   if(e.target.closest('#cmpclr')){cmpSel.length=0;cmpBar();return}
@@ -1122,7 +1255,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-cat]');if(c){showCat(+c.dataset.cat);$('plans').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
   const v=e.target.closest('[data-view]');if(v){$('pvimg').src='posters/p'+v.dataset.view+'.jpg';$('pvimg').alt='โปสเตอร์ '+POST_N[v.dataset.view];$('pview').showModal();return}
-  const p=e.target.closest('[data-plan]');if(p){const dl=p.closest('dialog');if(dl&&dl.open)dl.close();const n=p.dataset.plan,want=cats[curCat][2];
+  const p=e.target.closest('[data-plan]');if(p){const dl=p.closest('dialog');if(dl&&dl.open)dl.close();const n=p.dataset.plan,want=cats[pcat(+n)][2];
     const box=[...document.querySelectorAll('#interest input')].find(x=>x.value===want);if(box&&!box.checked){box.checked=true;box.dispatchEvent(new Event('input',{bubbles:true}))}
     const name=POST_N[n],m=$('msg');m.value=(document.documentElement.lang==='en'?'Interested in plan: ':'สนใจแบบประกัน: ')+name+(m.value.trim()?'\n'+m.value.trim():'');
     $('quote').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('name').focus({preventScroll:true}),600)}});
@@ -1309,7 +1442,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const h1=document.querySelector('.slide h1');
 if(h1)h1.innerHTML=h1.innerHTML.split(/<br\s*\/?>/i).map(t=>`<span class="ln"><span>${t}</span></span>`).join('');
 // button text switch (links only; form buttons change text themselves)
-document.querySelectorAll('a.btn').forEach(b=>{const t=b.textContent.trim();b.textContent='';const w=document.createElement('span');w.className='tx';w.dataset.t=t;const i=document.createElement('span');i.textContent=t;w.append(i);b.append(w)});
+document.querySelectorAll('a.btn').forEach(b=>{if(b.querySelector('svg'))return;const t=b.textContent.trim();b.textContent='';const w=document.createElement('span');w.className='tx';w.dataset.t=t;const i=document.createElement('span');i.textContent=t;w.append(i);b.append(w)});
 // smart sticky header + progress
 const hdr=document.getElementById('hdr'),prog=document.getElementById('prog');let last=scrollY,tick=false;
 const onScroll=()=>{const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
@@ -1356,7 +1489,7 @@ const D={
 'ออมวันนี้ เพื่อเกษียณอย่างมีความสุข':'Save today for a happy retirement',
 'แผนออมทรัพย์และบำนาญ พร้อมความคุ้มครองชีวิต และใช้สิทธิลดหย่อนภาษีได้ตามหลักเกณฑ์ของกรมสรรพากร':'Savings and annuity plans with life cover, eligible for tax deductions under Revenue Department rules.',
 'วางแผนเกษียณ':'Plan retirement',
-"ครอบครัวอบอุ่นในบ้าน":"A happy family at home","ทำงานร่วมกับ InsureX ในเครือ SCBX":"Working with InsureX, part of SCBX","แบบประกันชีวิตที่นำเสนอบนเว็บนี้เป็นของ FWD ประกันชีวิต ผ่านบริษัทนายหน้า InsureX":"Life plans shown on this site are from FWD Life Insurance, offered through the broker InsureX","ข้อมูลบริษัทจากข่าวประชาสัมพันธ์ มิ.ย. 2569:":"Company facts from June 2026 press releases:","เว็บไซต์นี้เป็นเว็บไซต์ส่วนตัว ไม่ใช่ช่องทางทางการของ InsureX หรือธนาคารไทยพาณิชย์":"This is a personal website, not an official channel of InsureX or Siam Commercial Bank.","นายหน้าประกันชีวิตและวินาศภัย":"Life and non-life broker","บริษัท อินชัวร์ เอกซ์ จำกัด (InsureX) เป็นบริษัทนายหน้าประกันชีวิตและประกันวินาศภัย":"InsureX Co., Ltd. is a life and non-life insurance broker","ในกลุ่ม SCBX":"Part of SCBX","ธนาคารไทยพาณิชย์ถือหุ้น 100% และอยู่ภายใต้กลุ่มธุรกิจทางการเงิน SCBX":"100% owned by Siam Commercial Bank, within the SCBX financial group","เดิมคือ SCB Protect":"Formerly SCB Protect","รีแบรนด์จาก \"ไทยพาณิชย์ โพรเทค (SCB Protect)\" เมื่อปี 2569 ลูกค้าเดิมได้รับความคุ้มครองตามเงื่อนไขปกติ":"Rebranded from \"SCB Protect\" in 2026; existing customers keep their cover as normal","ที่ปรึกษาแบบครบวงจร":"Holistic advisory","เน้นเป็นที่ปรึกษาด้านประกันแบบครบวงจร (Holistic Protection Advisory) มากกว่าการขายผลิตภัณฑ์ ลูกค้าสะสมกว่า 600,000 ราย (ปี 2568)":"Focused on holistic protection advice rather than product selling; over 600,000 customers (2025)","บริษัทที่ผมทำงานด้วย":"The company I work with","InsureX เป็นบริษัทนายหน้าประกันชีวิตและประกันวินาศภัย เน้นเป็นที่ปรึกษาด้านประกันแบบครบวงจร มากกว่าการขายผลิตภัณฑ์ แบบประกันชีวิตบนเว็บนี้เป็นของ FWD ประกันชีวิต":"InsureX is a life and non-life insurance broker focused on holistic protection advice rather than product selling. Life plans on this site are from FWD Life Insurance.","ธนาคารไทยพาณิชย์ถือหุ้น":"Owned by Siam Commercial Bank","ลูกค้าสะสม (ปี 2568)":"Customers (2025)","ชีวิต + วินาศภัย":"Life + non-life","นายหน้าครบทั้ง 2 ประเภท":"Licensed broker for both","รีแบรนด์ปี 2569 ลูกค้าเดิมได้รับความคุ้มครองตามเงื่อนไขปกติ":"Rebranded in 2026; existing customers keep their cover as normal","โครงสร้างกลุ่ม SCBX และ InsureX":"SCBX and InsureX structure","กลุ่มธุรกิจการเงิน":"Financial group","ธนาคารไทยพาณิชย์ (SCB)":"Siam Commercial Bank (SCB)","ถือหุ้น 100%":"100% owner","นายหน้าประกันชีวิตและวินาศภัย":"Life and non-life insurance broker","FWD ประกันชีวิต":"FWD Life Insurance","พันธมิตรแบบประกันชีวิต":"Life plan partner","ที่ปรึกษา (ผม)":"Your advisor (me)","ดูแลคุณตั้งแต่วางแผนจนเคลม":"From planning to claims",'ภาพประกอบสร้างด้วย AI':'AI-generated illustration','ภาพประกอบ: เมืองธุรกิจการเงินโทนม่วงกับโล่ความคุ้มครองครอบครัว':'Illustration: purple financial district with a family protection shield','สำนักงานใหญ่ธนาคารไทยพาณิชย์':'Siam Commercial Bank headquarters','อาคาร SCB Park Plaza สำนักงานใหญ่ธนาคารไทยพาณิชย์ ถนนรัชดาภิเษก กรุงเทพฯ':'SCB Park Plaza, Siam Commercial Bank headquarters, Ratchadaphisek Road, Bangkok','ภาพ:':'Photo:','(ครอปภาพ)':'(cropped)','ดัดแปลงจากภาพของ':'Adapted from a photo by','(ตกแต่งแสงด้วย AI)':'(lighting edited with AI)','เครดิตภาพอาคาร: ดัดแปลงจาก':'Building photo: adapted from','บริษัทประกันผู้รับประกันแบบประกันชีวิตบนเว็บนี้':'the insurer that underwrites the life plans on this site','อันดับ 2–3':'Top 2–3','ตลาดประกันชีวิตไทย ตามที่ CEO ระบุ (พ.ย. 2569)':'in Thai life insurance, per its CEO (Nov 2026)','อัตราความเพียงพอของเงินกองทุน (CAR) เกณฑ์ขั้นต่ำ คปภ. 140%':'capital adequacy ratio (CAR); OIC minimum 140%','6.9 แสนล้าน':'THB 687.8 bn','สินทรัพย์รวม (บาท) ณ 31 ธ.ค. 2568':'total assets as of 31 Dec 2025','InsureX ช่วยวางแผนและดูแลคุณ ส่วน FWD เป็นผู้รับประกันและจ่ายผลประโยชน์ตามกรมธรรม์':'InsureX plans with you and looks after you; FWD underwrites the policy and pays benefits under its terms.','กรุงเทพธุรกิจ 27 พ.ย. 2569':'Bangkok Biz News, 27 Nov 2026','แบบ ปปช.1 ปี 2568':'FWD 2025 disclosure (Por.Por.Chor.1)','FWD ประกันชีวิต':'FWD Life Insurance','ธนาคารไทยพาณิชย์ถือหุ้น InsureX':'of InsureX owned by Siam Commercial Bank','ความมั่นคงทางการเงินของ FWD (CAR) เกณฑ์ขั้นต่ำ คปภ. 140%':'FWD capital adequacy ratio (CAR); OIC minimum 140%','ช่วยวางแผนและดูแลคุณ':'plans with you and looks after you','รับประกันและจ่ายผลประโยชน์ตามกรมธรรม์':'underwrites and pays policy benefits','ที่มา:':'Sources:','ThaiPublica (มิ.ย. 2569)':'ThaiPublica (Jun 2026)','FWD แบบ ปปช.1 ณ 31 ธ.ค. 2568':'FWD disclosure as of 31 Dec 2025','เว็บส่วนตัว ไม่ใช่เว็บทางการ':'Personal site, not an official one','ถามเลย':'Ask','หรือติดต่อผ่านช่องทางที่สะดวก':'Or reach me on any channel','วิดีโอจาก InsureX Thailand':'Video by InsureX Thailand','ใส่เบอร์โทรหรือ LINE ID อย่างน้อย 1 ช่องทาง':'Enter a phone number or LINE ID (at least one)','เช่น @yourline':'e.g. @yourline','ปัดซ้าย-ขวาเพื่อดูแบบประกันอื่น':'Swipe to see more plans','โครงสร้างบริษัท':'Company structure','กลุ่มธุรกิจการเงิน':'Financial group','ในเครือ':'group','ถือหุ้น InsureX':'owns InsureX','ถือหุ้น':'owns','นายหน้าที่ผมสังกัด':'My brokerage','วางแผนและดูแลคุณ':'Plans and cares for you','ร่วมกับ':'with','รายละเอียดเพิ่มเติม':'More details','จุดเด่น':'Highlight','รายละเอียดแบบประกัน':'Plan details','เหมาะกับ:':'Suits:','สรุปจากเอกสารผลิตภัณฑ์ของ FWD ประกันชีวิต เงื่อนไขเป็นไปตามกรมธรรม์':'Summary from FWD Life Insurance product brochures. Terms follow the policy.','ทำไมต้องปรึกษาผม':'Why talk to me','ออกแบบให้พอดีงบ ไม่เร่งรัด':'Fits your budget, no pressure','จัดลำดับความคุ้มครองที่ควรมีก่อน แล้วให้คุณเลือกเองในเวลาที่พร้อม':'I put the cover you need first, then you decide when you are ready.','ดูแลต่อเนื่องหลังการขาย':'Ongoing care after you buy','ทบทวนแผนเมื่อชีวิตเปลี่ยน ช่วยเรื่องต่ออายุและเคลม':'Plan reviews when life changes, plus help with renewals and claims.','ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครองและเงื่อนไขก่อนตัดสินใจทำประกันภัยทุกครั้ง':'Please understand the coverage and conditions before buying any insurance.','อ่านต่อ':'More','ย่อ':'Less','ภาพและคำอธิบายสรุปจากเอกสารผลิตภัณฑ์ของ FWD ประกันชีวิต ความคุ้มครอง เงื่อนไข และข้อยกเว้นเป็นไปตามที่ระบุในกรมธรรม์ ป้าย "เหมาะกับ" เป็นแนวทางทั่วไปเพื่อช่วยเริ่มต้น ไม่ใช่คำแนะนำเฉพาะบุคคล':'Images and summaries from FWD Life Insurance product brochures. Coverage, conditions and exclusions are as stated in the policy. "Suits" tags are a general starting point, not personal advice.','หลังบ้านมั่นคง':'Strong backing,','ดูแลคุณได้ยาวๆ':'care for the long run','ผมทำงานกับ InsureX บริษัทนายหน้าประกันในเครือ SCBX':'I work with InsureX, an insurance broker in the SCBX group.','แบบประกันชีวิตบนเว็บนี้':'The life plans on this site are','รับประกันโดย FWD ประกันชีวิต':'underwritten by FWD Life Insurance.','บริษัทแม่':'Parent company','ธ.ไทยพาณิชย์':'Siam Commercial Bank','ผู้รับประกันชีวิต':'Life insurer','ความมั่นคง (CAR)':'Capital adequacy (CAR)','ขั้นต่ำ คปภ. 140%':'OIC minimum 140%','ปรึกษาฟรีกับผม':'Talk to me for free','ดูแบบประกันจาก FWD':'See FWD plans','FWD ปปช.1 (31 ธ.ค. 2568)':'FWD capital report (31 Dec 2025)','ผู้รับประกัน ความมั่นคง (CAR)':'Insurer; capital adequacy (CAR)','เกณฑ์ขั้นต่ำ คปภ. 140%':'OIC minimum 140%','ธนาคารไทยพาณิชย์':'Siam Commercial Bank','ธนาคารไทยพาณิชย์ (SCB)':'Siam Commercial Bank (SCB)','แบบประกันในหมวด':'Plans in','ขอใบเสนอเบี้ยแบบนี้':'Get a quote for this plan','ขยายโปสเตอร์':'Enlarge poster','ดูโปสเตอร์ขนาดใหญ่':'Poster view','ปิด':'Close','สัญญาเพิ่มเติม':'Rider','แบบประกันหลัก':'Base plan',
+"ครอบครัวอบอุ่นในบ้าน":"A happy family at home","ทำงานร่วมกับ InsureX ในเครือ SCBX":"Working with InsureX, part of SCBX","แบบประกันชีวิตที่นำเสนอบนเว็บนี้เป็นของ FWD ประกันชีวิต ผ่านบริษัทนายหน้า InsureX":"Life plans shown on this site are from FWD Life Insurance, offered through the broker InsureX","ข้อมูลบริษัทจากข่าวประชาสัมพันธ์ มิ.ย. 2569:":"Company facts from June 2026 press releases:","เว็บไซต์นี้เป็นเว็บไซต์ส่วนตัว ไม่ใช่ช่องทางทางการของ InsureX หรือธนาคารไทยพาณิชย์":"This is a personal website, not an official channel of InsureX or Siam Commercial Bank.","นายหน้าประกันชีวิตและวินาศภัย":"Life and non-life broker","บริษัท อินชัวร์ เอกซ์ จำกัด (InsureX) เป็นบริษัทนายหน้าประกันชีวิตและประกันวินาศภัย":"InsureX Co., Ltd. is a life and non-life insurance broker","ในกลุ่ม SCBX":"Part of SCBX","ธนาคารไทยพาณิชย์ถือหุ้น 100% และอยู่ภายใต้กลุ่มธุรกิจทางการเงิน SCBX":"100% owned by Siam Commercial Bank, within the SCBX financial group","เดิมคือ SCB Protect":"Formerly SCB Protect","รีแบรนด์จาก \"ไทยพาณิชย์ โพรเทค (SCB Protect)\" เมื่อปี 2569 ลูกค้าเดิมได้รับความคุ้มครองตามเงื่อนไขปกติ":"Rebranded from \"SCB Protect\" in 2026; existing customers keep their cover as normal","ที่ปรึกษาแบบครบวงจร":"Holistic advisory","เน้นเป็นที่ปรึกษาด้านประกันแบบครบวงจร (Holistic Protection Advisory) มากกว่าการขายผลิตภัณฑ์ ลูกค้าสะสมกว่า 600,000 ราย (ปี 2568)":"Focused on holistic protection advice rather than product selling; over 600,000 customers (2025)","บริษัทที่ผมทำงานด้วย":"The company I work with","InsureX เป็นบริษัทนายหน้าประกันชีวิตและประกันวินาศภัย เน้นเป็นที่ปรึกษาด้านประกันแบบครบวงจร มากกว่าการขายผลิตภัณฑ์ แบบประกันชีวิตบนเว็บนี้เป็นของ FWD ประกันชีวิต":"InsureX is a life and non-life insurance broker focused on holistic protection advice rather than product selling. Life plans on this site are from FWD Life Insurance.","ธนาคารไทยพาณิชย์ถือหุ้น":"Owned by Siam Commercial Bank","ลูกค้าสะสม (ปี 2568)":"Customers (2025)","ชีวิต + วินาศภัย":"Life + non-life","นายหน้าครบทั้ง 2 ประเภท":"Licensed broker for both","รีแบรนด์ปี 2569 ลูกค้าเดิมได้รับความคุ้มครองตามเงื่อนไขปกติ":"Rebranded in 2026; existing customers keep their cover as normal","โครงสร้างกลุ่ม SCBX และ InsureX":"SCBX and InsureX structure","กลุ่มธุรกิจการเงิน":"Financial group","ธนาคารไทยพาณิชย์ (SCB)":"Siam Commercial Bank (SCB)","ถือหุ้น 100%":"100% owner","นายหน้าประกันชีวิตและวินาศภัย":"Life and non-life insurance broker","FWD ประกันชีวิต":"FWD Life Insurance","พันธมิตรแบบประกันชีวิต":"Life plan partner","ที่ปรึกษา (ผม)":"Your advisor (me)","ดูแลคุณตั้งแต่วางแผนจนเคลม":"From planning to claims",'ภาพประกอบสร้างด้วย AI':'AI-generated illustration','ภาพประกอบ: เมืองธุรกิจการเงินโทนม่วงกับโล่ความคุ้มครองครอบครัว':'Illustration: purple financial district with a family protection shield','สำนักงานใหญ่ธนาคารไทยพาณิชย์':'Siam Commercial Bank headquarters','อาคาร SCB Park Plaza สำนักงานใหญ่ธนาคารไทยพาณิชย์ ถนนรัชดาภิเษก กรุงเทพฯ':'SCB Park Plaza, Siam Commercial Bank headquarters, Ratchadaphisek Road, Bangkok','ภาพ:':'Photo:','(ครอปภาพ)':'(cropped)','ดัดแปลงจากภาพของ':'Adapted from a photo by','(ตกแต่งแสงด้วย AI)':'(lighting edited with AI)','เครดิตภาพอาคาร: ดัดแปลงจาก':'Building photo: adapted from','บริษัทประกันผู้รับประกันแบบประกันชีวิตบนเว็บนี้':'the insurer that underwrites the life plans on this site','อันดับ 2–3':'Top 2–3','ตลาดประกันชีวิตไทย ตามที่ CEO ระบุ (พ.ย. 2569)':'in Thai life insurance, per its CEO (Nov 2026)','อัตราความเพียงพอของเงินกองทุน (CAR) เกณฑ์ขั้นต่ำ คปภ. 140%':'capital adequacy ratio (CAR); OIC minimum 140%','6.9 แสนล้าน':'THB 687.8 bn','สินทรัพย์รวม (บาท) ณ 31 ธ.ค. 2568':'total assets as of 31 Dec 2025','InsureX ช่วยวางแผนและดูแลคุณ ส่วน FWD เป็นผู้รับประกันและจ่ายผลประโยชน์ตามกรมธรรม์':'InsureX plans with you and looks after you; FWD underwrites the policy and pays benefits under its terms.','กรุงเทพธุรกิจ 27 พ.ย. 2569':'Bangkok Biz News, 27 Nov 2026','แบบ ปปช.1 ปี 2568':'FWD 2025 disclosure (Por.Por.Chor.1)','FWD ประกันชีวิต':'FWD Life Insurance','ธนาคารไทยพาณิชย์ถือหุ้น InsureX':'of InsureX owned by Siam Commercial Bank','ความมั่นคงทางการเงินของ FWD (CAR) เกณฑ์ขั้นต่ำ คปภ. 140%':'FWD capital adequacy ratio (CAR); OIC minimum 140%','ช่วยวางแผนและดูแลคุณ':'plans with you and looks after you','รับประกันและจ่ายผลประโยชน์ตามกรมธรรม์':'underwrites and pays policy benefits','ที่มา:':'Sources:','ThaiPublica (มิ.ย. 2569)':'ThaiPublica (Jun 2026)','FWD แบบ ปปช.1 ณ 31 ธ.ค. 2568':'FWD disclosure as of 31 Dec 2025','เว็บส่วนตัว ไม่ใช่เว็บทางการ':'Personal site, not an official one','ถามเลย':'Ask','หรือติดต่อผ่านช่องทางที่สะดวก':'Or reach me on any channel','วิดีโอจาก InsureX Thailand':'Video by InsureX Thailand','ใส่เบอร์โทรหรือ LINE ID อย่างน้อย 1 ช่องทาง':'Enter a phone number or LINE ID (at least one)','เช่น @yourline':'e.g. @yourline','ปัดซ้าย-ขวาเพื่อดูแบบประกันอื่น':'Swipe to see more plans','โครงสร้างบริษัท':'Company structure','กลุ่มธุรกิจการเงิน':'Financial group','ในเครือ':'group','ถือหุ้น InsureX':'owns InsureX','ถือหุ้น':'owns','นายหน้าที่ผมสังกัด':'My brokerage','วางแผนและดูแลคุณ':'Plans and cares for you','ร่วมกับ':'with','ต้องซื้อคู่กับแบบประกันหลัก':'Must be bought with a base plan','เบี้ยประกัน':'Premium','ขึ้นกับเพศ อายุ และทุนประกันที่เลือก':'Depends on gender, age and the sum assured you choose','สรุปเงื่อนไขสำคัญ':'Key terms','อยากรู้เบี้ยของคุณ?':'Want to know your premium?','ผมคำนวณจากระบบของบริษัทให้ฟรี ไม่มีข้อผูกมัด':"I'll work it out for free from the company system, with no obligation.",'ข้อมูลที่ใช้:':'What I need:','เพศ · วันเกิด · อาชีพ · งบต่อปี (ถ้ามี)':'Gender · date of birth · occupation · yearly budget (optional)','แชร์ลิงก์':'Share link','คัดลอกลิงก์แล้ว':'Link copied','คัดลอกไม่ได้':"Couldn't copy",'ในหน้านี้':'On this page','จุดเด่นของแผนนี้':'Plan highlights','เหมาะกับใคร':'Who it suits','ขอใบเสนอเบี้ยยังไง':'How to get a quote','แบบอื่นในหมวดนี้':'More in this category','เริ่มวางรากฐานความคุ้มครองและเงินออม':'Start building your protection and savings','ดูแลคนที่คุณรัก หากเกิดเหตุไม่คาดฝัน':'Look after your loved ones if the unexpected happens','วางความคุ้มครองให้ลูกตั้งแต่เล็ก':'Protect your children from an early age','เตรียมรายได้และความมั่นคงหลังเกษียณ':'Prepare income and security for retirement','แนวทางทั่วไปเพื่อช่วยเริ่มต้น ไม่ใช่คำแนะนำเฉพาะบุคคล':'A general starting point, not personal advice.','รายละเอียดเพิ่มเติม':'More details','จุดเด่น':'Highlight','รายละเอียดแบบประกัน':'Plan details','เหมาะกับ:':'Suits:','สรุปจากเอกสารผลิตภัณฑ์ของ FWD ประกันชีวิต เงื่อนไขเป็นไปตามกรมธรรม์':'Summary from FWD Life Insurance product brochures. Terms follow the policy.','ทำไมต้องปรึกษาผม':'Why talk to me','ออกแบบให้พอดีงบ ไม่เร่งรัด':'Fits your budget, no pressure','จัดลำดับความคุ้มครองที่ควรมีก่อน แล้วให้คุณเลือกเองในเวลาที่พร้อม':'I put the cover you need first, then you decide when you are ready.','ดูแลต่อเนื่องหลังการขาย':'Ongoing care after you buy','ทบทวนแผนเมื่อชีวิตเปลี่ยน ช่วยเรื่องต่ออายุและเคลม':'Plan reviews when life changes, plus help with renewals and claims.','ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครองและเงื่อนไขก่อนตัดสินใจทำประกันภัยทุกครั้ง':'Please understand the coverage and conditions before buying any insurance.','อ่านต่อ':'More','ย่อ':'Less','ภาพและคำอธิบายสรุปจากเอกสารผลิตภัณฑ์ของ FWD ประกันชีวิต ความคุ้มครอง เงื่อนไข และข้อยกเว้นเป็นไปตามที่ระบุในกรมธรรม์ ป้าย "เหมาะกับ" เป็นแนวทางทั่วไปเพื่อช่วยเริ่มต้น ไม่ใช่คำแนะนำเฉพาะบุคคล':'Images and summaries from FWD Life Insurance product brochures. Coverage, conditions and exclusions are as stated in the policy. "Suits" tags are a general starting point, not personal advice.','หลังบ้านมั่นคง':'Strong backing,','ดูแลคุณได้ยาวๆ':'care for the long run','ผมทำงานกับ InsureX บริษัทนายหน้าประกันในเครือ SCBX':'I work with InsureX, an insurance broker in the SCBX group.','แบบประกันชีวิตบนเว็บนี้':'The life plans on this site are','รับประกันโดย FWD ประกันชีวิต':'underwritten by FWD Life Insurance.','บริษัทแม่':'Parent company','ธ.ไทยพาณิชย์':'Siam Commercial Bank','ผู้รับประกันชีวิต':'Life insurer','ความมั่นคง (CAR)':'Capital adequacy (CAR)','ขั้นต่ำ คปภ. 140%':'OIC minimum 140%','ปรึกษาฟรีกับผม':'Talk to me for free','ดูแบบประกันจาก FWD':'See FWD plans','FWD ปปช.1 (31 ธ.ค. 2568)':'FWD capital report (31 Dec 2025)','ผู้รับประกัน ความมั่นคง (CAR)':'Insurer; capital adequacy (CAR)','เกณฑ์ขั้นต่ำ คปภ. 140%':'OIC minimum 140%','ธนาคารไทยพาณิชย์':'Siam Commercial Bank','ธนาคารไทยพาณิชย์ (SCB)':'Siam Commercial Bank (SCB)','แบบประกันในหมวด':'Plans in','ขอใบเสนอเบี้ยแบบนี้':'Get a quote for this plan','ขยายโปสเตอร์':'Enlarge poster','ดูโปสเตอร์ขนาดใหญ่':'Poster view','ปิด':'Close','สัญญาเพิ่มเติม':'Rider','แบบประกันหลัก':'Base plan',
 'ภาพและคำอธิบายสรุปจากเอกสารผลิตภัณฑ์ของ FWD ประกันชีวิต ความคุ้มครอง เงื่อนไข และข้อยกเว้นเป็นไปตามที่ระบุในกรมธรรม์ ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครองและเงื่อนไขก่อนตัดสินใจทำประกันภัยทุกครั้ง ป้าย "เหมาะกับ" เป็นแนวทางทั่วไปเพื่อช่วยเริ่มต้น ไม่ใช่คำแนะนำเฉพาะบุคคล':'Images and summaries from FWD Life Insurance product brochures. Coverage, conditions and exclusions are as stated in the policy. Please understand the coverage and conditions before buying any insurance. "Suits" tags are a general starting point, not personal advice.',
 'ความคุ้มครองชีวิตระยะยาวหรือตามระยะเวลา เพื่อส่งต่อเงินก้อนให้คนที่คุณรัก':'Whole-life or term life cover that leaves a lump sum for the people you love.',
 'ประกันสุขภาพหลักและสัญญาเพิ่มเติม สัญญาเพิ่มเติมต้องซื้อคู่กับแบบประกันหลัก':'Health base plans and riders. Riders must be bought with a base plan.',
