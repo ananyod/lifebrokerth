@@ -607,15 +607,15 @@ details.pdisc p{margin:6px 0 0}
 .slide.mn{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px)}
 .mnp{margin:0;justify-self:center;width:min(250px,100%);padding:9px;background:linear-gradient(145deg,#f3dc9a,#b8913f 35%,#f6e3a8 55%,#a07a2e 80%,#e9cd85);border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.35)}
 .mnp img{display:block;width:100%;height:auto;aspect-ratio:304/480;object-fit:cover;outline:1px solid rgba(80,55,10,.6)}
-.mnp.ov{width:min(230px,100%);border-radius:50%;padding:10px;background:linear-gradient(145deg,#f4f5f7,#9aa0a8 35%,#e9ebee 55%,#80868f 80%,#d9dce0)}
-.mnp.ov img{aspect-ratio:286/454;border-radius:50%;outline:0;background:#111}
+.mnp.ov{width:min(230px,100%);border-radius:50%;padding:11px;background:linear-gradient(145deg,#f3dc9a,#b8913f 35%,#f6e3a8 55%,#a07a2e 80%,#e9cd85);box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 3px rgba(20,20,22,.9),0 0 0 5px rgba(201,167,90,.55)}
+.mnp.ov img{aspect-ratio:304/480;border-radius:50%;outline:0;background:#111;box-shadow:0 0 0 2px #5a4312}
 .mnt{text-align:center;color:#f1f1f1}
 .slide .mnt .ml{font:400 clamp(17px,2.5vw,36px)/1.5 "Noto Serif Thai",serif;letter-spacing:.04em;color:#f5f5f5;margin:0;max-width:none;white-space:nowrap}
 .mdiv{display:block;position:relative;width:min(360px,80%);height:1px;margin:18px auto;background:linear-gradient(90deg,transparent,#c9a75a 30%,#c9a75a 70%,transparent)}
 .mdiv::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-6px 0 0 -6px;transform:rotate(45deg);border:1.5px solid #c9a75a;background:#1a1a1d}
 .slide .mnt .ms{font:400 clamp(14px,1.3vw,17px)/1.8 "Noto Serif Thai",serif;letter-spacing:.04em;color:#cfcfcf;margin:0 auto;max-width:none}
 .hero.mourn .dots .arw{border-color:rgba(255,255,255,.35)}
-@media(max-width:720px){.slide.mn{grid-template-columns:minmax(0,1fr);gap:18px;align-content:center}.slide .mnt .ml{font-size:min(4.9vw,24px);letter-spacing:.02em}.mnp{width:min(150px,42%)}.mnp.ov{width:min(140px,40%)}.mdiv{margin:12px auto}}
+@media(max-width:720px){.slide.mn{grid-template-columns:minmax(0,1fr);gap:18px;align-content:center}.slide .mnt .ml{font-size:min(4.9vw,24px);letter-spacing:.02em}.mnp,.mnp.ov{width:min(140px,40%)}.mdiv{margin:12px auto}}
 @media(prefers-reduced-motion:reduce){.hero .mbg,.hero::before,.hero::after{transition:none}}
 /* ===== UX pass 2026-12-20 ===== */
 .note .ns{display:none}
@@ -746,7 +746,7 @@ details.pdisc p{margin:6px 0 0}
   <span class="mbg" aria-hidden="true"></span>
   <div class="slides" id="slides">
     <div class="slide mn" aria-label="แสดงความไว้อาลัย" data-noi18n>
-      <figure class="mnp"><img src="mourn/m1.webp" alt="" width="304" height="480"></figure>
+      <figure class="mnp ov"><img src="mourn/m1-oval.webp" alt="" width="304" height="480"></figure>
       <div class="mnt">
         <p class="ml">เสด็จสู่ฟากฟ้าสุราลัย</p>
         <p class="ml">พระมหากรุณาธิคุณจารึกในใจไทยชั่วกาล</p>
