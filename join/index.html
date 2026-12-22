@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ลองเป็นที่ปรึกษา 1 วัน</title>
+<meta name="claude:search" content="Thai interactive recruiting page: visitors play through one day as an insurance advisor, answering five simulated customer situations from morning to evening while the city sky changes, then see their advisor style, honest facts about the job, the path to joining and a short interest form. Purple and orange, photo-led, like a mini story game or career quiz.">
+<meta name="description" content="ลองตอบลูกค้าจำลอง 5 สถานการณ์ แล้วดูว่างานที่ปรึกษาประกันเหมาะกับคุณไหม">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="ลองเป็นที่ปรึกษา 1 วัน">
+<meta property="og:description" content="ลองตอบลูกค้าจำลอง 5 คน แล้วดูว่าคุณเป็นที่ปรึกษาสไตล์ไหน">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image" content="https://ananyod.github.io/lifebrokerth/join/og.jpg">
+<meta name="theme-color" content="#4b2885">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* สีและฟอนต์ชุดเดียวกับเว็บหลัก (ล็อกธีมสว่าง) */
+:root{color-scheme:light;--bg:#f8f8f8;--ink:#444;--head:#4b2885;--mute:#6b6478;--line:#e6e1f0;--lav:#efecfb;--pur:#4b2885;--pur2:#7048b9;--amb:#f59502;--org:#b9540a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "IBM Plex Sans Thai",Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Prompt,"IBM Plex Sans Thai",sans-serif;font-weight:600;line-height:1.25;margin:0;color:var(--head)}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px}p{margin:0}
+img{display:block;max-width:100%}a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(44px,5.5vw,80px) max(5vw,16px)}
+.nw{white-space:nowrap}
+p,li,.opt button{text-wrap:pretty}.bub,.tip{text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border:0;border-radius:10px;background:var(--amb);color:#2a1700;font:600 17px Prompt,sans-serif;text-decoration:none;cursor:pointer}
+.btn.pur{background:var(--pur);color:#fff}
+.btn.out{background:#fff;color:var(--pur);box-shadow:inset 0 0 0 1.5px #c9bfe2}
+.btn.line{background:#06c755;color:#06270f}
+
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:600 20px Prompt,sans-serif;color:#40185f}
+.logo i{font-style:normal;color:#f38121}.logo b{font-weight:600;color:var(--pur2)}
+.dm{margin-left:auto;font-size:14px;color:var(--mute)}
+.top .btn{white-space:nowrap;min-height:44px;font-size:15.5px;padding:0 18px}
+
+/* ฉากเมือง: ท้องฟ้าเปลี่ยนตามเวลาในเกม */
+.day{position:relative;isolation:isolate;overflow:hidden;padding:clamp(20px,3.4vw,48px) max(5vw,16px) clamp(96px,13vw,190px);--t:#331a63;--s:#4a3a6b}
+.sky{position:absolute;inset:0;z-index:-3;opacity:0;transition:opacity 1.1s}
+.sky.on{opacity:1}
+.sky:nth-child(1){background:linear-gradient(#c5b3f0,#ffd9ae 78%)}
+.sky:nth-child(2){background:linear-gradient(#a9c2f7,#ece5ff 80%)}
+.sky:nth-child(3){background:linear-gradient(#93b9f4,#e4efff 80%)}
+.sky:nth-child(4){background:linear-gradient(#f3b27c,#ffdfa3 78%)}
+.sky:nth-child(5){background:linear-gradient(#2a1559,#7d47ac 82%)}
+.day[data-s="4"]{--t:#fff;--s:#e6dcfa}
+.sun{position:absolute;z-index:-2;width:clamp(70px,9vw,130px);aspect-ratio:1;border-radius:50%;background:#fff1cc;box-shadow:0 0 90px 30px rgba(255,226,160,.7);left:var(--x,4%);top:var(--y,62%);transition:left 1.1s,top 1.1s,background 1.1s,box-shadow 1.1s}
+.day[data-s="4"] .sun{background:#f4ecff;box-shadow:0 0 60px 8px rgba(214,190,255,.45)}
+.city{position:absolute;z-index:-1;left:0;right:0;bottom:0;width:100%;height:clamp(130px,21vw,310px)}
+.city .far{fill:#a58fd4;opacity:.55}.city .mid{fill:#7f62bd}.city .near{fill:#4b2885}.city .win{fill:#ffd67a;opacity:0;transition:opacity 1.2s}
+.day[data-s="3"] .win{opacity:.45}.day[data-s="4"] .win{opacity:1}
+.day[data-s="4"] .far{fill:#5b3a94}.day[data-s="4"] .mid{fill:#3d2076}.day[data-s="4"] .near{fill:#22104a}
+.play{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.intro h1{font-size:clamp(32px,4vw,50px);line-height:1.18;color:var(--t);transition:color 1s}
+.intro p{margin-top:12px;color:var(--s);font-size:17.5px;transition:color 1s}
+.clock{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:4px}
+.clock li{display:flex;align-items:center;gap:12px;color:var(--s);font:500 16px Prompt,sans-serif;min-height:34px;transition:color 1s}
+.clock i{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center}
+.clock i svg{width:13px;height:13px;opacity:0}
+.clock li.done i{background:var(--pur);border-color:var(--pur);color:#fff}.clock li.done svg{opacity:1}
+.clock li.now{color:var(--t);font-weight:600}.clock li.now i{border-color:var(--amb);background:var(--amb);box-shadow:0 0 0 5px rgba(245,149,2,.25)}
+.clock time{min-width:3.2em}
+
+.card{background:#fff;border-radius:26px;box-shadow:0 26px 60px rgba(42,17,90,.28);overflow:hidden;display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);min-height:500px}
+.who{position:relative;background:var(--lav)}
+.who img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.who div{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 18px;color:#fff;background:linear-gradient(transparent,rgba(30,10,66,.86))}
+.who strong{display:block;font:600 20px/1.3 Prompt,sans-serif}.who span{font-size:15px}
+.talk{padding:clamp(18px,2.4vw,30px);display:flex;flex-direction:column;gap:12px}
+.bub{align-self:flex-start;max-width:94%;background:var(--lav);color:#2f2350;border-radius:18px 18px 18px 5px;padding:12px 16px;font-size:17.5px;line-height:1.55}
+.bub.me{align-self:flex-end;background:var(--pur);color:#fff;border-radius:18px 18px 5px 18px;font-size:16.5px}
+.ask{font:600 16px Prompt,sans-serif;color:var(--head);margin-top:6px}
+.opt{display:grid;gap:12px}
+.opt button{text-align:left;min-height:68px;padding:12px 18px;border:1.5px solid #cfc5e8;border-radius:14px;background:#fff;color:#33274f;line-height:1.5;cursor:pointer;transition:border-color .15s,background .15s}
+.opt button:hover{border-color:var(--pur2);background:#faf8ff}
+.tip{border-radius:14px;background:#fff6e3;color:#4a3205;padding:14px 16px;font-size:16px;line-height:1.6}
+.tip b{display:block;font:600 16px Prompt,sans-serif;color:#7a4300;margin-bottom:2px}
+.tip.no{background:#fdeceb;color:#5a1a16}.tip.no b{color:#a3231b}
+.talk>.btn{align-self:flex-start;margin-top:auto}
+.res{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.res>div{padding:clamp(22px,3vw,40px)}
+.res .l{background:var(--pur);color:#efe8ff;display:flex;flex-direction:column;justify-content:center}
+.res .l h2{color:#fff;font-size:clamp(34px,4.4vw,54px);line-height:1.15;margin:2px 0 10px}
+.res .l p+p{margin-top:12px}
+.res .l small{display:block;margin-top:20px;font-size:14px;color:#cdbdf0}
+.bars{display:grid;gap:14px;margin:12px 0 20px}
+.bars div span{display:flex;justify-content:space-between;font-weight:600;color:var(--head)}
+.bars u{display:block;height:12px;border-radius:9px;background:var(--lav);overflow:hidden;text-decoration:none;margin-top:4px}
+.bars u i{display:block;height:100%;border-radius:9px;background:#b9a5e6}.bars .top1 u i{background:var(--amb)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.textb{background:none;border:0;padding:0 4px;min-height:44px;color:var(--pur2);font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px;border-radius:24px;overflow:hidden}
+.fit>div{padding:clamp(22px,3vw,40px);background:#e9e2fb}
+.fit>div+div{background:#ffe7c2}
+.fit ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.fit li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;color:#33274f;font-size:17px;line-height:1.5}
+.fit svg{width:24px;height:24px;margin-top:1px}
+.white{background:#fff}
+.know{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(20px,3vw,40px);margin-top:30px}
+.know div{border-top:3px solid var(--pur);padding-top:14px}
+.know p{margin-top:6px}
+.src{margin-top:26px;font-size:15px;color:var(--mute)}
+.path{background:var(--pur);color:#e9e0ff}.path h2{color:#fff}
+.path ol{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.path ol::before{content:"";position:absolute;left:0;right:12%;top:14px;height:3px;background:#8b68cf}
+.path li{position:relative;padding:46px 22px 0 0}
+.path li::before{content:"";position:absolute;top:3px;left:0;width:25px;height:25px;border-radius:50%;background:var(--amb);box-shadow:0 0 0 6px var(--pur)}
+.path h3{color:#fff}.path p{margin-top:4px}
+.join{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:start}
+.me1{position:relative;margin-top:22px;background:linear-gradient(#e9e2fb,#d6c8f6);border-radius:24px;overflow:hidden;padding-top:18px}
+.me1 img{width:min(80%,330px);margin:0 auto}
+.me1 p{background:#fff;margin:0 12px 12px;border-radius:14px;padding:12px 16px;line-height:1.45}
+.me1 b{display:block;font:600 18px Prompt,sans-serif;color:var(--head)}
+form,.ok{background:#fff;border-radius:24px;padding:clamp(20px,2.8vw,34px);box-shadow:0 14px 40px rgba(52,27,99,.1)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.w2{grid-column:1/-1}
+label,legend{font-weight:600;color:var(--head);font-size:16px;padding:0}
+form input:not([type=radio],[type=checkbox]),select{width:100%;min-height:50px;margin-top:4px;padding:0 14px;border:1.5px solid #cfc5e8;border-radius:10px;background:#fff;color:#2f2350}
+fieldset{border:0;margin:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips label{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:1.5px solid #cfc5e8;border-radius:12px;font-weight:400;color:#33274f;cursor:pointer}
+.chips label:has(:checked){border-color:var(--pur);background:var(--lav);font-weight:600}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(--pur)}
+.chk{display:flex;gap:10px;font-weight:400;color:var(--ink);font-size:15.5px;line-height:1.55;cursor:pointer}.chk input{margin-top:3px}
+.hint{font-size:15px;color:var(--mute)}
+.err{color:#a3231b;font-weight:600}.err:empty{display:none}
+.ok pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--lav);border-radius:14px;padding:14px 16px;margin:14px 0}
+.faq{margin-top:22px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:14px;font:600 17.5px Prompt,sans-serif;color:var(--head);list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:20px;flex:none;transition:transform .2s}.faq details[open] summary svg{transform:rotate(180deg)}
+.faq p{padding:0 0 18px;max-width:68ch}
+footer{background:#2c1656;color:#d9cdf3;padding:34px max(5vw,16px);font-size:15px}
+footer p+p{margin-top:8px}footer a{color:#fff}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media(max-width:940px){
+ .play{grid-template-columns:minmax(0,1fr);gap:18px}
+ .intro h1{font-size:clamp(28px,7.6vw,40px)}.intro p{margin-top:6px;font-size:16.5px}
+ .clock{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:16px;gap:0}
+ .clock li{flex-direction:column;gap:4px;font-size:14px;min-height:0;position:relative}
+ .clock li+li::before{content:"";position:absolute;top:10px;right:calc(50% + 17px);width:calc(100% - 34px);height:2px;background:currentColor;opacity:.4}
+ .clock span{display:none}.clock time{min-width:0}
+ .know{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ .card{grid-template-columns:minmax(0,1fr);border-radius:22px;min-height:0}
+ .sun{top:auto;bottom:64px}
+ .opt button{min-height:56px;padding:11px 16px}#go{scroll-margin-bottom:20px}
+ .who{height:172px}.who div{padding:44px 16px 10px}.who strong{display:inline;font-size:18px;margin-right:8px}
+ .bub{font-size:17px}.talk>.btn{width:100%}
+ .res,.fit,.join{grid-template-columns:minmax(0,1fr)}
+ .path ol{grid-template-columns:minmax(0,1fr);gap:24px}
+ .path ol::before{left:11px;right:auto;top:10px;bottom:60px;width:3px;height:auto}
+ .path li{padding:0 0 0 44px}.path li::before{top:2px}
+ .acts .btn{width:100%}
+ .me1{display:flex;align-items:center;gap:14px;padding:10px;margin-top:16px}.me1 img{width:84px;height:84px;flex:none;margin:0;border-radius:16px;object-fit:cover;object-position:50% 0;background:#d6c8f6}.me1 p{margin:0;padding:0;background:none}
+}
+@media(max-width:480px){.dm span{display:none}}
+@media(max-width:420px){.know{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="https://ananyod.github.io/lifebrokerth/" aria-label="LifeBrokerTH เว็บหลัก"><img src="logo-mark.png" width="34" height="36" alt=""><span>Life<i>Broker</i><b>TH</b></span></a>
+  <span class="dm"><span>เวอร์ชันต้นแบบ </span>(Demo)</span>
+  <a class="btn pur" href="#join">นัดคุยกัน</a>
+</div></header>
+
+<main>
+<section class="day" id="day" data-s="0" aria-label="เกมลองเป็นที่ปรึกษา">
+  <div aria-hidden="true"><div class="sky on"></div><div class="sky"></div><div class="sky"></div><div class="sky"></div><div class="sky"></div></div>
+  <div class="sun" id="sun" aria-hidden="true"></div>
+  <svg class="city" id="city" viewBox="0 0 1440 310" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="wrap play">
+    <div class="intro">
+      <h1>ลองเป็น<wbr><span class="nw">ที่ปรึกษา 1 วัน</span></h1>
+      <p>ลูกค้า 5 คนรอคุณอยู่ ตอบแบบที่คุณจะตอบจริง <span class="nw">ใช้เวลาราว 2 นาที</span></p>
+      <ol class="clock" id="clock"></ol>
+    </div>
+    <div class="card" id="card" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band white" id="fit"><div class="wrap">
+  <h2>งานนี้เหมาะกับคุณไหม</h2>
+  <div class="fit">
+    <div><h3>น่าจะเหมาะ ถ้าคุณ</h3><ul id="yes"></ul></div>
+    <div><h3>อาจยังไม่ใช่ตอนนี้ ถ้าคุณ</h3><ul id="no"></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="know"><div class="wrap">
+  <h2>เรื่องที่ควรรู้ก่อนตัดสินใจ</h2>
+  <div class="know">
+    <div><h3>รายได้</h3><p>ไม่มีเงินเดือนประจำ รายได้ขึ้นกับผลงาน แต่ละคนไม่เท่ากัน และไม่มีใครรับประกันให้ได้</p></div>
+    <div><h3>ใบอนุญาต</h3><p>ต้องสอบและขอใบอนุญาตนายหน้าประกันชีวิตก่อน จึงจะเสนอขายได้</p></div>
+    <div><h3>ประสบการณ์</h3><p>ไม่จำเป็นต้องมี บริษัทมีการอบรมและช่วยเตรียมสอบ อายุ 21 ปีขึ้นไป</p></div>
+    <div><h3>หลังการขาย</h3><p>งานไม่จบวันที่ปิดการขาย ลูกค้าจะต้องการคุณตอนเคลม ต่อเบี้ย และเปลี่ยนแผนชีวิต</p></div>
+  </div>
+  <p class="src">อ้างอิงข้อมูลสาธารณะ: <a href="https://jobbkk.com/jobs/detailurgent/173350/1154918" target="_blank" rel="noopener">ประกาศรับนายหน้าประกันชีวิตของ InsureX (ขอนแก่น)</a> และ <a href="https://www.scb.co.th/th/about-us/news/aug-2569/insure-x-hire-success" target="_blank" rel="noopener">ข่าว SCB ส.ค. 2569</a> เงื่อนไขล่าสุดเป็นไปตามที่บริษัทกำหนด</p>
+</div></section>
+
+<section class="band path"><div class="wrap">
+  <h2>จากวันนี้ถึงวันเริ่มงาน</h2>
+  <ol>
+    <li><h3>คุยกันก่อน</h3><p>เล่าเป้าหมายของคุณ ถามได้ทุกเรื่อง ไม่มีข้อผูกมัด</p></li>
+    <li><h3>อบรมและเตรียมสอบ</h3><p>เรียนพื้นฐานประกันชีวิตและจรรยาบรรณ</p></li>
+    <li><h3>สอบใบอนุญาต</h3><p>สอบและยื่นขอใบอนุญาตนายหน้าประกันชีวิต</p></li>
+    <li><h3>แต่งตั้งและเริ่มงาน</h3><p>เริ่มดูแลลูกค้าคนแรก โดยมีทีมช่วยแนะนำ</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="join"><div class="wrap join">
+  <div>
+    <h2>อยากคุยกันต่อไหม</h2>
+    <p style="margin-top:10px">ฝากช่องทางติดต่อไว้ ผมจะติดต่อกลับเพื่อเล่างานจริงให้ฟัง แล้วคุณค่อยตัดสินใจ</p>
+    <div class="me1"><img src="profile-cut.webp" alt="อนันต์ยศ ทุมมาลา" loading="lazy"><p><b>อนันต์ยศ ทุมมาลา</b>คนที่จะคุยกับคุณ</p></div>
+  </div>
+  <div>
+    <form id="f" novalidate>
+      <div class="w2"><label for="nm">ชื่อเล่น หรือชื่อ-นามสกุล</label><input id="nm" autocomplete="name"></div>
+      <div><label for="tel">เบอร์โทร</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="08x-xxx-xxxx"></div>
+      <div><label for="lid">LINE ID</label><input id="lid" autocomplete="off" placeholder="ใส่อย่างใดอย่างหนึ่งก็ได้"></div>
+      <div class="w2"><label for="pv">จังหวัดที่อยู่</label><input id="pv" autocomplete="address-level1" placeholder="เช่น กรุงเทพฯ"></div>
+      <fieldset class="w2"><legend>ตอนนี้คุณทำอะไรอยู่</legend><div class="chips" id="now"></div></fieldset>
+      <fieldset class="w2"><legend>ใบอนุญาตที่ถืออยู่</legend><div class="chips" id="lic"></div><p class="hint" id="lichint" hidden style="margin-top:8px">ผู้ขอใบอนุญาตนายหน้าต้องไม่เป็นตัวแทนประกันชีวิตอยู่ ฝากข้อมูลไว้ได้ เราจะคุยขั้นตอนนี้กันก่อน</p></fieldset>
+      <label class="chk w2" id="rw" hidden for="att"><input type="checkbox" id="att" checked><span>แนบผลจากเกมไปด้วย: <b id="rn"></b></span></label>
+      <label class="chk w2" for="ag"><input type="checkbox" id="ag"><span>ยินยอมให้เก็บข้อมูลนี้เพื่อติดต่อกลับเรื่องการร่วมทีมเท่านั้น และขอให้ลบได้ทุกเมื่อ</span></label>
+      <p class="err w2" id="err" role="alert"></p>
+      <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;min-height:0;opacity:0">
+      <button class="btn w2" type="submit" id="send">นัดคุยกัน</button>
+      <p class="hint w2">ไม่ต้องใส่เลขบัตรประชาชน ข้อมูลสุขภาพ หรือเอกสารใดๆ</p>
+    </form>
+    <div class="ok" id="ok" hidden tabindex="-1">
+      <h3 id="okh"></h3><p id="okp" style="margin-top:6px"></p>
+      <pre id="sum"></pre>
+      <div class="acts"><button class="btn" type="button" id="cs">คัดลอกข้อความ</button><a class="btn line" href="https://lin.ee/VZSvsda" target="_blank" rel="noopener">เปิด LINE</a></div>
+      <button class="textb" type="button" id="back">แก้ข้อมูล</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="band white" id="faq"><div class="wrap">
+  <h2>คำถามที่คนมักถาม</h2>
+  <div class="faq" id="fq"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>เว็บไซต์ส่วนตัวของอนันต์ยศ ทุมมาลา ไม่ใช่ประกาศรับสมัครงานทางการของ InsureX, SCB หรือ FWD</p>
+  <p>ลูกค้าในเกมเป็นตัวละครสมมติ ภาพประกอบสร้างด้วย AI ผลจากเกมทำไว้ให้เห็นภาพงาน ไม่ใช่แบบประเมินความสามารถ</p>
+  <p><a href="https://ananyod.github.io/lifebrokerth/">กลับไปเว็บหลัก LifeBrokerTH</a></p>
+</div></footer>
+<p class="sr" id="say" role="status"></p>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* ── สถานการณ์ ──  s: l=นักฟัง p=นักวางแผน c=นักดูแล x=ทำไม่ได้  ·  r=คำตอบของลูกค้า */
+const DAY=[
+ {t:'09:00',h:'คนเพิ่งเริ่มงาน',n:'มิ้นท์',a:'27 ปี พนักงานออฟฟิศ',pos:'38% 30%',sun:['21%','70%'],
+  q:'อยากทำประกันค่ะ แต่ไม่รู้จะเริ่มตรงไหน งบก็ไม่ได้เยอะ',
+  o:[['l','ถามก่อนว่าเรื่องไหนที่กังวลที่สุด และตอนนี้มีสวัสดิการอะไรอยู่แล้ว','จริงๆ กลัวป่วยแล้วไม่มีเงินค่ะ ไม่เคยมีใครถามหนูแบบนี้เลย'],
+     ['p','ชวนดูรายรับรายจ่ายด้วยกัน หางบที่จ่ายไหวทุกปี','ดีเลยค่ะ หนูกลัวทำไปแล้วจ่ายไม่ไหวกลางทาง'],
+     ['c','ส่งสรุปสั้นๆ ให้อ่านก่อน แล้วค่อยนัดคุยเมื่อเขาพร้อม','ขอบคุณค่ะ ไม่กดดันเลย เดี๋ยวหนูอ่านแล้วทักไปนะคะ']],
+  k:'งานนี้เริ่มจากการเข้าใจลูกค้า ก่อนจะพูดถึงแบบประกันเสมอ'},
+ {t:'11:00',h:'คำขอที่ต้องปฏิเสธ',n:'คุณกร',a:'46 ปี เจ้าของธุรกิจ',pos:'22% 30%',sun:['27.5%','2%'],
+  q:'ถ้าผมทำวันนี้ แบ่งค่าคอมคืนให้ผมหน่อยได้ไหม',
+  o:[['x','ตกลงคืนให้ครึ่งหนึ่ง จะได้ปิดงานเร็วๆ','','นายหน้าห้ามให้เงิน ของแถม หรือผลประโยชน์เพื่อจูงใจลูกค้า ต่อให้ต้องเสียงานนี้ไปก็ตาม'],
+     ['l','บอกตรงๆ ว่าทำไม่ได้ แล้วถามว่าเขากังวลเรื่องเบี้ยสูงไปหรือเปล่า','ก็ใช่ครับ ผมกลัวจ่ายแพงกว่าที่ควร งั้นช่วยอธิบายหน่อย'],
+     ['p','บอกตรงๆ ว่าทำไม่ได้ แต่ช่วยปรับแผนให้พอดีกับงบได้','ตรงไปตรงมาดี งั้นลองปรับให้ผมดูครับ']],
+  k:'การปฏิเสธอย่างสุภาพและบอก<span class="nw">เหตุผลตรงๆ</span> คือทักษะที่งานนี้ใช้บ่อย'},
+ {t:'14:00',h:'คุณพ่อมือใหม่',n:'คุณเอก',a:'38 ปี คุณพ่อลูกหนึ่ง',pos:'48% 20%',sun:['60%','-3%'],
+  q:'ถ้าวันหนึ่งผมเป็นอะไรไป ที่บ้านจะอยู่กันยังไงครับ',
+  o:[['c','ชวนภรรยามานั่งคุยด้วยกัน ให้ทั้งบ้านเข้าใจตรงกัน','ดีครับ เรื่องนี้ผมไม่เคยกล้าคุยกับเขาเลย'],
+     ['p','ช่วยคิดเป็นตัวเลข ว่าที่บ้านต้องใช้เงินเท่าไร และกี่ปี','พอเห็นเป็นตัวเลขแล้วชัดขึ้นมากครับ'],
+     ['l','ถามว่าอยากให้ลูกโตมาแบบไหน แล้วค่อยคุยเรื่องเงิน','อยากให้เรียนจบโดยไม่ต้องห่วงอะไรครับ เอาเรื่องนี้เป็นที่ตั้งเลย']],
+  k:'หลายบทสนทนาเป็นเรื่องที่คนไม่เคยพูดกับใคร คุณคือคนที่ทำให้เขาเริ่มคุยได้'},
+ {t:'16:00',h:'เงินเก็บวัยเกษียณ',n:'ลุงวิชัยกับป้าอร',a:'วัยเกษียณ',pos:'50% 25%',sun:['90.6%','34%'],
+  q:'แผนนี้ได้กำไรดีแน่ๆ ใช่ไหม ลุงจะเอาเงินเก็บทั้งหมดมาลง',
+  o:[['p','แยกให้ดูทีละบรรทัด ส่วนไหนรับรอง ส่วนไหนไม่รับรอง','อ๋อ แบบนี้นี่เอง ลุงนึกว่าได้เท่ากันทุกปี'],
+     ['x','ได้แน่นอนครับลุง ดีกว่าฝากธนาคารเยอะ','','ห้ามรับปากผลตอบแทนเกินกว่าที่เขียนในกรมธรรม์ และห้ามเทียบกับเงินฝากจนลูกค้าเข้าใจผิด'],
+     ['c','แนะนำให้กันเงินฉุกเฉินไว้ก่อน แล้วชวนลูกหลานมาฟังด้วย','ลูกสาวว่างวันเสาร์พอดี มาคุยพร้อมกันนะ']],
+  k:'เงินก้อนนี้คือทั้งชีวิตของเขา อธิบายให้ครบสำคัญกว่าปิดการขายให้ได้'},
+ {t:'19:00',h:'สายจากโรงพยาบาล',n:'คุณฝน',a:'31 ปี ลูกค้าของคุณ',pos:'42% 25%',sun:['90.6%','5%'],
+  q:'พี่คะ ฝนนอนโรงพยาบาลอยู่ ต้องทำยังไงต่อบ้างคะ',
+  o:[['c','โทรหาทันที ถามอาการก่อน แล้วค่อยพาไล่เอกสารทีละขั้น','ได้ยินเสียงพี่แล้วอุ่นใจขึ้นเยอะเลยค่ะ'],
+     ['l','ถามว่าตอนนี้กังวลเรื่องไหนที่สุด แล้วช่วยเรื่องนั้นก่อน','กังวลเรื่องค่าห้องค่ะ อยากรู้ว่าใช้สิทธิ์ได้แค่ไหน'],
+     ['p','ส่งขั้นตอนและรายการเอกสารที่ต้องใช้ให้ครบในข้อความเดียว','ครบมากค่ะ ส่งให้แฟนช่วยจัดการได้เลย']],
+  k:'วันแบบนี้คือวันที่ลูกค้าต้องการคุณที่สุด การดูแลหลังการขายสำคัญไม่แพ้วันปิดการขาย'}];
+
+const STYLE={
+ l:{n:'นักฟัง',d:'คุณถามก่อนตอบ คนจึงกล้าเล่าเรื่องจริงให้ฟัง ซึ่งเป็นจุดเริ่มของคำแนะนำที่ดี',g:'สิ่งที่จะได้ฝึกเพิ่ม: สรุปเรื่องที่ฟังให้เป็นแผนที่ลูกค้าตัดสินใจได้'},
+ p:{n:'นักวางแผน',d:'คุณทำเรื่องซับซ้อนให้เป็นตัวเลขและขั้นตอนที่เห็นภาพ ลูกค้าจึงตัดสินใจได้อย่างมั่นใจ',g:'สิ่งที่จะได้ฝึกเพิ่ม: เว้นจังหวะให้ลูกค้าเล่าความรู้สึก ก่อนเปิดตัวเลข'},
+ c:{n:'นักดูแล',d:'คุณนึกถึงคนก่อนงาน และดึงครอบครัวเข้ามาในบทสนทนา ลูกค้าจึงอยากอยู่กับคุณนานๆ',g:'สิ่งที่จะได้ฝึกเพิ่ม: กล้าถามเรื่องเงินตรงๆ เพื่อให้แผนครบและจ่ายไหว'}};
+
+/* state: i=ข้อปัจจุบัน a=สไตล์ที่เลือกแต่ละข้อ m=จำนวนข้อที่เผลอเลือกคำตอบต้องห้าม v=คำตอบที่เปิดดูอยู่ */
+let st={i:0,a:[],m:0,v:null};
+const reset=()=>({i:0,a:[],m:0,v:null});
+const tally=()=>{const c={l:0,p:0,c:0};st.a.forEach(k=>c[k]++);const last=[...st.a].reverse();
+  return Object.keys(c).map(k=>[k,c[k]]).sort((a,b)=>b[1]-a[1]||last.indexOf(a[0])-last.indexOf(b[0]))};
+const over=()=>st.i>=DAY.length;
+
+function scene(){
+  const s=Math.min(st.i,4);$('day').dataset.s=s;
+  document.querySelectorAll('.sky').forEach((e,k)=>e.classList.toggle('on',k===s));
+  $('sun').style.setProperty('--x',DAY[s].sun[0]);$('sun').style.setProperty('--y',DAY[s].sun[1]);
+  $('clock').innerHTML=DAY.map((d,k)=>`<li class="${k<st.i?'done':k===st.i?'now':''}"${k===st.i?' aria-current="step"':''}><i>${CHK}</i><time>${d.t}</time><span>${d.h}</span></li>`).join('');
+}
+function draw(focus){
+  scene();
+  if(over())return result(focus);
+  const d=DAY[st.i],v=st.v==null?null:d.o[st.v],bad=v&&v[0]==='x';
+  $('card').innerHTML=`<div class="who"><img src="c${st.i+1}.webp" alt="" style="object-position:${d.pos}"><div><strong>${d.n}</strong><span>${d.a}</span></div></div>
+  <div class="talk"><p class="bub">${d.q}</p>${v?`<p class="bub me">${v[1]}</p>${bad?`<p class="tip no"><b>ข้อนี้ทำไม่ได้</b>${v[3]}</p>`:`<p class="bub">${v[2]}</p><p class="tip"><b>เรื่องจริงของงานนี้</b>${d.k}</p>`}
+    <button class="btn" type="button" id="go">${bad?'ลองตอบใหม่':st.i<4?`ไปต่อ ${DAY[st.i+1].t} น.`:'ดูผลของฉัน'}</button>`
+   :`<p class="ask">คุณจะตอบว่าอย่างไร</p><div class="opt">${d.o.map((o,k)=>`<button type="button" data-k="${k}">${o[1]}</button>`).join('')}</div>`}</div>`;
+  if(focus)($('go')||$('card').querySelector('.opt button')).focus({preventScroll:true});
+  if(focus&&v)$('go').scrollIntoView({block:'nearest'});
+}
+function result(focus){
+  const t=tally(),S=STYLE[t[0][0]];
+  $('card').innerHTML=`<div class="res"><div class="l"><p>จบวันแล้ว คุณคือ</p><h2 id="rh" tabindex="-1">${S.n}</h2><p>${S.d}</p><p>${S.g}</p><small>${st.m?`มี ${st.m} ครั้งที่เกือบพลาดข้อห้าม แต่ตอนนี้คุณรู้แล้ว`:'คุณเลี่ยงข้อห้ามของอาชีพได้ครบทุกข้อ'}</small></div>
+  <div><h3>วิธีที่คุณดูแลลูกค้า 5 คน</h3><div class="bars">${t.map(([k,n],j)=>`<div class="${j?'':'top1'}"><span>${STYLE[k].n}<em style="font-style:normal">${n} คน</em></span><u><i style="width:${n*20}%"></i></u></div>`).join('')}</div>
+  <p>ไม่มีสไตล์ไหนดีที่สุด ทีมที่ดีต้องมีครบทั้งสามแบบ</p>
+  <div class="acts"><a class="btn" href="#join">คุยเรื่องร่วมทีม</a><button class="btn out" type="button" id="cp">คัดลอกผลไปแชร์</button></div>
+  <button class="textb" type="button" id="re">เล่นใหม่อีกครั้ง</button></div></div>`;
+  $('rn').textContent=S.n;$('rw').hidden=false;
+  if(focus)$('rh').focus({preventScroll:true});
+}
+const seeTop=()=>{const r=$('card').getBoundingClientRect();if(r.top<62||r.top>innerHeight*.55)scrollTo({top:scrollY+r.top-(innerWidth<=940?130:90)})};
+$('card').addEventListener('click',async e=>{
+  const o=e.target.closest('[data-k]');
+  if(o){st.v=+o.dataset.k;if(DAY[st.i].o[st.v][0]==='x')st.m++;draw(1);return}
+  if(e.target.closest('#go')){const k=DAY[st.i].o[st.v][0];if(k!=='x'){st.a.push(k);st.i++}st.v=null;draw(1);seeTop();return}
+  if(e.target.closest('#re')){st=reset();$('rw').hidden=true;draw(1);seeTop();return}
+  if(e.target.closest('#cp')){const b=$('cp'),S=STYLE[tally()[0][0]].n;
+    try{await navigator.clipboard.writeText(`ฉันลองเป็นที่ปรึกษา 1 วัน ได้ผลเป็น "${S}" แล้วคุณล่ะเป็นแบบไหน\n${location.href.split('#')[0]}`);b.textContent='คัดลอกแล้ว'}catch{b.textContent='คัดลอกไม่ได้ ลองกดค้างที่ลิงก์แทน'}
+    $('say').textContent=b.textContent}
+});
+
+/* เมือง: ตึก 3 ชั้น + หน้าต่างที่สว่างตอนค่ำ */
+{let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647;
+ const row=(c,w0,w1,h0,h1,win)=>{let x=-20,b='',l='';while(x<1460){const w=w0+R()*(w1-w0),h=h0+R()*(h1-h0),y=310-h;
+   b+=R()>.72?`<path class="${c}" d="M${x|0} 310V${y+16|0}L${x+w/2|0} ${y-18|0}L${x+w|0} ${y+16|0}V310z"/>`:`<rect class="${c}" x="${x|0}" y="${y|0}" width="${w|0}" height="${h|0}" rx="3"/>`;
+   if(win)for(let i=x+9;i<x+w-10;i+=14)for(let j=y+22;j<300;j+=17)if(R()>.52)l+=`<rect class="win" x="${i|0}" y="${j|0}" width="6" height="8"/>`;
+   x+=w+(win?6+R()*26:4)}return b+l};
+ $('city').innerHTML=row('far',50,96,120,285)+row('mid',46,92,70,190,1)+row('near',58,130,24,96,1)}
+
+const li=(a,p)=>a.map(t=>`<li><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg><span>${t}</span></li>`).join('');
+$('yes').innerHTML=li(['ชอบฟังและคุยกับคน','อยากมีรายได้ที่โตตามผลงานของตัวเอง','พร้อมเรียนรู้และสอบใบอนุญาต','ดูแลคนต่อเนื่องได้เป็นปีๆ'],'<circle cx="12" cy="12" r="11" fill="#4b2885"/><path d="M7 12.4l3.3 3.3L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>');
+$('no').innerHTML=li(['ต้องการเงินเดือนแน่นอนทุกเดือน','อยากได้เงินเร็วโดยยังไม่พร้อมเรียน','ไม่สะดวกดูแลลูกค้าหลังการขาย','ไม่ชอบถูกปฏิเสธ'],'<circle cx="12" cy="12" r="11" fill="#b9540a"/><path d="M7 12h10" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>');
+$('fq').innerHTML=[
+ ['ไม่มีประสบการณ์ขายเลย ทำได้ไหม','ได้ครับ ประกาศรับสมัครของบริษัทเปิดรับคนไม่มีประสบการณ์และผู้จบใหม่ โดยมีการอบรมให้ สิ่งที่ต้องมีคือความพร้อมที่จะเรียนรู้'],
+ ['ต้องจ่ายเงินหรือซื้อประกันก่อนไหม','ประกาศของบริษัทระบุว่าไม่ต้องลงทุน และมีอบรมกับช่วยเตรียมสอบฟรี ส่วนค่าสอบและค่าใบอนุญาตของ คปภ. ให้ถามรายละเอียดล่าสุดตอนที่เราคุยกัน'],
+ ['ตอนนี้เป็นตัวแทนประกันชีวิตอยู่ ย้ายมาได้ไหม','กฎหมายกำหนดว่าผู้ขอใบอนุญาตนายหน้าต้องไม่เป็นตัวแทนประกันชีวิตอยู่ จึงต้องจัดการเรื่องใบอนุญาตเดิมให้เรียบร้อยก่อน คุยกันเพื่อดูขั้นตอนได้ครับ'],
+ ['กรอกฟอร์มแล้วต้องสมัครเลยไหม','ไม่ต้องครับ ฟอร์มนี้เป็นแค่การนัดคุย คุณตัดสินใจหลังรู้รายละเอียดครบแล้ว']
+].map(([q,a])=>`<details><summary>${q}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>${a}</p></details>`).join('');
+
+const radios=(id,a)=>$(id).innerHTML=a.map((t,k)=>`<label for="${id}${k}"><input type="radio" name="${id}" id="${id}${k}" value="${t}">${t}</label>`).join('');
+radios('now',['งานประจำ','งานขายหรือบริการ','ค้าขาย ฟรีแลนซ์','นักศึกษา จบใหม่','อื่นๆ']);
+radios('lic',['ยังไม่มี','นายหน้าประกันชีวิต','ตัวแทนประกันชีวิต']);
+const pick=n=>document.querySelector(`input[name=${n}]:checked`)?.value||'';
+const hint=()=>$('lichint').hidden=pick('lic')!=='ตัวแทนประกันชีวิต';
+$('lic').addEventListener('change',hint);
+
+/* ส่งเข้า Apps Script ตัวเดียวกับฟอร์มลูกค้า แต่ type:'join' = บันทึกคนละแท็บ
+   ถ้าสคริปต์ยังไม่รองรับหรือส่งไม่สำเร็จ จะให้คัดลอกข้อความไปส่งทาง LINE แทน */
+const ENDPOINT='https://script.google.com/macros/s/AKfycbw3iyM-PpilqfUozeX95s9Kl3C3Dyo_LH9_qM2nrCnGWNCAhyss0Rw6vO1bOk8UsEbT/exec';
+const post=async d=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+  try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),signal:c.signal});return (await r.json()).ok===true}
+  catch{return false}finally{clearTimeout(t)}};
+
+$('f').addEventListener('submit',async e=>{e.preventDefault();
+  const g=i=>$(i).value.trim(),bad=(m,i)=>{$('err').textContent=m;$(i).focus()};
+  if(!g('nm'))return bad('ใส่ชื่อที่อยากให้เรียกก่อนครับ','nm');
+  const d=g('tel').replace(/\D/g,'');
+  if(!d&&!g('lid'))return bad('ใส่เบอร์โทรหรือ LINE ID อย่างน้อยหนึ่งช่อง','tel');
+  if(d&&!/^0\d{8,9}$/.test(d))return bad('เบอร์โทรยังไม่ครบ ตรวจอีกครั้งครับ','tel');
+  if(!pick('lic'))return bad('เลือกใบอนุญาตที่ถืออยู่ ถ้าไม่มีให้เลือก "ยังไม่มี"','lic0');
+  if(!$('ag').checked)return bad('ติ๊กยินยอมก่อน ผมจึงจะติดต่อกลับได้ครับ','ag');
+  $('err').textContent='';
+  $('sum').textContent=[['ชื่อ',g('nm')],['เบอร์โทร',g('tel')],['LINE ID',g('lid')],['จังหวัด',g('pv')],['ตอนนี้ทำ',pick('now')],['ใบอนุญาต',pick('lic')],['ผลจากเกม',over()&&$('att').checked?$('rn').textContent:'']].filter(x=>x[1]).map(x=>x.join(': ')).join('\n');
+  $('send').disabled=true;$('send').textContent='กำลังส่ง...';
+  const sent=await post({type:'join',name:g('nm'),phone:g('tel'),line:g('lid'),province:g('pv'),now:pick('now'),licence:pick('lic'),result:over()&&$('att').checked?$('rn').textContent:'',pdpa:true,page:location.href.split('#')[0],website:g('website')});
+  $('send').disabled=false;$('send').textContent='นัดคุยกัน';
+  $('okh').textContent=sent?'ได้รับข้อมูลแล้ว ขอบคุณครับ':'เหลืออีกขั้นตอนเดียวครับ';
+  $('okp').textContent=sent?'ผมจะติดต่อกลับโดยเร็ว ถ้าอยากคุยทันที ทักมาทาง LINE ได้เลย':'ข้อมูลยังไม่ถูกส่ง กดคัดลอกข้อความด้านล่าง แล้วส่งให้ผมทาง LINE';
+  $('cs').hidden=sent;$('cs').textContent='คัดลอกข้อความ';
+  $('f').hidden=true;$('ok').hidden=false;$('ok').focus({preventScroll:true});$('ok').scrollIntoView({block:'center'});
+});
+$('f').addEventListener('input',()=>$('err').textContent='');
+$('cs').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('สนใจร่วมทีมครับ/ค่ะ\n'+$('sum').textContent);$('cs').textContent='คัดลอกแล้ว'}catch{$('cs').textContent='กดค้างที่ข้อความเพื่อคัดลอก'}$('say').textContent=$('cs').textContent});
+$('back').addEventListener('click',()=>{$('ok').hidden=true;$('f').hidden=false;$('nm').focus()});
+
+/* เก็บสถานะไว้เมื่อหน้าอัปเดตเวอร์ชัน */
+const IDS=['nm','tel','lid','pv'],BOX=['att','ag'];
+window.claude?.hot?.snapshot(()=>({st,f:IDS.map(i=>$(i).value),b:BOX.map(i=>$(i).checked),r:[pick('now'),pick('lic')]}));
+const start=d=>{if(d?.st){st=d.st;IDS.forEach((i,k)=>$(i).value=d.f?.[k]||'');BOX.forEach((i,k)=>$(i).checked=!!d.b?.[k]);
+  ['now','lic'].forEach((n,k)=>document.querySelectorAll(`input[name=${n}]`).forEach(e=>e.checked=e.value===d.r?.[k]));hint()}draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

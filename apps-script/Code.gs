@@ -20,6 +20,9 @@
  */
 
 const SHEET_NAME = 'คำขอใบเสนอเบี้ย';
+const JOIN_SHEET = 'ผู้สนใจร่วมทีม';   // มาจากหน้า join/ แยกจากรายชื่อลูกค้า
+const JOIN_HEADERS = ['เวลาที่ส่ง', 'ชื่อ', 'เบอร์โทร', 'LINE ID', 'จังหวัด', 'ตอนนี้ทำ', 'ใบอนุญาต', 'ผลจากเกม',
+  'ยินยอม PDPA', 'หน้าเว็บ', 'สถานะ', 'นัดคุย', 'บันทึก'];
 const HEADERS = ['เวลาที่ส่ง', 'ชื่อ', 'เพศ', 'วันเกิด', 'อายุ', 'อาชีพ', 'สนใจ', 'งบต่อปี',
   'เบอร์โทร', 'LINE ID', 'ข้อความ', 'ยินยอม PDPA', 'หน้าเว็บ', 'สถานะ'];
 
@@ -29,11 +32,11 @@ function doPost(e) {
   try {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (d.website) return json_({ ok: true });                 // กับดักบอท (ช่องซ่อน)
+    if (d.type === 'join') return join_(d);
     const need = ['name', 'gender', 'dob', 'job', 'interest'];
     if (need.some(k => !String(d[k] || '').trim()) || (!d.phone && !d.line) || d.pdpa !== true) {
       return json_({ ok: false, error: 'missing' });
     }
-    const t = v => String(v == null ? '' : v).trim().slice(0, 500);
     const row = [new Date(), t(d.name), t(d.gender), t(d.dob), t(d.age), t(d.job), t(d.interest),
       t(d.budget) || 'ยังไม่แน่ใจ', t(d.phone), t(d.line), t(d.msg), 'ยินยอม', t(d.page), 'ใหม่'];
     sheet_().appendRow(row.map((v, i) => i === 0 ? v : "'" + v));   // ' นำหน้า: เก็บเป็นข้อความ กันสูตร/เลข 0 หาย
@@ -58,17 +61,39 @@ function doPost(e) {
   }
 }
 
+const t = v => String(v == null ? '' : v).trim().slice(0, 500);
+
+/** ผู้สนใจร่วมทีม → แท็บแยก + แจ้งเตือน LINE */
+function join_(d) {
+  if (!t(d.name) || (!t(d.phone) && !t(d.line)) || d.pdpa !== true) return json_({ ok: false, error: 'missing' });
+  const row = [new Date(), t(d.name), t(d.phone), t(d.line), t(d.province), t(d.now), t(d.licence), t(d.result),
+    'ยินยอม', t(d.page), 'ใหม่', '', ''];
+  sheet_(JOIN_SHEET, JOIN_HEADERS).appendRow(row.map((v, i) => i === 0 || v === '' ? v : "'" + v));
+  notify_([
+    '🙋 มีคนสนใจร่วมทีม',
+    'ชื่อ: ' + t(d.name),
+    'โทร: ' + (t(d.phone) || '-') + ' · LINE: ' + (t(d.line) || '-'),
+    'จังหวัด: ' + (t(d.province) || '-'),
+    'ตอนนี้ทำ: ' + (t(d.now) || '-'),
+    'ใบอนุญาต: ' + (t(d.licence) || '-'),
+    t(d.result) ? 'ผลจากเกม: ' + t(d.result) : ''
+  ].filter(Boolean).join('\n'));
+  return json_({ ok: true });
+}
+
 function doGet() {
   return json_({ ok: true, service: 'LifeBrokerTH form' });
 }
 
-function sheet_() {
+function sheet_(name, headers) {
+  name = name || SHEET_NAME;
+  headers = headers || HEADERS;
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+  const sh = ss.getSheetByName(name) || ss.insertSheet(name);
   if (sh.getLastRow() === 0) {
-    sh.appendRow(HEADERS);
+    sh.appendRow(headers);
     sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+    sh.getRange(1, 1, 1, headers.length).setFontWeight('bold');
   }
   return sh;
 }
